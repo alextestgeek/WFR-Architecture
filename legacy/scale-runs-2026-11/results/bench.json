@@ -1,0 +1,123 @@
+{
+  "bench": [
+    {
+      "name": "phase",
+      "ctor": "phase_nodelta",
+      "size": "5m",
+      "params": 4530176,
+      "ms_per_step": 142.37348238627115,
+      "tokens_per_sec": 21577.051769130765,
+      "seq_len": 256,
+      "batch": 12,
+      "ok": true,
+      "nodelta_ms_per_step": 125.2904733022054,
+      "nodelta_params": 4530176,
+      "nodelta_ctor": "phase_nodelta",
+      "delta_slowdown": 1.1363472308294413
+    },
+    {
+      "name": "mamba",
+      "ctor": "mamba",
+      "size": "5m",
+      "params": 5632640,
+      "ms_per_step": 202.31902599334717,
+      "tokens_per_sec": 15183.940239515665,
+      "seq_len": 256,
+      "batch": 12,
+      "ok": true
+    },
+    {
+      "name": "tf",
+      "ctor": "tf",
+      "size": "5m",
+      "params": 5853184,
+      "ms_per_step": 93.19984912872314,
+      "tokens_per_sec": 32961.42674820322,
+      "seq_len": 256,
+      "batch": 12,
+      "ok": true
+    },
+    {
+      "name": "hyb_phase",
+      "ctor": "hyb_phase",
+      "size": "5m",
+      "params": 5318656,
+      "ms_per_step": 139.37135537465414,
+      "tokens_per_sec": 22041.831994400403,
+      "seq_len": 256,
+      "batch": 12,
+      "ok": true
+    },
+    {
+      "name": "hyb_mamba",
+      "ctor": "hyb_mamba",
+      "size": "5m",
+      "params": 5698368,
+      "ms_per_step": 206.79748058319092,
+      "tokens_per_sec": 14855.113279603953,
+      "seq_len": 256,
+      "batch": 12,
+      "ok": true
+    },
+    {
+      "name": "phase",
+      "ctor": "phase_nodelta",
+      "size": "15m",
+      "params": 13190784,
+      "ms_per_step": 153.75816822052002,
+      "tokens_per_sec": 6659.8087883785065,
+      "seq_len": 256,
+      "batch": 4,
+      "ok": true,
+      "nodelta_ms_per_step": 129.5806566874186,
+      "nodelta_params": 13190784,
+      "nodelta_ctor": "phase_nodelta",
+      "delta_slowdown": 1.1865827211496829
+    },
+    {
+      "name": "mamba",
+      "ctor": "mamba",
+      "size": "15m",
+      "params": 14293888,
+      "ms_per_step": 171.70917987823486,
+      "tokens_per_sec": 5963.571666501203,
+      "seq_len": 256,
+      "batch": 4,
+      "ok": true
+    },
+    {
+      "name": "tf",
+      "ctor": "tf",
+      "size": "15m",
+      "params": 15867648,
+      "ms_per_step": 81.31567637125652,
+      "tokens_per_sec": 12592.897774407049,
+      "seq_len": 256,
+      "batch": 4,
+      "ok": true
+    },
+    {
+      "name": "hyb_phase",
+      "ctor": "hyb_phase",
+      "size": "15m",
+      "params": 14446624,
+      "ms_per_step": 130.1959753036499,
+      "tokens_per_sec": 7865.0664708473005,
+      "seq_len": 256,
+      "batch": 4,
+      "ok": true
+    },
+    {
+      "name": "hyb_mamba",
+      "ctor": "hyb_mamba",
+      "size": "15m",
+      "params": 14322432,
+      "ms_per_step": 169.6465015411377,
+      "tokens_per_sec": 6036.080854586262,
+      "seq_len": 256,
+      "batch": 4,
+      "ok": true
+    }
+  ],
+  "phase_delta_ok": true
+}
