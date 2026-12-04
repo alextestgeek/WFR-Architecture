@@ -16,9 +16,9 @@
   "final_train_energy": 0.21480846405029297,
   "val_batches_sha256": "e6abd99c3228270c87613766dba86a182a2cb937c544fbeb1c582cca1171afe2",
   "artifacts": {
-    "epoch_log": "/home/alex1/Desktop/WFR-Memory-Test/experiments/08-wikitext-rfp/outputs/wikitext08_wikipush_epoch_20260402_175128.json",
-    "epoch_csv": "/home/alex1/Desktop/WFR-Memory-Test/experiments/08-wikitext-rfp/outputs/wikitext08_wikipush_epochs_20260402_175128.csv",
-    "manifest_json": "/home/alex1/Desktop/WFR-Memory-Test/experiments/08-wikitext-rfp/outputs/wikitext08_wikipush_manifest_20260402_175128.json",
-    "vocab_meta": "/home/alex1/Desktop/WFR-Memory-Test/experiments/08-wikitext-rfp/outputs/wikitext08_vocab_meta.json"
+    "epoch_log": "experiments/08-wikitext-rfp/outputs/wikitext08_wikipush_epoch_20260402_175128.json",
+    "epoch_csv": "experiments/08-wikitext-rfp/outputs/wikitext08_wikipush_epochs_20260402_175128.csv",
+    "manifest_json": "experiments/08-wikitext-rfp/outputs/wikitext08_wikipush_manifest_20260402_175128.json",
+    "vocab_meta": "experiments/08-wikitext-rfp/outputs/wikitext08_vocab_meta.json"
   }
 }

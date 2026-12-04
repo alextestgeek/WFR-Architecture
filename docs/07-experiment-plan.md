@@ -222,7 +222,7 @@
 
 ### Сессия агента TASK-P3-D1 (2026-04-06, ветка A, A100)
 
-`remote_sync_wikitext.ps1 -Direction upload`, затем на `10.100.9.10` в `~/Desktop/WFR-Memory-Test`: `bash experiments/09-lm-parity/remote_gpu_longcontext_d32.sh` с `PARITY_INIT_SEED=43`, `PARITY_TRAIN_SEED=43` (batch 8 по умолчанию скрипта). GPU: NVIDIA A100 80GB. Артефакт скачан: [`experiments/09-lm-parity/outputs/remote_a100/runs/longcontext_d32_seed43_20260406/longcontext_pair_20260406_181502.json`](../experiments/09-lm-parity/outputs/remote_a100/runs/longcontext_d32_seed43_20260406/longcontext_pair_20260406_181502.json). `verify_longcontext_artifacts.py` — **PASS**. Метрики: seq 96 — Δ≈+0.0049; seq 512 — Δ≈−0.0314; peak_cuda_mib 23.644 и 55.55. В паре с прогоном от 2026-04-03 (сиды 42) обновлена строка **H6** в [`14`](14-core-readiness-and-breakthrough-matrix.md) §3.
+`remote_sync_wikitext.ps1 -Direction upload`, затем на `<REMOTE_HOST>` в `~/Desktop/WFR-Memory-Test`: `bash experiments/09-lm-parity/remote_gpu_longcontext_d32.sh` с `PARITY_INIT_SEED=43`, `PARITY_TRAIN_SEED=43` (batch 8 по умолчанию скрипта). GPU: NVIDIA A100 80GB. Артефакт скачан: [`experiments/09-lm-parity/outputs/remote_a100/runs/longcontext_d32_seed43_20260406/longcontext_pair_20260406_181502.json`](../experiments/09-lm-parity/outputs/remote_a100/runs/longcontext_d32_seed43_20260406/longcontext_pair_20260406_181502.json). `verify_longcontext_artifacts.py` — **PASS**. Метрики: seq 96 — Δ≈+0.0049; seq 512 — Δ≈−0.0314; peak_cuda_mib 23.644 и 55.55. В паре с прогоном от 2026-04-03 (сиды 42) обновлена строка **H6** в [`14`](14-core-readiness-and-breakthrough-matrix.md) §3.
 
 ---
 

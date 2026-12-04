@@ -13,7 +13,7 @@
   "ln_vocab": 5.545177444479562,
   "val_batches_sha256": "ad22911f0295520c4d257c410463a57e4cd3f4fc7abc32e8c3f2c80c9aeaa0a8",
   "corpus_meta": {
-    "dataset_dir": "/home/alex1/Desktop/WFR-Memory-Test/data/hf/wikitext-2-raw-v1",
+    "dataset_dir": "data/hf/wikitext-2-raw-v1",
     "train_chars": 10916756,
     "val_chars": 1144610,
     "test_chars": 1288512,
