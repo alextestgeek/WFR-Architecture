@@ -12,11 +12,11 @@ What still stands is the reproducible code, the causality and eval-mode fixes wi
 
 ## Current direction
 
-The current research question is whether the phase of light can carry information for AI. Write-up, research map and planned threshold tests: [docs/photonic-phase/](docs/photonic-phase/) (being added). The working view so far is that optics suits fast, short-lived computation, while a continuous phase does not stay stable long enough to act as memory, so long-lived state should be held in something discrete. No optical hardware result is claimed.
+The current research question is whether the phase of light can carry information for AI. Write-up, research map and planned threshold tests: [photonic/](photonic/README.md). Method: [photonic/docs/methodology.md](photonic/docs/methodology.md). Map: [photonic/docs/map.png](photonic/docs/map.png). The working view so far is that optics suits fast, short-lived computation, while a continuous phase does not stay stable long enough to act as memory, so long-lived state should be held in something discrete. No optical hardware result is claimed.
 
-![Multi-scale encoder phases](docs/assets/hero_attractor.png)
+![Phase error of a free-running optical carrier](photonic/docs/assets/hero_phase_diffusion.png)
 
-*Multi-scale encoder phases from the phase encoder in this repo. Left: the fractal term versus position for five channels. Right: the six fractal levels that sum into channel 0. Software simulation from `scripts/render_attractor.py` (seed=42, 512 positions, untrained `WavePhaseEncoder`, 16 channels, 6 fractal levels, phase lock off, CPU). Not an optical measurement. The power-of-two carriers are exact multiples of \(2\pi\) in real arithmetic, so the wrapped phase stays near angle 0; these curves are the small fractal term (about ±0.2 rad), not a learned attractor.*
+*Phase error of a free-running optical carrier vs storage time for four sourced linewidth classes. Phase stays usable for nanosecond-to-microsecond computing but drifts beyond 1 rad before millisecond storage unless the linewidth is ≤159 Hz. Assumes white frequency noise; see photonic/docs/theory.md.*
 
 ## What the code does
 
@@ -28,7 +28,13 @@ Tests on CPU: `python -m pytest tests/`. License: Apache-2.0 ([LICENSE](LICENSE)
 
 ## Project history / archived plans
 
+> **Project evolution.** The project started on 2026-03-30 as a software model that encodes information in wave phase (WFR). Experiments through April 2026 and local scale checks in November 2026 showed that its working parts match known state-space mechanisms. An audit on 2026-12-04 corrected the headline claims. The question then moved from software phase to physical phase: can the phase of light carry information for AI, and what limits it? The current work, with assumptions, theory, hypotheses and planned threshold tests, is in `photonic/`; the history is in `photonic/docs/history.md`.
+
 The notes below are the record of earlier plans. They are not the current claim set. The linked files are unchanged by this page.
+
+![Multi-scale encoder phases](docs/assets/hero_attractor.png)
+
+*Multi-scale encoder phases from the phase encoder in this repo. Left: the fractal term versus position for five channels. Right: the six fractal levels that sum into channel 0. Software simulation from `scripts/render_attractor.py` (seed=42, 512 positions, untrained `WavePhaseEncoder`, 16 channels, 6 fractal levels, phase lock off, CPU). Not an optical measurement. The power-of-two carriers are exact multiples of \(2\pi\) in real arithmetic, so the wrapped phase stays near angle 0; these curves are the small fractal term (about ±0.2 rad), not a learned attractor.*
 
 ### Long forward passes (historical A100 table)
 
