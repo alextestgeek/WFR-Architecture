@@ -47,10 +47,10 @@ def composite_training_loss(
     task_only: bool = False,
 ) -> tuple[torch.Tensor, torch.Tensor, dict[str, Any]]:
     """
-    Возвращает (total, ce, parts):
-    - ``total`` — для backward;
-    - ``ce`` — тот же граф, что в L_task (для RFP: ce.detach() и т.д.);
-    - ``parts`` — откладываемые скаляры для логов.
+    Returns (total, ce, parts):
+    - ``total`` — tensor used for backward;
+    - ``ce`` — the same graph as L_task (RFP may call ce.detach());
+    - ``parts`` — detached scalars for logs.
     """
     ce = next_token_cross_entropy(logits, targets)
     if task_only:

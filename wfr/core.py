@@ -113,7 +113,7 @@ class FractalResonanceLayer(nn.Module):
         self.weights = nn.Parameter(torch.randn(num_phases) * 0.1)
 
     def resonance_function(self, z: torch.Tensor) -> torch.Tensor:
-        """φ(z) = sin(2π·f·z) · exp(-α·|z - θ|) при |z| > θ"""
+        """phi(z) = sin(2π·f·z) · exp(-α·|z - θ|) when |z| > θ"""
         amplitude = torch.sin(2 * math.pi * self.frequency * z)
         envelope = torch.exp(-self.decay * torch.abs(z - self.threshold))
         mask = torch.abs(z) > self.threshold
@@ -175,14 +175,14 @@ class ResonanceConfidence(nn.Module):
 
 class SurrogateSpikeFunction(torch.autograd.Function):
     """
-    Multi-scale surrogate gradient для дифференцируемого спайкинга.
+    Multi-scale surrogate gradient for differentiable spiking.
     
-    Forward: жёсткий порог (|u| > θ) → бинарный спайк.
-    Backward: surrogate gradient с масштабным коэффициентом γ_l:
+    Forward: hard threshold (|u| > θ) → binary spike.
+    Backward: surrogate gradient with scale γ_l:
     
     ∂spk/∂u ≈ γ_l · β / (1 + |β(u - θ)|)²
     
-    γ_l = 0.92 для ключевых уровней (l mod 4 == 0), 0.98 иначе.
+    γ_l = 0.92 for key levels (l mod 4 == 0), 0.98 otherwise.
     """
 
     @staticmethod
@@ -275,11 +275,12 @@ class TheoreticalResonanceLayer(nn.Module):
 
         self.homeostatic_enabled = homeostatic_enabled
         self.homeostatic_always_on = homeostatic_always_on
+        self._force_adapt = False
         self.spike_rate_target = spike_rate_target
         self.homeostatic_eta = homeostatic_eta
 
     def resonance_function(self, z: torch.Tensor) -> torch.Tensor:
-        """φ(z) = sin(2π·f·z) · exp(-α·|z - θ|) при |z| > θ"""
+        """phi(z) = sin(2π·f·z) · exp(-α·|z - θ|) when |z| > θ"""
         amplitude = torch.sin(2 * math.pi * self.frequency * z)
         envelope = torch.exp(-self.decay * torch.abs(z - self.threshold))
         mask = torch.abs(z) > self.threshold
@@ -321,12 +322,17 @@ class TheoreticalResonanceLayer(nn.Module):
             layer_idx=self.layer_idx
         )
 
-        # 4. Homeostatic regulation of spike threshold (only in training or when always_on)
-        if self.homeostatic_enabled and (self.homeostatic_always_on or self.training):
+        # 4. Homeostatic regulation of the spike threshold.
+        # Eval never mutates thresholds, even if homeostatic_always_on is set.
+        # Updates run only in train mode when homeostatic_always_on is set,
+        # or while warm_up_homeostat() forces adaptation.
+        if self.homeostatic_enabled and self.training and (
+            self.homeostatic_always_on or self._force_adapt
+        ):
             with torch.no_grad():
                 r_real = spikes.mean().item()
                 delta = self.homeostatic_eta * (r_real - self.spike_rate_target)
-                # Fix order: add first, then clamp
+                # Add first, then clamp, so the step stays inside [0.05, 2.0].
                 self.spike_threshold.data.add_(delta).clamp_(min=0.05, max=2.0)
 
         return resonance
@@ -391,8 +397,33 @@ class WFRNetwork(nn.Module):
         self.target_mode = "frequency"
 
         self.confidence = ResonanceConfidence()
-        # Последний скалярный RC (для readout / RFP); обновляется в forward
+        # Last scalar RC (for readout / RFP); updated in forward.
         self.rc: Optional[torch.Tensor] = None
+
+    def warm_up_homeostat(
+        self,
+        positions: torch.Tensor,
+        steps: int = 1,
+        content_delta: Optional[torch.Tensor] = None,
+    ) -> None:
+        """Explicit warm-up. Temporarily enables threshold updates, then restores mode.
+
+        Eval forward passes do not adapt. Call this before eval if a warm-up is required.
+        """
+        if steps < 1:
+            raise ValueError("steps must be >= 1")
+        was_training = self.training
+        self.train()
+        for layer in self.resonance_layers:
+            layer._force_adapt = True
+        try:
+            with torch.no_grad():
+                for _ in range(steps):
+                    self.forward(positions, content_delta=content_delta)
+        finally:
+            for layer in self.resonance_layers:
+                layer._force_adapt = False
+            self.train(was_training)
 
     @property
     def threshold(self) -> torch.Tensor:

@@ -175,4 +175,4 @@ class WFRLM(nn.Module):
         if self._wave_extra is not None:
             parts.append(self._wave_extra(wave_feat))
         features = torch.cat(parts, dim=-1)
-        return self.head(features)  # Linear или MLP (feat → hidden → vocab)
+        return self.head(features)  # Linear or MLP (feat → hidden → vocab)

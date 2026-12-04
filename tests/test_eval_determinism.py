@@ -58,6 +58,40 @@ def test_eval_mode_deterministic():
         pass  # We'll verify this by the output consistency above
 
 
+def test_eval_ignores_homeostatic_always_on():
+    """Eval must stay deterministic even when homeostatic_always_on is True."""
+    torch.manual_seed(46)
+
+    core = WFRNetwork(
+        num_phases=16,
+        num_fractal_levels=6,
+        num_resonance_layers=4,
+        homeostatic_enabled=True,
+        homeostatic_always_on=True,
+    )
+    model = WFRLM(
+        core_network=core,
+        vocab_size=100,
+        num_phases=16,
+        readout_feat_dim=8,
+    )
+    model.eval()
+
+    seq_len = 16
+    tokens = torch.randint(0, 100, (1, seq_len))
+    positions = torch.arange(seq_len).unsqueeze(0)
+    before = [layer.spike_threshold.detach().clone() for layer in core.resonance_layers]
+
+    with torch.no_grad():
+        out1 = model(positions, tokens)
+        out2 = model(positions, tokens)
+
+    after = [layer.spike_threshold.detach().clone() for layer in core.resonance_layers]
+    for b, a in zip(before, after):
+        assert torch.equal(b, a)
+    assert (out1.logits - out2.logits).abs().max() < 1e-6
+
+
 def test_training_mode_allows_adaptation():
     """Training mode should allow homeostatic adaptation."""
     torch.manual_seed(45)

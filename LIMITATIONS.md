@@ -79,9 +79,9 @@ Time complexity is still ~O(n) in practice on GPU. Sparse or event-driven execut
 
 All results are on character-level WikiText-2 or synthetic tasks. Real-world performance at scale is unknown.
 
-## Recent Corrections (Dec 2024)
+## Recent Corrections (December 2026)
 
-- Removed false claim that "all commits are GPG-signed" (21 of 51 are unverified)
+- Removed the README sentence that every commit is GPG-signed. On `origin/main` at the time of this change (51 commits), `git log --format=%G?` reports 21 commits with no signature (`N`) and 30 with a signature this environment cannot check (`E`), because `gpg.ssh.allowedSignersFile` is not configured.
 - Corrected "infinite context" to "long context with O(N) total memory"
 - Removed "very high energy efficiency" (no power measurements)
 - Clarified "spiking/event-driven" to "densely computed spikes as features"
