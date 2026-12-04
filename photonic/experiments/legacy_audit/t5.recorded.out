@@ -1,0 +1,8 @@
+exact-math phases: max spread across the 16 channels at any position = 0.0 (channels identical => 16 'frequencies' carry 1 scalar)
+alpha 0.21787893772125244 beta range 0.6403712034225464 1.4190131425857544
+position i=       10: |phase(i+1)-phase(i)|=8.22e-02 rad ; |phase(2i)-phase(i)|=0.156 rad
+position i=     1000: |phase(i+1)-phase(i)|=2.90e-03 rad ; |phase(2i)-phase(i)|=0.629 rad
+position i=  1000000: |phase(i+1)-phase(i)|=2.68e-06 rad ; |phase(2i)-phase(i)|=0.099 rad
+position i=100000000: |phase(i+1)-phase(i)|=5.92e-09 rad ; |phase(2i)-phase(i)|=0.219 rad
+within +-50,000 of i=1e6: positions whose exact phase is within 0.01 rad of phase(1e6): 7477
+float32 value of 2*pi*f*i at f=2^15,i=1e8 ~ 20588741525504.0 ulp ~ tensor(2097152.)

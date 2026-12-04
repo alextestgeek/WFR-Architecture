@@ -1,0 +1,206 @@
+device=mps started=2026-11-24 07:57:00 +0300
+torch=2.8.0
+corpus=enwik8 vocab=256 train=90000000 val=5000000
+=== BENCH ===
+  bench phase 5m ...
+    params=4,530,176  142.4 ms/step  21577 tok/s
+    phase nodelta 125.3 ms/step  delta_slowdown=1.14x
+  bench mamba 5m ...
+    params=5,632,640  202.3 ms/step  15184 tok/s
+  bench tf 5m ...
+    params=5,853,184  93.2 ms/step  32961 tok/s
+  bench hyb_phase 5m ...
+    params=5,318,656  139.4 ms/step  22042 tok/s
+  bench hyb_mamba 5m ...
+    params=5,698,368  206.8 ms/step  14855 tok/s
+  bench phase 15m ...
+    params=13,190,784  153.8 ms/step  6660 tok/s
+    phase nodelta 129.6 ms/step  delta_slowdown=1.19x
+  bench mamba 15m ...
+    params=14,293,888  171.7 ms/step  5964 tok/s
+  bench tf 15m ...
+    params=15,867,648  81.3 ms/step  12593 tok/s
+  bench hyb_phase 15m ...
+    params=14,446,624  130.2 ms/step  7865 tok/s
+  bench hyb_mamba 15m ...
+    params=14,322,432  169.6 ms/step  6036 tok/s
+PLAN {
+  "worst_ms_5m": 206.79748058319092,
+  "typical_ms_5m": 142.37348238627115,
+  "epoch_steps": 29296,
+  "lm_5m_steps": 4000,
+  "lm_5m_seeds": 3,
+  "mqar_seeds": 2,
+  "mqar_steps_128": 800,
+  "mqar_steps_256": 500,
+  "do_15m": false,
+  "lm_15m_steps": 0,
+  "lm_15m_seeds": 0,
+  "est_lm_5m_sec": 17417.72459959984
+}
+=== LM 5M phase seed=0 ===
+    step 0/4000 train=5.445 val_ce=5.458 bpc=7.874 t=4s
+    step 200/4000 train=2.068 val_ce=2.135 bpc=3.080 t=248s
+    step 400/4000 train=1.992 val_ce=1.816 bpc=2.620 t=491s
+    step 600/4000 train=1.713 val_ce=1.736 bpc=2.504 t=734s
+    step 800/4000 train=1.584 val_ce=1.711 bpc=2.469 t=983s
+    step 1000/4000 train=1.788 val_ce=1.563 bpc=2.255 t=1227s
+    step 1200/4000 train=1.498 val_ce=1.617 bpc=2.333 t=1470s
+    step 1400/4000 train=1.452 val_ce=1.570 bpc=2.264 t=1713s
+    step 1600/4000 train=1.445 val_ce=1.479 bpc=2.134 t=1955s
+    step 1800/4000 train=1.495 val_ce=1.512 bpc=2.182 t=2197s
+    step 2000/4000 train=1.356 val_ce=1.428 bpc=2.060 t=2442s
+    step 2200/4000 train=1.338 val_ce=1.498 bpc=2.161 t=2689s
+    step 2400/4000 train=1.468 val_ce=1.383 bpc=1.995 t=2932s
+    step 2600/4000 train=1.450 val_ce=1.398 bpc=2.017 t=3174s
+    step 2800/4000 train=1.318 val_ce=1.391 bpc=2.007 t=3423s
+    step 3000/4000 train=1.368 val_ce=1.385 bpc=1.999 t=3677s
+    step 3200/4000 train=1.585 val_ce=1.363 bpc=1.967 t=3933s
+    step 3400/4000 train=1.244 val_ce=1.401 bpc=2.021 t=4187s
+    step 3600/4000 train=1.378 val_ce=1.350 bpc=1.947 t=4443s
+    step 3800/4000 train=1.331 val_ce=1.355 bpc=1.955 t=4690s
+    step 3999/4000 train=1.464 val_ce=1.362 bpc=1.966 t=4936s
+  done val_ce=1.3425 bpc=1.9369 tok/s=2488
+=== LM 5M mamba seed=0 ===
+    step 0/4000 train=5.540 val_ce=5.613 bpc=8.098 t=1s
+    step 200/4000 train=1.874 val_ce=1.963 bpc=2.831 t=45s
+    step 400/4000 train=1.830 val_ce=1.654 bpc=2.386 t=90s
+    step 600/4000 train=1.609 val_ce=1.607 bpc=2.318 t=135s
+    step 800/4000 train=1.465 val_ce=1.592 bpc=2.297 t=179s
+    step 1000/4000 train=1.674 val_ce=1.462 bpc=2.109 t=225s
+    step 1200/4000 train=1.393 val_ce=1.520 bpc=2.192 t=268s
+    step 1400/4000 train=1.354 val_ce=1.482 bpc=2.138 t=312s
+    step 1600/4000 train=1.376 val_ce=1.397 bpc=2.016 t=356s
+    step 1800/4000 train=1.379 val_ce=1.445 bpc=2.085 t=400s
+    step 2000/4000 train=1.273 val_ce=1.362 bpc=1.965 t=444s
+    step 2200/4000 train=1.264 val_ce=1.424 bpc=2.055 t=488s
+    step 2400/4000 train=1.406 val_ce=1.315 bpc=1.897 t=532s
+    step 2600/4000 train=1.397 val_ce=1.336 bpc=1.928 t=577s
+    step 2800/4000 train=1.270 val_ce=1.336 bpc=1.927 t=624s
+    step 3000/4000 train=1.310 val_ce=1.333 bpc=1.923 t=669s
+    step 3200/4000 train=1.529 val_ce=1.320 bpc=1.904 t=714s
+    step 3400/4000 train=1.185 val_ce=1.361 bpc=1.963 t=759s
+    step 3600/4000 train=1.343 val_ce=1.305 bpc=1.882 t=803s
+    step 3800/4000 train=1.288 val_ce=1.312 bpc=1.893 t=848s
+    step 3999/4000 train=1.390 val_ce=1.320 bpc=1.904 t=893s
+  done val_ce=1.2992 bpc=1.8744 tok/s=13744
+=== LM 5M tf seed=0 ===
+    step 0/4000 train=5.679 val_ce=5.656 bpc=8.160 t=1s
+    step 200/4000 train=2.683 val_ce=2.735 bpc=3.946 t=27s
+    step 400/4000 train=2.717 val_ce=2.576 bpc=3.717 t=54s
+    step 600/4000 train=2.466 val_ce=2.499 bpc=3.605 t=80s
+    step 800/4000 train=2.237 val_ce=2.329 bpc=3.361 t=107s
+    step 1000/4000 train=2.347 val_ce=2.138 bpc=3.084 t=133s
+    step 1200/4000 train=2.115 val_ce=2.069 bpc=2.985 t=160s
+    step 1400/4000 train=2.018 val_ce=1.971 bpc=2.843 t=187s
+    step 1600/4000 train=1.919 val_ce=1.850 bpc=2.669 t=214s
+    step 1800/4000 train=1.912 val_ce=1.846 bpc=2.663 t=241s
+    step 2000/4000 train=1.760 val_ce=1.733 bpc=2.500 t=267s
+    step 2200/4000 train=1.721 val_ce=1.813 bpc=2.615 t=292s
+    step 2400/4000 train=1.864 val_ce=1.678 bpc=2.421 t=317s
+    step 2600/4000 train=1.798 val_ce=1.694 bpc=2.445 t=343s
+    step 2800/4000 train=1.722 val_ce=1.656 bpc=2.389 t=368s
+    step 3000/4000 train=1.718 val_ce=1.635 bpc=2.359 t=393s
+    step 3200/4000 train=1.901 val_ce=1.618 bpc=2.334 t=418s
+    step 3400/4000 train=1.666 val_ce=1.653 bpc=2.385 t=444s
+    step 3600/4000 train=1.698 val_ce=1.590 bpc=2.294 t=469s
+    step 3800/4000 train=1.733 val_ce=1.602 bpc=2.311 t=494s
+    step 3999/4000 train=1.795 val_ce=1.623 bpc=2.342 t=520s
+  done val_ce=1.5856 bpc=2.2875 tok/s=23635
+=== LM 5M hyb_phase seed=0 ===
+    step 0/4000 train=5.596 val_ce=5.587 bpc=8.060 t=1s
+    step 200/4000 train=2.285 val_ce=2.370 bpc=3.419 t=33s
+    step 400/4000 train=2.110 val_ce=1.938 bpc=2.797 t=66s
+    step 600/4000 train=1.787 val_ce=1.818 bpc=2.623 t=98s
+    step 800/4000 train=1.643 val_ce=1.774 bpc=2.560 t=131s
+    step 1000/4000 train=1.833 val_ce=1.615 bpc=2.330 t=163s
+    step 1200/4000 train=1.560 val_ce=1.664 bpc=2.401 t=196s
+    step 1400/4000 train=1.517 val_ce=1.607 bpc=2.318 t=229s
+    step 1600/4000 train=1.465 val_ce=1.503 bpc=2.168 t=261s
+    step 1800/4000 train=1.511 val_ce=1.541 bpc=2.224 t=294s
+    step 2000/4000 train=1.369 val_ce=1.442 bpc=2.080 t=326s
+    step 2200/4000 train=1.356 val_ce=1.520 bpc=2.194 t=359s
+    step 2400/4000 train=1.504 val_ce=1.403 bpc=2.025 t=391s
+    step 2600/4000 train=1.465 val_ce=1.408 bpc=2.031 t=424s
+    step 2800/4000 train=1.348 val_ce=1.403 bpc=2.024 t=457s
+    step 3000/4000 train=1.380 val_ce=1.394 bpc=2.012 t=489s
+    step 3200/4000 train=1.610 val_ce=1.380 bpc=1.991 t=522s
+    step 3400/4000 train=1.279 val_ce=1.417 bpc=2.045 t=554s
+    step 3600/4000 train=1.390 val_ce=1.360 bpc=1.962 t=587s
+    step 3800/4000 train=1.348 val_ce=1.368 bpc=1.974 t=620s
+    step 3999/4000 train=1.457 val_ce=1.373 bpc=1.981 t=652s
+  done val_ce=1.3564 bpc=1.9569 tok/s=18829
+=== LM 5M hyb_mamba seed=0 ===
+    step 0/4000 train=5.431 val_ce=5.442 bpc=7.852 t=1s
+    step 200/4000 train=2.112 val_ce=2.181 bpc=3.147 t=45s
+    step 400/4000 train=1.943 val_ce=1.743 bpc=2.514 t=89s
+    step 600/4000 train=1.640 val_ce=1.664 bpc=2.401 t=133s
+    step 800/4000 train=1.500 val_ce=1.634 bpc=2.357 t=177s
+    step 1000/4000 train=1.684 val_ce=1.492 bpc=2.152 t=221s
+    step 1200/4000 train=1.427 val_ce=1.543 bpc=2.226 t=265s
+    step 1400/4000 train=1.404 val_ce=1.502 bpc=2.167 t=309s
+    step 1600/4000 train=1.394 val_ce=1.418 bpc=2.046 t=352s
+    step 1800/4000 train=1.411 val_ce=1.462 bpc=2.109 t=396s
+    step 2000/4000 train=1.298 val_ce=1.374 bpc=1.983 t=439s
+    step 2200/4000 train=1.276 val_ce=1.444 bpc=2.083 t=483s
+    step 2400/4000 train=1.419 val_ce=1.332 bpc=1.922 t=527s
+    step 2600/4000 train=1.412 val_ce=1.347 bpc=1.943 t=571s
+    step 2800/4000 train=1.293 val_ce=1.352 bpc=1.951 t=615s
+    step 3000/4000 train=1.321 val_ce=1.351 bpc=1.948 t=659s
+    step 3200/4000 train=1.544 val_ce=1.334 bpc=1.924 t=703s
+    step 3400/4000 train=1.212 val_ce=1.375 bpc=1.984 t=747s
+    step 3600/4000 train=1.365 val_ce=1.322 bpc=1.907 t=791s
+    step 3800/4000 train=1.288 val_ce=1.333 bpc=1.924 t=835s
+    step 3999/4000 train=1.408 val_ce=1.340 bpc=1.933 t=878s
+  done val_ce=1.3133 bpc=1.8947 tok/s=13971
+=== LM 5M phase seed=1 ===
+    step 0/4000 train=5.514 val_ce=5.433 bpc=7.838 t=3s
+    step 200/4000 train=2.073 val_ce=2.106 bpc=3.038 t=247s
+    step 400/4000 train=1.891 val_ce=1.836 bpc=2.648 t=491s
+    step 600/4000 train=1.705 val_ce=1.741 bpc=2.512 t=736s
+    step 800/4000 train=1.880 val_ce=1.651 bpc=2.381 t=980s
+    step 1000/4000 train=1.688 val_ce=1.598 bpc=2.306 t=1223s
+    step 1200/4000 train=1.438 val_ce=1.601 bpc=2.310 t=1466s
+    step 1400/4000 train=1.450 val_ce=1.567 bpc=2.260 t=1709s
+    step 1600/4000 train=1.504 val_ce=1.531 bpc=2.208 t=1951s
+    step 1800/4000 train=1.377 val_ce=1.484 bpc=2.141 t=2194s
+    step 2000/4000 train=1.488 val_ce=1.437 bpc=2.073 t=2437s
+    step 2200/4000 train=1.353 val_ce=1.400 bpc=2.020 t=2679s
+    step 2400/4000 train=1.307 val_ce=1.399 bpc=2.018 t=2922s
+    step 2600/4000 train=1.377 val_ce=1.455 bpc=2.099 t=3164s
+    step 2800/4000 train=1.387 val_ce=1.416 bpc=2.043 t=3406s
+    step 3000/4000 train=1.404 val_ce=1.368 bpc=1.974 t=3649s
+    step 3200/4000 train=1.440 val_ce=1.348 bpc=1.945 t=3892s
+    step 3400/4000 train=1.371 val_ce=1.344 bpc=1.939 t=4135s
+    step 3600/4000 train=1.352 val_ce=1.411 bpc=2.035 t=4377s
+    step 3800/4000 train=1.266 val_ce=1.427 bpc=2.058 t=4621s
+    step 3999/4000 train=1.331 val_ce=1.375 bpc=1.984 t=4863s
+  done val_ce=1.3555 bpc=1.9556 tok/s=2525
+=== LM 5M mamba seed=1 ===
+    step 0/4000 train=5.633 val_ce=5.576 bpc=8.045 t=1s
+    step 200/4000 train=1.900 val_ce=1.935 bpc=2.792 t=45s
+    step 400/4000 train=1.694 val_ce=1.670 bpc=2.410 t=89s
+    step 600/4000 train=1.551 val_ce=1.593 bpc=2.299 t=133s
+    step 800/4000 train=1.724 val_ce=1.529 bpc=2.206 t=176s
+    step 1000/4000 train=1.551 val_ce=1.498 bpc=2.162 t=220s
+    step 1200/4000 train=1.349 val_ce=1.510 bpc=2.178 t=264s
+    step 1400/4000 train=1.361 val_ce=1.478 bpc=2.132 t=308s
+    step 1600/4000 train=1.408 val_ce=1.446 bpc=2.086 t=352s
+    step 1800/4000 train=1.297 val_ce=1.413 bpc=2.038 t=396s
+    step 2000/4000 train=1.403 val_ce=1.368 bpc=1.974 t=440s
+    step 2200/4000 train=1.280 val_ce=1.330 bpc=1.919 t=483s
+    step 2400/4000 train=1.240 val_ce=1.342 bpc=1.936 t=527s
+    step 2600/4000 train=1.302 val_ce=1.390 bpc=2.006 t=571s
+    step 2800/4000 train=1.314 val_ce=1.359 bpc=1.961 t=615s
+    step 3000/4000 train=1.339 val_ce=1.317 bpc=1.901 t=659s
+    step 3200/4000 train=1.411 val_ce=1.300 bpc=1.876 t=703s
+    step 3400/4000 train=1.302 val_ce=1.307 bpc=1.886 t=747s
+  done val_ce=1.3548 bpc=1.9546 tok/s=13964
+=== MQAR T=128 phase seed=0 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.054
+    mqar T=128 step 200 acc=0.171
+    mqar T=128 step 300 acc=0.168
+    mqar T=128 step 400 acc=0.176
+  acc=0.170
+DONE 2026-11-24 11:49:22 +0300 elapsed 13942.65191912651

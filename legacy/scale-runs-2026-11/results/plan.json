@@ -1,0 +1,14 @@
+{
+  "worst_ms_5m": 206.79748058319092,
+  "typical_ms_5m": 142.37348238627115,
+  "epoch_steps": 29296,
+  "lm_5m_steps": 4000,
+  "lm_5m_seeds": 3,
+  "mqar_seeds": 2,
+  "mqar_steps_128": 800,
+  "mqar_steps_256": 500,
+  "do_15m": false,
+  "lm_15m_steps": 0,
+  "lm_15m_seeds": 0,
+  "est_lm_5m_sec": 17417.72459959984
+}

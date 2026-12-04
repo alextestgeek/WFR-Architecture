@@ -1,0 +1,161 @@
+device=mps started=2026-11-24 14:26:18 Europe/Moscow budget=2.5h deadline=16:56 Europe/Moscow
+torch=2.8.0
+corpus=enwik8 vocab=256 train=90000000 val=5000000
+=== BENCH phase (delta, key-shift) vs phase_nodelta vs mamba ===
+  phase n=4925448 delta=True 243.0 ms/step  12644 tok/s
+  phase_nodelta n=4530176 delta=False 32.1 ms/step  95704 tok/s
+  mamba n=5632640 delta=False 74.7 ms/step  41111 tok/s
+=== MAMBA NOISE RE-EVAL ===
+  loaded ~/wfr-scale/ckpts/mamba_s0.pt
+  mamba fp32 ce=1.3308
+  mamba quant 8-bit ce=1.3673 dce=+0.0365
+  mamba quant 6-bit ce=1.3529 dce=+0.0221
+  mamba quant 4-bit ce=2.1390 dce=+0.8081
+  mamba noise 1% ce=1.3416±0.0107 dce=+0.0108
+  mamba noise 3% ce=1.3212±0.0228 dce=-0.0097
+  mamba noise 10% ce=1.3419±0.0183 dce=+0.0111
+  mamba 8bit+3% ce=1.3365 dce=+0.0057
+=== PHASE+DELTA TRAIN steps=3000 sec/step=0.243 ETA≈15:30 Europe/Moscow hard_limit=16:56 Europe/Moscow ===
+  nparams=4925448 use_delta=True
+    step 0/3000 train=5.425 val_ce=5.422 bpc=7.822 t=4s
+    step 200/3000 train=1.974 val_ce=2.043 bpc=2.947 t=296s
+    step 400/3000 train=1.947 val_ce=1.756 bpc=2.533 t=585s
+    step 600/3000 train=1.655 val_ce=1.670 bpc=2.409 t=866s
+    step 800/3000 train=1.488 val_ce=1.621 bpc=2.338 t=1148s
+    step 1000/3000 train=1.624 val_ce=1.470 bpc=2.121 t=1429s
+    step 1200/3000 train=1.435 val_ce=1.511 bpc=2.179 t=1710s
+    step 1400/3000 train=1.381 val_ce=1.470 bpc=2.121 t=1989s
+    step 1600/3000 train=1.361 val_ce=1.389 bpc=2.004 t=2271s
+    step 1800/3000 train=1.379 val_ce=1.428 bpc=2.061 t=2553s
+    step 2000/3000 train=1.308 val_ce=1.349 bpc=1.947 t=2835s
+    step 2200/3000 train=1.305 val_ce=1.401 bpc=2.022 t=3116s
+    step 2400/3000 train=1.377 val_ce=1.294 bpc=1.867 t=3397s
+    step 2600/3000 train=1.343 val_ce=1.315 bpc=1.897 t=3677s
+    step 2800/3000 train=1.280 val_ce=1.320 bpc=1.904 t=3958s
+    step 2999/3000 train=1.323 val_ce=1.317 bpc=1.900 t=4236s
+  trained val_ce=1.2894 bpc=1.8601 tok/s=2174 steps=3000
+  phase_delta fp32 ce=1.3069
+  phase_delta quant 8-bit ce=1.2958 dce=-0.0110
+  phase_delta quant 6-bit ce=1.3415 dce=+0.0346
+  phase_delta quant 4-bit ce=2.2488 dce=+0.9419
+  phase_delta noise 1% ce=1.3243±0.0098 dce=+0.0175
+  phase_delta noise 3% ce=1.3559±0.0214 dce=+0.0491
+  phase_delta noise 10% ce=2.0166±0.0158 dce=+0.7097
+  phase_delta 8bit+3% ce=1.3520 dce=+0.0451
+=== MQAR T=128 phase+delta seed=0 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=1.000
+    mqar T=128 step 200 acc=1.000
+    mqar T=128 step 300 acc=1.000
+    mqar T=128 step 400 acc=1.000
+    mqar T=128 step 500 acc=1.000
+    mqar T=128 step 600 acc=1.000
+    mqar T=128 step 700 acc=1.000
+    mqar T=128 step 799 acc=1.000
+  acc=1.000 steps=800
+  phase_delta T=128 fp32 acc=1.0000
+  phase_delta T=128 quant 8-bit acc=1.0000 dacc=+0.0000
+  phase_delta T=128 quant 6-bit acc=1.0000 dacc=+0.0000
+  phase_delta T=128 quant 4-bit acc=1.0000 dacc=+0.0000
+  phase_delta T=128 noise 1% acc=1.0000±0.0000 dacc=+0.0000
+  phase_delta T=128 noise 3% acc=1.0000±0.0000 dacc=+0.0000
+  phase_delta T=128 noise 10% acc=1.0000±0.0000 dacc=+0.0000
+  phase_delta T=128 8bit+3% acc=1.0000 dacc=+0.0000
+=== MQAR T=256 phase+delta seed=0 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=1.000
+    mqar T=256 step 200 acc=1.000
+    mqar T=256 step 300 acc=1.000
+    mqar T=256 step 400 acc=1.000
+    mqar T=256 step 499 acc=1.000
+  acc=1.000 steps=500
+  phase_delta T=256 fp32 acc=1.0000
+  phase_delta T=256 quant 8-bit acc=1.0000 dacc=+0.0000
+  phase_delta T=256 quant 6-bit acc=1.0000 dacc=+0.0000
+  phase_delta T=256 quant 4-bit acc=1.0000 dacc=+0.0000
+  phase_delta T=256 noise 1% acc=1.0000±0.0000 dacc=+0.0000
+  phase_delta T=256 noise 3% acc=1.0000±0.0000 dacc=+0.0000
+  phase_delta T=256 noise 10% acc=1.0000±0.0000 dacc=+0.0000
+  phase_delta T=256 8bit+3% acc=1.0000 dacc=+0.0000
+DONE 2026-11-24 16:17:04 Europe/Moscow
+=== COMPARISON dCE vs fp32 ===
+{
+  "phase_nodelta": {
+    "fp32": 1.3882882744073868,
+    "quant_dce": {
+      "8": -0.008800819516181946,
+      "6": 0.05099802215894056,
+      "4": 0.8411414176225662
+    },
+    "noise_dce": {
+      "1pct": 0.03137963116168985,
+      "3pct": 0.06122802396615379,
+      "10pct": 0.6985731254021328
+    },
+    "quant8_noise3_dce": 0.07663756807645172,
+    "quant8_noise3_std": 0.01569465797047235
+  },
+  "mamba": {
+    "fp32": 1.3308211416006088,
+    "quant_dce": {
+      "8": 0.03645627697308851,
+      "6": 0.02207893133163452,
+      "4": 0.8081423044204712
+    },
+    "noise_dce": {
+      "1pct": 0.010825842618942039,
+      "3pct": -0.009658956527709872,
+      "10pct": 0.011103393634160241
+    },
+    "quant8_noise3_dce": 0.0056821127732598065,
+    "quant8_noise3_std": 0.02463467997583189
+  },
+  "phase_delta": {
+    "fp32": 1.3068705747524898,
+    "quant_dce": {
+      "8": -0.011039902766545762,
+      "6": 0.03462896744410182,
+      "4": 0.9419128994146984
+    },
+    "noise_dce": {
+      "1pct": 0.017466163635253773,
+      "3pct": 0.049054650465647276,
+      "10pct": 0.7097215652465823
+    },
+    "quant8_noise3_dce": 0.04511530101299299,
+    "quant8_noise3_std": 0.013806823388958958
+  }
+}
+=== COMPARISON dACC vs fp32 (phase_delta MQAR) ===
+{
+  "128": {
+    "fp32": 1.0,
+    "quant_dacc": {
+      "8": 0.0,
+      "6": 0.0,
+      "4": 0.0
+    },
+    "noise_dacc": {
+      "1pct": 0.0,
+      "3pct": 0.0,
+      "10pct": 0.0
+    },
+    "quant8_noise3_dacc": 0.0,
+    "quant8_noise3_std": 0.0
+  },
+  "256": {
+    "fp32": 1.0,
+    "quant_dacc": {
+      "8": 0.0,
+      "6": 0.0,
+      "4": 0.0
+    },
+    "noise_dacc": {
+      "1pct": 0.0,
+      "3pct": 0.0,
+      "10pct": 0.0
+    },
+    "quant8_noise3_dacc": 0.0,
+    "quant8_noise3_std": 0.0
+  }
+}

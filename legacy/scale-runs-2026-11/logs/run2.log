@@ -1,0 +1,231 @@
+device=mps started=2026-11-24 12:29:12 +0300 budget=3.4h
+torch=2.8.0
+corpus=enwik8 vocab=256 train=90000000 val=5000000
+=== EMU TRAIN phase_nodelta ===
+    step 0/3000 train=5.429 val_ce=5.428 bpc=7.832 t=1s
+    step 200/3000 train=2.021 val_ce=2.097 bpc=3.025 t=34s
+    step 400/3000 train=1.980 val_ce=1.817 bpc=2.621 t=65s
+    step 600/3000 train=1.721 val_ce=1.747 bpc=2.520 t=94s
+    step 800/3000 train=1.562 val_ce=1.714 bpc=2.473 t=128s
+    step 1000/3000 train=1.778 val_ce=1.569 bpc=2.263 t=158s
+    step 1200/3000 train=1.506 val_ce=1.614 bpc=2.328 t=187s
+    step 1400/3000 train=1.467 val_ce=1.563 bpc=2.255 t=216s
+    step 1600/3000 train=1.450 val_ce=1.473 bpc=2.125 t=245s
+    step 1800/3000 train=1.466 val_ce=1.503 bpc=2.168 t=274s
+    step 2000/3000 train=1.328 val_ce=1.418 bpc=2.045 t=304s
+    step 2200/3000 train=1.329 val_ce=1.487 bpc=2.145 t=333s
+    step 2400/3000 train=1.476 val_ce=1.371 bpc=1.979 t=362s
+    step 2600/3000 train=1.450 val_ce=1.387 bpc=2.002 t=403s
+    step 2800/3000 train=1.343 val_ce=1.392 bpc=2.008 t=439s
+    step 2999/3000 train=1.381 val_ce=1.412 bpc=2.037 t=468s
+  trained val_ce=1.3671 bpc=1.9723 tok/s=19668
+  fp32 ce=1.3883
+  quant 8-bit ce=1.3795 dce=-0.0088
+  quant 6-bit ce=1.4393 dce=+0.0510
+  quant 4-bit ce=2.2294 dce=+0.8411
+  noise 1% ce=1.4197±0.0182 dce=+0.0314
+  noise 3% ce=1.4495±0.0081 dce=+0.0612
+  noise 10% ce=2.0869±0.0148 dce=+0.6986
+  8bit+3% ce=1.4649 dce=+0.0766
+=== EMU TRAIN mamba ===
+    step 0/3000 train=5.551 val_ce=5.657 bpc=8.161 t=1s
+    step 200/3000 train=1.842 val_ce=1.921 bpc=2.771 t=45s
+    step 400/3000 train=1.794 val_ce=1.642 bpc=2.369 t=89s
+    step 600/3000 train=1.595 val_ce=1.595 bpc=2.301 t=133s
+    step 800/3000 train=1.450 val_ce=1.590 bpc=2.294 t=177s
+    step 1000/3000 train=1.647 val_ce=1.455 bpc=2.100 t=222s
+    step 1200/3000 train=1.376 val_ce=1.509 bpc=2.177 t=266s
+    step 1400/3000 train=1.351 val_ce=1.480 bpc=2.135 t=310s
+    step 1600/3000 train=1.351 val_ce=1.384 bpc=1.997 t=354s
+    step 1800/3000 train=1.371 val_ce=1.431 bpc=2.064 t=397s
+    step 2000/3000 train=1.270 val_ce=1.351 bpc=1.949 t=441s
+    step 2200/3000 train=1.251 val_ce=1.418 bpc=2.045 t=485s
+    step 2400/3000 train=1.390 val_ce=1.304 bpc=1.881 t=529s
+    step 2600/3000 train=1.386 val_ce=1.327 bpc=1.915 t=573s
+    step 2800/3000 train=1.269 val_ce=1.336 bpc=1.928 t=617s
+    step 2999/3000 train=1.337 val_ce=1.355 bpc=1.955 t=661s
+  trained val_ce=1.3107 bpc=1.8910 tok/s=13923
+  fp32 ce=1.3353
+  quant 8-bit ce=1.3196 dce=-0.0158
+  quant 6-bit ce=1.3638 dce=+0.0284
+  quant 4-bit ce=2.2237 dce=+0.8883
+  FAILED mamba: Expected a 'mps' device type for generator but found 'cpu'
+Traceback (most recent call last):
+  File "~/wfr-scale/src/run2.py", line 272, in main
+    ce = eval_condition(
+  File "~/wfr-scale/.venv/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "~/wfr-scale/src/run2.py", line 176, in eval_condition
+    sd = add_relative_noise(sd, ("A_log", ".D", "dt_proj", "x_proj"), state_rel_noise, gen)
+  File "~/wfr-scale/src/run2.py", line 83, in add_relative_noise
+    noise = torch.randn(v.shape, device=v.device, dtype=v.dtype, generator=generator)
+RuntimeError: Expected a 'mps' device type for generator but found 'cpu'
+=== MQAR T=128 mamba seed=0 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.033
+    mqar T=128 step 200 acc=0.029
+    mqar T=128 step 300 acc=0.028
+    mqar T=128 step 400 acc=0.027
+    mqar T=128 step 500 acc=0.029
+    mqar T=128 step 600 acc=0.035
+    mqar T=128 step 700 acc=0.033
+    mqar T=128 step 799 acc=0.037
+  acc=0.028 steps=800
+=== MQAR T=128 tf seed=0 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.161
+    mqar T=128 step 200 acc=0.164
+    mqar T=128 step 300 acc=0.165
+    mqar T=128 step 400 acc=0.163
+    mqar T=128 step 500 acc=0.168
+    mqar T=128 step 600 acc=0.173
+    mqar T=128 step 700 acc=0.179
+    mqar T=128 step 799 acc=0.177
+  acc=0.173 steps=800
+=== MQAR T=128 hyb_phase seed=0 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.296
+    mqar T=128 step 200 acc=0.986
+    mqar T=128 step 300 acc=0.989
+    mqar T=128 step 400 acc=0.994
+    mqar T=128 step 500 acc=0.999
+    mqar T=128 step 600 acc=1.000
+    mqar T=128 step 700 acc=1.000
+    mqar T=128 step 799 acc=1.000
+  acc=1.000 steps=800
+=== MQAR T=128 hyb_mamba seed=0 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.491
+    mqar T=128 step 200 acc=0.990
+    mqar T=128 step 300 acc=0.993
+    mqar T=128 step 400 acc=0.998
+    mqar T=128 step 500 acc=0.999
+    mqar T=128 step 600 acc=1.000
+    mqar T=128 step 700 acc=1.000
+    mqar T=128 step 799 acc=1.000
+  acc=1.000 steps=800
+=== MQAR T=128 mamba seed=1 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.036
+    mqar T=128 step 200 acc=0.034
+    mqar T=128 step 300 acc=0.031
+    mqar T=128 step 400 acc=0.030
+    mqar T=128 step 500 acc=0.033
+    mqar T=128 step 600 acc=0.034
+    mqar T=128 step 700 acc=0.030
+    mqar T=128 step 799 acc=0.031
+  acc=0.033 steps=800
+=== MQAR T=128 tf seed=1 ===
+    mqar T=128 step 0 acc=0.010
+    mqar T=128 step 100 acc=0.162
+    mqar T=128 step 200 acc=0.167
+    mqar T=128 step 300 acc=0.159
+    mqar T=128 step 400 acc=0.160
+    mqar T=128 step 500 acc=0.172
+    mqar T=128 step 600 acc=0.169
+    mqar T=128 step 700 acc=0.173
+    mqar T=128 step 799 acc=0.174
+  acc=0.177 steps=800
+=== MQAR T=128 hyb_phase seed=1 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.354
+    mqar T=128 step 200 acc=0.989
+    mqar T=128 step 300 acc=0.991
+    mqar T=128 step 400 acc=0.995
+    mqar T=128 step 500 acc=1.000
+    mqar T=128 step 600 acc=1.000
+    mqar T=128 step 700 acc=1.000
+    mqar T=128 step 799 acc=1.000
+  acc=1.000 steps=800
+=== MQAR T=128 hyb_mamba seed=1 ===
+    mqar T=128 step 0 acc=0.000
+    mqar T=128 step 100 acc=0.399
+    mqar T=128 step 200 acc=0.993
+    mqar T=128 step 300 acc=0.993
+    mqar T=128 step 400 acc=0.995
+    mqar T=128 step 500 acc=1.000
+    mqar T=128 step 600 acc=1.000
+    mqar T=128 step 700 acc=1.000
+    mqar T=128 step 799 acc=1.000
+  acc=1.000 steps=800
+=== MQAR T=256 phase_nodelta seed=0 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.033
+    mqar T=256 step 200 acc=0.027
+    mqar T=256 step 300 acc=0.064
+    mqar T=256 step 400 acc=0.092
+    mqar T=256 step 499 acc=0.103
+  acc=0.105 steps=500
+=== MQAR T=256 mamba seed=0 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.029
+    mqar T=256 step 200 acc=0.024
+    mqar T=256 step 300 acc=0.031
+    mqar T=256 step 400 acc=0.032
+    mqar T=256 step 499 acc=0.033
+  acc=0.031 steps=500
+=== MQAR T=256 tf seed=0 ===
+    mqar T=256 step 0 acc=0.001
+    mqar T=256 step 100 acc=0.134
+    mqar T=256 step 200 acc=0.146
+    mqar T=256 step 300 acc=0.144
+    mqar T=256 step 400 acc=0.150
+    mqar T=256 step 499 acc=0.151
+  acc=0.145 steps=500
+=== MQAR T=256 hyb_phase seed=0 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.037
+    mqar T=256 step 200 acc=0.094
+    mqar T=256 step 300 acc=0.579
+    mqar T=256 step 400 acc=0.957
+    mqar T=256 step 499 acc=0.989
+  acc=0.986 steps=500
+=== MQAR T=256 hyb_mamba seed=0 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.031
+    mqar T=256 step 200 acc=0.867
+    mqar T=256 step 300 acc=0.995
+    mqar T=256 step 400 acc=0.999
+    mqar T=256 step 499 acc=1.000
+  acc=1.000 steps=500
+=== MQAR T=256 phase_nodelta seed=1 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.027
+    mqar T=256 step 200 acc=0.030
+    mqar T=256 step 300 acc=0.079
+    mqar T=256 step 400 acc=0.106
+    mqar T=256 step 499 acc=0.122
+  acc=0.123 steps=500
+=== MQAR T=256 mamba seed=1 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.028
+    mqar T=256 step 200 acc=0.030
+    mqar T=256 step 300 acc=0.031
+    mqar T=256 step 400 acc=0.026
+    mqar T=256 step 499 acc=0.033
+  acc=0.030 steps=500
+=== MQAR T=256 tf seed=1 ===
+    mqar T=256 step 0 acc=0.027
+    mqar T=256 step 100 acc=0.131
+    mqar T=256 step 200 acc=0.142
+    mqar T=256 step 300 acc=0.144
+    mqar T=256 step 400 acc=0.150
+    mqar T=256 step 499 acc=0.151
+  acc=0.149 steps=500
+=== MQAR T=256 hyb_phase seed=1 ===
+    mqar T=256 step 0 acc=0.002
+    mqar T=256 step 100 acc=0.031
+    mqar T=256 step 200 acc=0.088
+    mqar T=256 step 300 acc=0.555
+    mqar T=256 step 400 acc=0.967
+    mqar T=256 step 499 acc=0.994
+  acc=0.993 steps=500
+=== MQAR T=256 hyb_mamba seed=1 ===
+    mqar T=256 step 0 acc=0.000
+    mqar T=256 step 100 acc=0.035
+    mqar T=256 step 200 acc=0.550
+    mqar T=256 step 300 acc=0.992
+    mqar T=256 step 400 acc=0.999
+    mqar T=256 step 499 acc=0.999
+  acc=0.999 steps=500
+DONE 2026-11-24 13:47:30 +0300

@@ -1,0 +1,9 @@
+MQAR: 16 key-value pairs, seq len 64, d=64, 2 layers, 2500 steps, chance acc = 0.016
+  attn   seed=0 params= 120576 future-leak=0.0e+00 test acc=1.000 final loss=0.000 (43s)
+  attn   seed=1 params= 120576 future-leak=0.0e+00 test acc=1.000 final loss=0.000 (40s)
+  gconv  seed=0 params= 128768 future-leak=6.0e-07 test acc=0.246 final loss=1.988 (45s)
+  gconv  seed=1 params= 128768 future-leak=6.0e-07 test acc=0.243 final loss=1.988 (32s)
+  conv   seed=0 params= 112128 future-leak=7.2e-07 test acc=0.246 final loss=2.087 (27s)
+  conv   seed=1 params= 112128 future-leak=4.8e-07 test acc=0.246 final loss=2.145 (27s)
+  fixed  seed=0 params= 103936 future-leak=0.0e+00 test acc=0.182 final loss=2.964 (22s)
+  fixed  seed=1 params= 103936 future-leak=0.0e+00 test acc=0.150 final loss=3.068 (23s)
