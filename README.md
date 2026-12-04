@@ -14,6 +14,10 @@ What still stands is the reproducible code, the causality and eval-mode fixes wi
 
 The follow-up question has moved to photonics: whether the phase of light can carry information for an AI model. The working view so far is that optics suits fast, short-lived computation, while a continuous phase does not stay stable long enough to act as memory, so long-lived state should be held in something discrete. That work is ongoing research outside this repository and is not implemented here. This tree has no optical hardware, no photonic noise model, and no measured optics result.
 
+![Multi-scale encoder phases](docs/assets/hero_attractor.png)
+
+*Multi-scale encoder phases from the phase encoder in this repo. Left: the fractal term versus position for five channels. Right: the six fractal levels that sum into channel 0. Software simulation from `scripts/render_attractor.py` (seed=42, 512 positions, untrained `WavePhaseEncoder`, 16 channels, 6 fractal levels, phase lock off, CPU). Not an optical measurement. The power-of-two carriers are exact multiples of \(2\pi\) in real arithmetic, so the wrapped phase stays near angle 0; these curves are the small fractal term (about ±0.2 rad), not a learned attractor.*
+
 ## What the code does
 
 Positions go through a wave phase encoder: a sum of frequency channels plus a smaller fractal (log-position) term, wrapped to \([0, 2\pi)\). A stack of resonance layers turns those phases into a per-position amplitude. Spikes are computed densely at every position and enter the readout only as scalars. The readout is a linear layer or a small MLP. The forward pass does not keep a recurrent state.
