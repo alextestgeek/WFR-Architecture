@@ -1,6 +1,6 @@
 # WFR-Architecture
 
-Research prototype that explores resonance- and phase-based sequence models in PyTorch. It is a software simulation. Token embeddings and the readout still use linear layers (`nn.Linear`). Photonic computing is only a motivation for thinking about phase; this repository does not implement optics.
+Research prototype that explores resonance- and phase-based sequence models in PyTorch. It is a software simulation. Token embeddings and the readout still use linear layers (`nn.Linear`). Photonic computing is the current research question; the code here is still that simulation.
 
 ## Status (December 2026)
 
@@ -12,7 +12,7 @@ What still stands is the reproducible code, the causality and eval-mode fixes wi
 
 ## Current direction
 
-The follow-up question has moved to photonics: whether the phase of light can carry information for an AI model. The working view so far is that optics suits fast, short-lived computation, while a continuous phase does not stay stable long enough to act as memory, so long-lived state should be held in something discrete. That work is ongoing research outside this repository and is not implemented here. This tree has no optical hardware, no photonic noise model, and no measured optics result.
+The current research question is whether the phase of light can carry information for AI. Write-up, research map and planned threshold tests: [docs/photonic-phase/](docs/photonic-phase/) (being added). The working view so far is that optics suits fast, short-lived computation, while a continuous phase does not stay stable long enough to act as memory, so long-lived state should be held in something discrete. No optical hardware result is claimed.
 
 ![Multi-scale encoder phases](docs/assets/hero_attractor.png)
 
