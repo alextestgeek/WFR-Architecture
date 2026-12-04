@@ -1,0 +1,5 @@
+phase-shifter error s=0.02 rad
+N=  4 ideal-fit err=1.1e-08 | noisy rel err=0.0334 | s*sqrt(N)=0.0400 s*sqrt(2N)=0.0566 s*sqrt(log2N)=0.0283
+N=  8 ideal-fit err=4.4e-08 | noisy rel err=0.0522 | s*sqrt(N)=0.0566 s*sqrt(2N)=0.0800 s*sqrt(log2N)=0.0346
+N= 16 ideal-fit err=2.6e-03 | noisy rel err=0.0771 | s*sqrt(N)=0.0800 s*sqrt(2N)=0.1131 s*sqrt(log2N)=0.0400
+N= 32 ideal-fit err=5.1e-03 | noisy rel err=0.1106 | s*sqrt(N)=0.1131 s*sqrt(2N)=0.1600 s*sqrt(log2N)=0.0447

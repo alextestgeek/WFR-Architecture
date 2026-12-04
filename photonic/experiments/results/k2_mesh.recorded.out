@@ -1,0 +1,12 @@
+sigma=0.05
+N=  8 MZIs=  28 | ideal-fit err (unit test, should be ~0): max 2.4e-07 | E0 sim=0.1833 Hamerly sqrt(2N)s=0.2000 | Ec(global re-opt) sim=0.0000 Hamerly (2/3)Ns^2=0.0133 | 44s
+N= 16 MZIs= 120 | ideal-fit err (unit test, should be ~0): max 4.5e-05 | E0 sim=0.2614 Hamerly sqrt(2N)s=0.2828 | Ec(global re-opt) sim=0.0084 Hamerly (2/3)Ns^2=0.0267 | 464s
+N= 32 MZIs= 496 | ideal-fit err (unit test, should be ~0): max 3.2e-02 | E0 sim=0.3721 Hamerly sqrt(2N)s=0.4000 | Ec(global re-opt) sim=0.0244 Hamerly (2/3)Ns^2=0.0533 | 796s
+
+Effective-bit conventions for E=0.0533: {'log2_1overE': 4.23, 'ENOB_6p02': 3.94, 'uniform_3sigma_clip': 5.02, 'uniform_4sigma_clip': 5.44}
+Arbitrary W = U S V^H needs 2 meshes -> E*sqrt(2)=0.0754: {'log2_1overE': 3.73, 'ENOB_6p02': 3.44, 'uniform_3sigma_clip': 4.52, 'uniform_4sigma_clip': 4.94}
+Uncorrected E0=0.40: {'log2_1overE': 1.32, 'ENOB_6p02': 1.03, 'uniform_3sigma_clip': 2.11, 'uniform_4sigma_clip': 2.53}
+
+real	21m45.002s
+user	35m51.392s
+sys	0m2.378s

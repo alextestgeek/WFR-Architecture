@@ -1,0 +1,4 @@
+train chars 10916756 val chars 1144610 vocab 256
+unigram val CE (nats): 3.1673787575427883  ln V = 5.545177444479562
+bigram (prev char only) val CE: 2.45459519664937
+trigram (2 prev chars, backoff to bigram) val CE: 2.0400786122168166

@@ -1,0 +1,4 @@
+N=       512: RC f32+lock=0.9698 | RC f32 nolock=0.9261 | RC exact f64 (base phase=0)=0.9857 | frac of phases off by >0.5 rad (f32 vs exact)=0.087
+N=   131,072: RC f32+lock=0.7114 | RC f32 nolock=0.4570 | RC exact f64 (base phase=0)=0.9753 | frac of phases off by >0.5 rad (f32 vs exact)=0.496
+N= 1,048,576: RC f32+lock=0.6093 | RC f32 nolock=0.2750 | RC exact f64 (base phase=0)=0.9785 | frac of phases off by >0.5 rad (f32 vs exact)=0.652
+N=16,777,216: RC f32+lock=0.4837 | RC f32 nolock=0.0508 | RC exact f64 (base phase=0)=0.9854 | frac of phases off by >0.5 rad (f32 vs exact)=0.815

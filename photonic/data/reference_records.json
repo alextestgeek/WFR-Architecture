@@ -1,0 +1,516 @@
+{
+ "checked": "2026-12-04",
+ "crossref": {
+  "10.1002/pssb.202100345": {
+   "ok": true,
+   "title": "Collective Coherence Resonance in Networks of Optical Neurons",
+   "year": 2021,
+   "author": "Köster",
+   "journal": "physica status solidi (b)"
+  },
+  "10.1007/s12567-021-00385-1": {
+   "ok": true,
+   "title": "High-accuracy thrust measurements of the EMDrive and elimination of false-positive effects",
+   "year": 2021,
+   "author": "Tajmar",
+   "journal": "CEAS Space Journal"
+  },
+  "10.1007/s40766-026-00085-8": {
+   "ok": true,
+   "title": "Memory in integrated photonic neural networks: from physical mechanisms to neuromorphic architectures",
+   "year": 2026,
+   "author": "Foradori",
+   "journal": "La Rivista del Nuovo Cimento"
+  },
+  "10.1038/nature03045": {
+   "ok": true,
+   "title": "A fast low-power optical memory based on coupled micro-ring lasers",
+   "year": 2004,
+   "author": "Hill",
+   "journal": "Nature"
+  },
+  "10.1038/nature10872": {
+   "ok": true,
+   "title": "Experimental verification of Landauer’s principle linking information and thermodynamics",
+   "year": 2012,
+   "author": "Bérut",
+   "journal": "Nature"
+  },
+  "10.1038/nature14025": {
+   "ok": true,
+   "title": "Optically addressable nuclear spins in a solid with a six-hour coherence time",
+   "year": 2015,
+   "author": "Zhong",
+   "journal": "Nature"
+  },
+  "10.1038/nphoton.2010.120": {
+   "ok": true,
+   "title": "Temporal cavity solitons in one-dimensional Kerr media as bits in an all-optical buffer",
+   "year": 2010,
+   "author": "Leo",
+   "journal": "Nature Photonics"
+  },
+  "10.1038/nphoton.2012.2": {
+   "ok": true,
+   "title": "Ultralow-power all-optical RAM based on nanocavities",
+   "year": 2012,
+   "author": "Nozaki",
+   "journal": "Nature Photonics"
+  },
+  "10.1038/nphoton.2015.182": {
+   "ok": true,
+   "title": "Integrated all-photonic non-volatile multi-level memory",
+   "year": 2015,
+   "author": "Ríos",
+   "journal": "Nature Photonics"
+  },
+  "10.1038/s41377-020-0325-9": {
+   "ok": true,
+   "title": "Optical RAM and integrated optical memories: a survey",
+   "year": 2020,
+   "author": "Alexoudi",
+   "journal": "Light: Science &amp; Applications"
+  },
+  "10.1038/s41467-017-00717-y": {
+   "ok": true,
+   "title": "A chip-integrated coherent photonic-phononic memory",
+   "year": 2017,
+   "author": "Merklein",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-020-17919-6": {
+   "ok": true,
+   "title": "Demonstration of chip-based coupled degenerate optical parametric oscillators for realizing a nanophotonic spin-glass",
+   "year": 2020,
+   "author": "Okawachi",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-021-22706-y": {
+   "ok": true,
+   "title": "One-hour coherent optical storage in an atomic frequency comb memory",
+   "year": 2021,
+   "author": "Ma",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-022-33441-3": {
+   "ok": true,
+   "title": "Noise-injected analog Ising machines enable ultrafast statistical sampling and machine learning",
+   "year": 2022,
+   "author": "Böhm",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-023-42739-9": {
+   "ok": true,
+   "title": "Quantum noise and its evasion in feedback oscillators",
+   "year": 2023,
+   "author": "Loughlin",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-024-52064-4": {
+   "ok": true,
+   "title": "Storing light near an exceptional point",
+   "year": 2024,
+   "author": "Zhu",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-025-61637-w": {
+   "ok": true,
+   "title": "Large mode volume integrated Brillouin lasers for scalable ultra-low linewidth and high power",
+   "year": 2025,
+   "author": "Liu",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-025-66154-4": {
+   "ok": true,
+   "title": "Observation of wave amplification and temporal topological state in a non-synthetic photonic time crystal",
+   "year": 2025,
+   "author": "Xiong",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-025-68173-7": {
+   "ok": true,
+   "title": "Reconfigurable all-solid-state topological lasing at arbitrary sites",
+   "year": 2026,
+   "author": "Wu",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41467-026-74265-9": {
+   "ok": true,
+   "title": "Overcoming the thermo-refractive noise limit for a full-spectrum Hertz-linewidth microcomb",
+   "year": 2026,
+   "author": "Zhou",
+   "journal": "Nature Communications"
+  },
+  "10.1038/s41566-022-01003-0": {
+   "ok": true,
+   "title": "A ferroelectric multilevel non-volatile photonic phase shifter",
+   "year": 2022,
+   "author": "Geler-Kremer",
+   "journal": "Nature Photonics"
+  },
+  "10.1038/s41566-026-01985-1": {
+   "ok": true,
+   "title": "Endlessly self-injection-locked photonic integrated lasers",
+   "year": 2026,
+   "author": "Reichler",
+   "journal": "Nature Photonics"
+  },
+  "10.1038/s41567-020-01152-5": {
+   "ok": true,
+   "title": "Quantum diffusion of microcavity solitons",
+   "year": 2021,
+   "author": "Bao",
+   "journal": "Nature Physics"
+  },
+  "10.1038/s41567-023-01975-y": {
+   "ok": true,
+   "title": "Observation of temporal reflection and broadband frequency translation at photonic time interfaces",
+   "year": 2023,
+   "author": "Moussa",
+   "journal": "Nature Physics"
+  },
+  "10.1038/s41586-021-04223-6": {
+   "ok": true,
+   "title": "Deep physical neural networks trained with backpropagation",
+   "year": 2022,
+   "author": "Wright",
+   "journal": "Nature"
+  },
+  "10.1038/s41586-024-07294-3": {
+   "ok": true,
+   "title": "Quantum control of a cat qubit with bit-flip times exceeding ten seconds",
+   "year": 2024,
+   "author": "Réglade",
+   "journal": "Nature"
+  },
+  "10.1038/s41586-024-08354-4": {
+   "ok": true,
+   "title": "Ultrabroadband integrated electro-optic frequency comb in lithium tantalate",
+   "year": 2025,
+   "author": "Zhang",
+   "journal": "Nature"
+  },
+  "10.1038/s41586-025-08854-x": {
+   "ok": true,
+   "title": "Universal photonic artificial intelligence acceleration",
+   "year": 2025,
+   "author": "Ahmed",
+   "journal": "Nature"
+  },
+  "10.1038/s41586-025-09044-5": {
+   "ok": true,
+   "title": "Integrated photonic source of Gottesman–Kitaev–Preskill qubits",
+   "year": 2025,
+   "author": "Larsen",
+   "journal": "Nature"
+  },
+  "10.1038/s44310-024-00004-x": {
+   "ok": true,
+   "title": "Brillouin light storage for 100 pulse widths",
+   "year": 2024,
+   "author": "Stiller",
+   "journal": "npj Nanophotonics"
+  },
+  "10.1063/1.4738989": {
+   "ok": true,
+   "title": "Thermo-optic coefficient of silicon at 1550 nm and cryogenic temperatures",
+   "year": 2012,
+   "author": "Komma",
+   "journal": "Applied Physics Letters"
+  },
+  "10.1088/1367-2630/13/1/013013": {
+   "ok": true,
+   "title": "Highly multimode storage in a crystal",
+   "year": 2011,
+   "author": "Bonarota",
+   "journal": "New Journal of Physics"
+  },
+  "10.1103/PRXQuantum.6.010302": {
+   "ok": true,
+   "title": "Nuclear Spins in a Solid Exceeding 10-Hour Coherence Times for Ultra-Long-Term Quantum Storage",
+   "year": 2025,
+   "author": "Wang",
+   "journal": "PRX Quantum"
+  },
+  "10.1103/PhysRevA.86.063802": {
+   "ok": true,
+   "title": "Quantum limits on phase-preserving linear amplifiers",
+   "year": 2012,
+   "author": "Caves",
+   "journal": "Physical Review A"
+  },
+  "10.1103/PhysRevD.26.1817": {
+   "ok": true,
+   "title": "Quantum limits on noise in linear amplifiers",
+   "year": 1982,
+   "author": "Caves",
+   "journal": "Physical Review D"
+  },
+  "10.1103/PhysRevLett.101.067404": {
+   "ok": true,
+   "title": "Intrinsic Decoherence Mechanisms in the Microcavity Polariton Condensate",
+   "year": 2008,
+   "author": "Love",
+   "journal": "Physical Review Letters"
+  },
+  "10.1103/PhysRevLett.111.033601": {
+   "ok": true,
+   "title": "Stopped Light and Image Storage by Electromagnetically Induced Transparency up to the Regime of One Minute",
+   "year": 2013,
+   "author": "Heinze",
+   "journal": "Physical Review Letters"
+  },
+  "10.1103/PhysRevLett.132.100802": {
+   "ok": true,
+   "title": "Long-lived and Efficient Optomechanical Memory for Light",
+   "year": 2024,
+   "author": "Kristensen",
+   "journal": "Physical Review Letters"
+  },
+  "10.1103/PhysRevLett.134.133801": {
+   "ok": true,
+   "title": "Noise Constraints for Nonlinear Exceptional Point Sensing",
+   "year": 2025,
+   "author": "Zheng",
+   "journal": "Physical Review Letters"
+  },
+  "10.1103/PhysRevX.10.011058": {
+   "ok": true,
+   "title": "Quantum Computing with Rotation-Symmetric Bosonic Codes",
+   "year": 2020,
+   "author": "Grimsmo",
+   "journal": "Physical Review X"
+  },
+  "10.1103/PhysRevX.14.021019": {
+   "ok": true,
+   "title": "Autoparametric Resonance Extending the Bit-Flip Time of a Cat Qubit up to 0.3 s",
+   "year": 2024,
+   "author": "Marquet",
+   "journal": "Physical Review X"
+  },
+  "10.1103/PhysRevX.15.011070": {
+   "ok": true,
+   "title": "Preserving Phase Coherence and Linearity in Cat Qubits with Exponential Bit-Flip Suppression",
+   "year": 2025,
+   "author": "Putterman",
+   "journal": "Physical Review X"
+  },
+  "10.1109/JRPROC.1959.287195": {
+   "ok": true,
+   "title": "The Parametron, a Digital Computing Element Which Utilizes Parametric Oscillation",
+   "year": 1959,
+   "author": "Goto",
+   "journal": "Proceedings of the IRE"
+  },
+  "10.1126/sciadv.abh0952": {
+   "ok": true,
+   "title": "100,000-spin coherent Ising machine",
+   "year": 2021,
+   "author": "Honjo",
+   "journal": "Science Advances"
+  },
+  "10.1126/science.aaa2085": {
+   "ok": true,
+   "title": "Confining the state of light to a quantum manifold by engineered two-photon loss",
+   "year": 2015,
+   "author": "Leghtas",
+   "journal": "Science"
+  },
+  "10.1126/science.abo6213": {
+   "ok": true,
+   "title": "Few-cycle vacuum squeezing in nanophotonics",
+   "year": 2022,
+   "author": "Nehra",
+   "journal": "Science"
+  },
+  "10.1126/science.adk7560": {
+   "ok": true,
+   "title": "Logical states for fault-tolerant quantum computation with propagating light",
+   "year": 2024,
+   "author": "Konno",
+   "journal": "Science"
+  },
+  "10.1126/science.aek6411": {
+   "ok": true,
+   "title": "About time: Observation of time reflection at optical frequencies",
+   "year": 2026,
+   "author": "Segal",
+   "journal": "Science"
+  },
+  "10.1364/OL.41.004526": {
+   "ok": true,
+   "title": "All-optical buffer based on temporal cavity solitons operating at 10  Gb/s",
+   "year": 2016,
+   "author": "Jang",
+   "journal": "Optics Letters"
+  },
+  "10.1364/OL.503126": {
+   "ok": true,
+   "title": "Integrated photonic molecule Brillouin laser with a high-power sub-100-mHz fundamental linewidth",
+   "year": 2023,
+   "author": "Liu",
+   "journal": "Optics Letters"
+  },
+  "10.1515/nanoph-2020-0256": {
+   "ok": true,
+   "title": "Optical Potts machine through networks of three‐photon down‐conversion oscillators",
+   "year": 2018,
+   "author": "Honari‐Latifpour",
+   "journal": "Nanophotonics"
+  },
+  "10.1126/sciadv.ady8963": {
+   "ok": true,
+   "title": "Narrow-linewidth monolithic topological interface state extended laser with optical injection locking",
+   "year": 2025,
+   "author": "Sun",
+   "journal": "Science Advances"
+  }
+ },
+ "arxiv": {
+  "2509.10445": {
+   "title": "Wafer-Scale Squeezed-Light Chips",
+   "first": "Shuai Liu",
+   "date": "2025-09-12"
+  },
+  "2105.03824": {
+   "title": "FNet: Mixing Tokens with Fourier Transforms",
+   "first": "James Lee-Thorp",
+   "date": "2021-05-09"
+  },
+  "2410.13229": {
+   "title": "Quamba: A Post-Training Quantization Recipe for Selective State Space Models",
+   "first": "Hung-Yueh Chiang",
+   "date": "2024-10-17"
+  },
+  "2107.10932": {
+   "title": "FNetAR: Mixing Tokens with Autoregressive Fourier Transforms",
+   "first": "Tim Lou",
+   "date": "2021-07-22"
+  },
+  "2302.10866": {
+   "title": "Hyena Hierarchy: Towards Larger Convolutional Language Models",
+   "first": "Michael Poli",
+   "date": "2023-02-21"
+  },
+  "2505.09663": {
+   "title": "Analog Foundation Models",
+   "first": "Julian Büchel",
+   "date": "2025-05-14"
+  },
+  "1906.09767": {
+   "title": "High-threshold fault-tolerant quantum computation with the Gottesman-Kitaev-Preskill qubit under noise in an optical setup",
+   "first": "Kosuke Fukui",
+   "date": "2019-06-24"
+  },
+  "1607.07154": {
+   "title": "An all-optical buffer based on temporal cavity solitons operating at 10 Gb/s",
+   "first": "Jae K. Jang",
+   "date": "2016-07-25"
+  },
+  "quant-ph/9711021": {
+   "title": "Analog quantum error correction",
+   "first": "Seth Lloyd",
+   "date": "1997-11-15"
+  },
+  "1710.06844": {
+   "title": "Light storage for one second at room temperature",
+   "first": "Or Katz",
+   "date": "2017-10-18"
+  },
+  "2511.04300": {
+   "title": "Self-correcting High-speed Opto-electronic Probabilistic Computer",
+   "first": "Ramy Aboushelbaya",
+   "date": "2025-11-06"
+  },
+  "2307.06617": {
+   "title": "Quantum control of a cat-qubit with bit-flip times exceeding ten seconds",
+   "first": "Ulysse Réglade",
+   "date": "2023-07-13"
+  },
+  "2611.30501": {
+   "title": "1.2 dB Insertion Loss in a Monolithically Integrated Silicon Mach-Zehnder Optical Isolator Using Stoichiometric Ce:YIG",
+   "first": "Zhenyuan Ren",
+   "date": "2026-11-23"
+  },
+  "2307.06761": {
+   "title": "Autoparametric resonance extending the bit-flip time of a cat qubit up to 0.3 s",
+   "first": "Antoine Marquet",
+   "date": "2023-07-13"
+  },
+  "2302.07803": {
+   "title": "Persistent, controllable circulation of a polariton ring condensate",
+   "first": "Q. Yao",
+   "date": "2023-02-15"
+  },
+  "2509.15113": {
+   "title": "Low-rank surrogate modeling and stochastic zero-order optimization for training of neural networks with black-box layers",
+   "first": "Andrei Chertkov",
+   "date": "2025-09-18"
+  },
+  "2604.09512": {
+   "title": "Integrated electro-optic attention nonlinearities for transformers",
+   "first": "Luis Mickeler",
+   "date": "2026-04-10"
+  },
+  "2405.17355": {
+   "title": "Large-scale time-multiplexed nanophotonic parametric oscillators",
+   "first": "Robert M. Gray",
+   "date": "2024-05-27"
+  },
+  "2503.07888": {
+   "title": "An integrated multi-THz tunable linear isolator based on electro-optic non-reciprocal strong coupling",
+   "first": "Gwan In Kim",
+   "date": "2025-03-10"
+  },
+  "2610.30532": {
+   "title": "Laser with $7\\times10^{-18}$ stability",
+   "first": "Ben Lewis",
+   "date": "2026-10-21"
+  },
+  "2308.01009": {
+   "title": "Brillouin light storage for 100 pulse widths",
+   "first": "Birgit Stiller",
+   "date": "2023-08-02"
+  },
+  "2411.15037": {
+   "title": "Ultra-High-Efficiency Dual-Band Thin-Film Lithium Niobate Modulator Incorporating Low-k Underfill with 220 GHz Extrapolated Bandwidth for 390 Gbit/s PAM8 Transmission",
+   "first": "Hao Liu",
+   "date": "2024-11-22"
+  },
+  "2604.11649": {
+   "title": "High-Endurance, Low-loss Sb2Se3 Optical Switches on Silicon Nitride using Transparent Conductive Heaters",
+   "first": "Xingshi Yu",
+   "date": "2026-04-13"
+  },
+  "2510.00371": {
+   "title": "Electrically-pumped soliton microcombs on thin-film lithium niobate",
+   "first": "Xiaomin Lv",
+   "date": "2025-10-01"
+  },
+  "2403.12794": {
+   "title": "Optical Atomic Clock Interrogation Via an Integrated Spiral Cavity Laser",
+   "first": "William Loh",
+   "date": "2024-03-19"
+  },
+  "2312.04927": {
+   "title": "Zoology: Measuring and Improving Recall in Efficient Language Models",
+   "first": "Simran Arora",
+   "date": "2023-12-08"
+  },
+  "2605.15632": {
+   "title": "About Time: Observation of Time-Reflection at Optical Frequencies",
+   "first": "Ohad Segal",
+   "date": "2026-05-15"
+  },
+  "1703.10604": {
+   "title": "Universal mechanism for the binding of temporal cavity solitons",
+   "first": "Yadong Wang",
+   "date": "2017-03-30"
+  },
+  "2612.01973": {
+   "title": "Revisiting \"Edge States\" in Photonic Time Crystals: The Role of Dispersion",
+   "first": "Bryce Dixon",
+   "date": "2026-12-01"
+  }
+ }
+}

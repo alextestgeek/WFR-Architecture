@@ -1,0 +1,1637 @@
+{
+ "meta": {
+  "title": "Research map: can the phase of light carry information for AI?",
+  "status_labels": {
+   "alive": "alive",
+   "check": "needs check",
+   "theory": "needs new theory",
+   "tech": "waiting for technology",
+   "pruned": "pruned",
+   "limit": "limit"
+  },
+  "note": "Evidence rating (n/5) exists only for seven nodes from the unconventional-physics literature pass (three marked exotic tier, four pruned ideas); others are not rated.",
+  "evidence_scale": {
+   "5": "established",
+   "4": "shown in the lab",
+   "3": "theory with partial evidence",
+   "2": "speculation",
+   "1": "fringe"
+  }
+ },
+ "nodes": [
+  {
+   "id": "L1",
+   "short": "Short computations",
+   "title": "Short computations",
+   "status": "alive",
+   "line": "lines",
+   "feeds": null,
+   "reason": "Linear operations in a single optical pass; the phase lives for picoseconds, so noise cannot accumulate.",
+   "exotic": false,
+   "refs": [
+    "ahmed25",
+    "pace25"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "L2",
+   "short": "Memory in phase",
+   "title": "Memory in phase",
+   "status": "check",
+   "line": "lines",
+   "feeds": null,
+   "reason": "Free continuous phase fails as memory; the viable path is a discrete coordinate of a pumped attractor.",
+   "exotic": false,
+   "refs": [],
+   "threshold": {
+    "sweep": "laser linewidth and storage loss (test 1); attractor energy per token",
+    "needed": "free phase: 1 rad after 1 ms needs dnu <= 159 Hz (0.1 rad: 1.6 Hz); 6 bits (sigma <= 0.024 rad) over 1e6 tokens of 1 ns: ~0.09 Hz (recomputed; earlier notes said ~0.2 Hz); discrete coordinate: <= ~10 fJ per token (estimate, not a sourced figure)",
+    "current": "best chip linewidth 31 mHz (4 m coil); serial combs 4.7-200 kHz; discrete-bit retention on chip not measured"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "L3",
+   "short": "Noise as a resource",
+   "title": "Noise as a resource",
+   "status": "check",
+   "line": "lines",
+   "feeds": null,
+   "reason": "Design the model so that noise is part of it (sampling, regularisation, decaying memory); no SSM-with-phase-noise study found.",
+   "exotic": false,
+   "refs": [],
+   "threshold": {
+    "sweep": "phase noise in an SSM layer: sweep linewidth from 1 Hz to 10 MHz",
+    "needed": "tolerable dnu*tau unknown; fails if the threshold moves by less than ~3x",
+    "current": "no SSM/Mamba study with realistic phase noise found"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "mvm",
+   "short": "Optical matrix-vector product",
+   "title": "Short optical matrix-vector multiplication",
+   "status": "alive",
+   "line": "compute",
+   "feeds": "S1",
+   "reason": "What deployed photonic AI chips do: one optical pass is one matrix-vector product, then the result returns to electronics.",
+   "exotic": false,
+   "refs": [
+    "ahmed25",
+    "pace25",
+    "sber26",
+    "liu24tfln"
+   ],
+   "supports": [
+    "Lightmatter, Nature 640, 368 (2025): ResNet, BERT, Atari on a photonic processor",
+    "TFLN modulators: V_pi 1.9 V (C-band), 0.69 fJ/bit, roll-off loss 0.77 dB to 110 GHz [liu24tfln]"
+   ],
+   "weakens": [
+    "Converters (ADC/DAC) can absorb the optical gain: the main known risk of photonic AI (growth-curve risk, not a ban)",
+    "Waveguide loss 0.3-0.7 dB/cm penalises large MZI meshes"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "e1",
+   "short": "E1: 32x32 photonic tile vs LRU/Mamba",
+   "title": "E1: 32x32 photonic tile versus LRU and Mamba baselines",
+   "status": "check",
+   "line": "compute",
+   "feeds": "S1",
+   "reason": "The tile does matrix-vector products, not recurrence; the L/2 noise gain applies only if the state update itself is optical.",
+   "exotic": false,
+   "refs": [
+    "hamerly22",
+    "analogfm",
+    "quamba",
+    "sber26"
+   ],
+   "threshold": {
+    "sweep": "phase-noise sigma of the tile, 1e-3 to 5e-2 rad",
+    "needed": "L* ~ 2/(e sigma): sigma=1e-3 -> ~740 steps; sigma=0.05 -> ~15 (only for an optical state update)",
+    "current": "static mesh error Ec=0.053 for a 32x32 mesh [hamerly22]; company-reported 32x32 tile at 600 MHz [sber26]"
+   },
+   "supports": [
+    "Company-reported 32x32 tile, 600 MHz, >1 TOPS (2*32^2*600e6 = 1.23e12 op/s, our arithmetic)"
+   ],
+   "weakens": [
+    "600 MHz is not 1 ns; accuracy and power not disclosed"
+   ],
+   "status_label": "needs check"
+  },
+  {
+   "id": "e2",
+   "short": "E2: optical DFT instead of attention",
+   "title": "E2: optical Fourier transform instead of attention",
+   "status": "check",
+   "line": "compute",
+   "feeds": "S1",
+   "reason": "Full replacement is unlikely to pass the 0.095-nat threshold; a noisy optical DFT leaks future tokens at about 1.8 sigma.",
+   "exotic": false,
+   "refs": [
+    "fnet",
+    "fnetar",
+    "zoology",
+    "qant",
+    "mickeler26"
+   ],
+   "threshold": {
+    "sweep": "phase sigma of a noisy DFT, 0.005 to 0.05 rad",
+    "needed": "no threshold in sources: valid only while permuting future tokens leaves the loss unchanged; leak 0.009/0.037/0.092 at sigma 0.005/0.02/0.05",
+    "current": "leak of 0.9-9 % even with 2N padding (simulation)"
+   },
+   "supports": [
+    "Q.ANT announces optical-DFT systems for H2 2027 (company press, unverified)",
+    "TFLN electro-optic attention nonlinearity (arXiv:2604.09512)"
+   ],
+   "weakens": [
+    "Commercial optical DFT is supported only by a press release"
+   ],
+   "status_label": "needs check"
+  },
+  {
+   "id": "e3",
+   "short": "E3: noisy-oracle training",
+   "title": "E3: zeroth-order training (astralora) on a noisy MZI oracle",
+   "status": "check",
+   "line": "compute",
+   "feeds": "S1",
+   "reason": "Noise must be inside the oracle and the finite-difference step must be about 1e-2 rad, not 1e-4 rad.",
+   "exotic": false,
+   "refs": [
+    "astralora",
+    "nokia26",
+    "bandy24"
+   ],
+   "threshold": {
+    "sweep": "finite-difference step mu and noise inside the oracle (1 % readout)",
+    "needed": "mu ~ 1e-2 rad",
+    "current": "step 1e-4 rad: estimate ~600x noisier than the signal; the code flag \"noise\" does not make the oracle noisy"
+   },
+   "supports": [
+    "On-chip backpropagation >90 % (Nokia Bell Labs, Nature 651, 927, 2026; unverified)",
+    "410 ps, 92.5 % forward-only training (Bandyopadhyay 2024; unverified)"
+   ],
+   "weakens": [
+    "Networks demonstrated are tiny"
+   ],
+   "status_label": "needs check"
+  },
+  {
+   "id": "cut_core",
+   "short": "WFR as a new digital LLM core",
+   "title": "WFR as a new digital LLM core",
+   "status": "pruned",
+   "line": "compute",
+   "feeds": null,
+   "reason": "Digital-core claims are already covered by RoPE, S4D/LRU, DeltaNet, Mamba-2, Titans, RWKV-7.",
+   "exotic": false,
+   "refs": [
+    "hyena",
+    "lru"
+   ],
+   "note": "Pruned for lack of novelty, not for a physics or math ban. This is outside the stated pruning rule and is listed as a limitation.",
+   "status_label": "pruned"
+  },
+  {
+   "id": "attr",
+   "short": "Discrete phase attractors",
+   "title": "Discrete phase attractors (parametric oscillators)",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "A parametric oscillator holds phase 0 or pi and restores it after a perturbation: it stores one bit, not a number.",
+   "exotic": false,
+   "refs": [
+    "honjo21",
+    "okawachi20",
+    "goto59",
+    "gray24"
+   ],
+   "threshold": {
+    "sweep": "pump energy per oscillator and pump noise",
+    "needed": "fails if >~10 fJ per token or escape probability >~1e-6 per token (planning thresholds, estimates)",
+    "current": "70-OPO chip has a threshold of \"a few pJ\" (not energy per token); on-chip escape time not measured"
+   },
+   "supports": [
+    "70 degenerate OPOs on one TFLN chip, 0/pi phase, independence checked interferometrically; 17.5 GHz [gray24]",
+    "100,512-pulse coherent Ising machine, 890 round trips ~22 ms [honjo21]"
+   ],
+   "weakens": [
+    "70-OPO result shows independent phases, not coupling or retention inside a computation",
+    "In the 100k machine measurement feedback (FPGA) holds the phases; 22 ms is a computation schedule",
+    "Retention at rest on chip not measured"
+   ],
+   "status_label": "needs check"
+  },
+  {
+   "id": "zn",
+   "short": "Multi-level attractors Z_n",
+   "title": "Multi-level attractors Z_n",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "n phase wells instead of 2 give log2(n) bits per oscillator; only theory and numerics exist and wells narrow as n grows.",
+   "exotic": false,
+   "refs": [
+    "honari18",
+    "grimsmo20"
+   ],
+   "threshold": {
+    "sweep": "number of wells n and nonlinearity",
+    "needed": "no threshold in sources; n >= 4 needs strong nonlinearity",
+    "current": "no optical latch with n >= 3 and measured retention"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "combo",
+   "short": "Attractors on a shared reference",
+   "title": "Attractors pumped from one shared reference",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Attractors pumped from one shared comb so that all hold phase relative to one clock; speculative, no prior work found.",
+   "exotic": false,
+   "refs": [
+    "honjo21",
+    "zhou26"
+   ],
+   "threshold": {
+    "sweep": "number of oscillators N under one noisy pump",
+    "needed": "threshold undefined: needs an energy and noise calculation of the shared pump",
+    "current": "no prior work found (speculation)"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "gkp_q",
+   "short": "GKP code in optics",
+   "title": "Gottesman-Kitaev-Preskill code in optics",
+   "status": "tech",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Optical GKP states exist as propagating states (~2.5 dB); fault tolerance needs ~8-12 dB.",
+   "exotic": false,
+   "refs": [
+    "konno24",
+    "larsen25",
+    "gkpthr"
+   ],
+   "threshold": {
+    "sweep": "light squeezing (dB) and mesh loss (test 2)",
+    "needed": "~8-12 dB for fault tolerance",
+    "current": "~2.5 dB effective (free space, 2024); 3x3 lattice on SiN (2025)"
+   },
+   "status_label": "waiting for technology"
+  },
+  {
+   "id": "gkp_c",
+   "short": "Classical analogue of GKP",
+   "title": "Classical analogue of GKP for phase memory",
+   "status": "theory",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Hypothesis: measure a classical phase modulo a 2pi/n lattice and subtract only the lattice error; no device or theory found.",
+   "exotic": false,
+   "refs": [
+    "lloyd97"
+   ],
+   "status_label": "needs new theory"
+  },
+  {
+   "id": "ref",
+   "short": "Shared reference: microcomb",
+   "title": "Shared reference: microcomb",
+   "status": "alive",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "A comb distributes one phase to many elements and common noise cancels; works as a reference, not as a memory.",
+   "exotic": false,
+   "refs": [
+    "zhou26",
+    "lv25",
+    "sun24",
+    "gilmolina25",
+    "zhang25"
+   ],
+   "supports": [
+    "Chip optical frequency division: 100 GHz, -114 dBc/Hz at 10 kHz [sun24]",
+    "Electrically pumped TFLN soliton comb: 200 GHz, >180 nm, 25 mW [lv25]"
+   ],
+   "weakens": [
+    "Serial comb lines 4.7 kHz (TFLN) to 200 kHz (SiN): sigma(1 us)=0.17-1.1 rad; at 4.7 kHz sigma(1 ms)=5.4 rad (our arithmetic)",
+    "Meter-scale coils reach Hz; small rings do not (thermo-refractive floor)"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "laser",
+   "short": "Ultra-narrow locked chip lasers",
+   "title": "Ultra-narrow chip lasers locked to a resonator",
+   "status": "alive",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Locking to a high-Q chip resonator: 31 mHz instantaneous linewidth (4 m coil); integrated linewidths remain tens of Hz to kHz.",
+   "exotic": false,
+   "refs": [
+    "liu25",
+    "heim25",
+    "reichler26",
+    "lewis26",
+    "loh25"
+   ],
+   "supports": [
+    "31 mHz instantaneous linewidth, 41 mW [liu25]",
+    "3-7 Hz fundamental / 27-60 Hz integral (10 m coil) [heim25]",
+    "Off-chip reference: 2.5 mHz [lewis26]"
+   ],
+   "weakens": [
+    "Thermo-refractive floor and coil scale (meters): a 32x32 mesh of small rings does not inherit 31 mHz",
+    "Integral linewidth is not the fundamental linewidth (1/f, TRN)"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "diff",
+   "short": "Differential phase",
+   "title": "Differential phase of two beams from one laser",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Store the phase difference of two beams from one laser; the only continuous variant that fits the budget: tens to hundreds of tokens.",
+   "exotic": false,
+   "refs": [
+    "komma12",
+    "sun25"
+   ],
+   "threshold": {
+    "sweep": "thermal drift dT of the path and length mismatch",
+    "needed": "fails if phase drifts beyond 0.1 rad at dT of tens of mK; needs ~0.1 K stability per mm",
+    "current": "~0.75 rad/K per mm of silicon (our arithmetic); residual 4.2 kHz linewidth -> sigma(1 ms)=5.1 rad"
+   },
+   "supports": [
+    "Injection locking: slave laser follows master [sun25]"
+   ],
+   "weakens": [
+    "Residual linewidth 4.2 kHz gives sigma(1 ms)=5.1 rad (our arithmetic); path mismatch; thermo-refractive noise"
+   ],
+   "status_label": "needs check"
+  },
+  {
+   "id": "delay",
+   "short": "Brillouin storage and delay lines",
+   "title": "Brillouin storage and delay lines",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Two passive ports, not attractors: noise accumulates; about 10-100 tokens.",
+   "exotic": false,
+   "refs": [
+    "merklein17",
+    "stiller24"
+   ],
+   "threshold": {
+    "sweep": "Brillouin retention and line loss (dB/m)",
+    "needed": "retention >= 1 us at GHz bandwidth; very low loss (200 m = 6.8 dB at 0.034 dB/m)",
+    "current": "~10 ns at room temperature, 20.5 ns at 4.2 K; at 2.4 dB/m a 200 m line is ~480 dB"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "iso",
+   "short": "On-chip magneto-optic isolators",
+   "title": "On-chip magneto-optic isolators",
+   "status": "alive",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Ce:YIG isolators on silicon/SiN exist (1.2 dB loss, 27.6 dB isolation, preprint); a component, not a memory.",
+   "exotic": false,
+   "refs": [
+    "ceyig26",
+    "kim25",
+    "shi15"
+   ],
+   "supports": [
+    "Ce:YIG isolator 1.2 dB / 27.6 dB (arXiv:2611.30501, preprint)",
+    "Magnet-free isolation on TFLN: 47.7 dB at 1.45 dB loss [kim25]"
+   ],
+   "weakens": [
+    "~1 nm bandwidth for sputtered Ce:YIG films",
+    "A Kerr-only isolator biased by its own signal is forbidden by dynamic reciprocity [shi15] (source not opened)"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "cryo",
+   "short": "Cryogenic paths",
+   "title": "Cryogenic paths: cooling",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Silicon dn/dT falls by ~1e4 from 300 K to 5 K: a real lever against thermal drift of the differential scheme.",
+   "exotic": false,
+   "refs": [
+    "komma12"
+   ],
+   "threshold": {
+    "sweep": "path temperature, 300 K to 5 K",
+    "needed": "threshold not set: compute how many tokens the phase difference survives at 5 K",
+    "current": "dn/dT of silicon falls ~1e4 towards 5 K"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "native",
+   "short": "Native light state as memory",
+   "title": "Native state of light as memory (discrete coordinate of a pumped attractor)",
+   "status": "alive",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Memory is a discrete coordinate that the dynamics restores (soliton present, ring direction, cavity level); two layers: fast bistable cells and large pinned-soliton memory.",
+   "exotic": false,
+   "refs": [
+    "jang16",
+    "nozaki12"
+   ],
+   "note": "Holds only in the refined form; the general claim that any self-sustained light state forgets noise fails for neutral (Goldstone) directions.",
+   "status_label": "alive"
+  },
+  {
+   "id": "soliton",
+   "short": "Pinned Kerr solitons",
+   "title": "Soliton memory (pinned Kerr solitons)",
+   "status": "alive",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Bit = pulse present or absent in a slot; 4536 bits held for 1 min at room temperature; random access only once per round trip.",
+   "exotic": false,
+   "refs": [
+    "jang16",
+    "leo10",
+    "bao21",
+    "wang17",
+    "lv25"
+   ],
+   "supports": [
+    "Electrically pumped TFLN soliton combs: 200 GHz, >180 nm, 25 mW [lv25]"
+   ],
+   "weakens": [
+    "No on-chip nanosecond \"soliton RAM\" demonstrated"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "bistab",
+   "short": "Bistable nanoresonators",
+   "title": "Bistable nanoresonators and laser triggers",
+   "status": "alive",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Fast small state: which of two stable states is occupied; about 1 fJ per bit and ~50 ps; single cells only, not arrays.",
+   "exotic": false,
+   "refs": [
+    "hill04",
+    "liu10",
+    "nozaki12",
+    "alexoudi20"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "ree",
+   "short": "Rare-earth crystals",
+   "title": "Rare-earth-doped crystals",
+   "status": "tech",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Passive memory of complex amplitude and phase; long-and-narrow or short-and-wide storage, not both; needs a cryostat.",
+   "exotic": false,
+   "refs": [
+    "ma21",
+    "zhong15",
+    "bonarota11",
+    "heinze13"
+   ],
+   "threshold": {
+    "sweep": "efficiency, bandwidth and retention together",
+    "needed": "GHz bandwidth + retention >= 1 us + efficiency of tens of percent",
+    "current": "1 h: ~10 modes, 1 MHz, 0.035-0.05 % (1.7 K); shorter and wider: 1060 modes, 0.93 GHz, 1.6 us, ~1 %"
+   },
+   "supports": [
+    "Claims of ~90 % efficiency and hour-scale light storage rest on news summaries: UNVERIFIED"
+   ],
+   "weakens": [
+    "Cryogenic; ~10 modes, not 1 ns"
+   ],
+   "status_label": "waiting for technology"
+  },
+  {
+   "id": "pcm",
+   "short": "PCM and BaTiO3 as weights",
+   "title": "Phase-change materials and BaTiO3 as weights",
+   "status": "alive",
+   "line": "memory",
+   "feeds": null,
+   "reason": "Alive as weights, not as inter-token state: endurance and write energy fail for nanosecond writes.",
+   "exotic": false,
+   "refs": [
+    "rios15",
+    "geler22",
+    "yu26"
+   ],
+   "supports": [
+    "Sb2Se3 on SiN: 1.4e8 cycles for a 1-bit switch (arXiv:2604.11649)"
+   ],
+   "weakens": [
+    "6 bits repeat only 10 cycles in the same table; the combination \">1.4e8 cycles and >6 bits\" is wrong"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "cut_pol",
+   "short": "Free phase of a polariton condensate",
+   "title": "Free phase of a polariton condensate as a bit",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "The free phase is a Goldstone mode with no restoring force; measured coherence ~150 ps.",
+   "exotic": false,
+   "refs": [
+    "love08",
+    "song25"
+   ],
+   "evidence": 4,
+   "evidence_note": "room-temperature condensates exist; the free phase is a Goldstone mode",
+   "supports": [
+    "Room-temperature condensates: threshold 0.53 W/cm2, linewidth ~0.5 meV [song25]"
+   ],
+   "weakens": [
+    "A 0.5 meV linewidth (~1.2e11 Hz) gives sigma(1 ns) ~ 28 rad (our arithmetic)"
+   ],
+   "note": "Winding-number bits are a different, discrete quantity and are not pruned by this ban.",
+   "status_label": "pruned"
+  },
+  {
+   "id": "cut_free",
+   "short": "Continuous phase stores itself",
+   "title": "Continuous phase stores itself",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "A quantity with no restoring force and no feedback diffuses (Wiener process): 10 kHz -> 7.9 rad and 1 MHz -> 79 rad over 1e6 tokens of 1 ns.",
+   "exotic": false,
+   "refs": [
+    "rpphot"
+   ],
+   "note": "The unprotected analog phase memory is pruned; the planned test 1 revisits it with ideal technology.",
+   "status_label": "pruned"
+  },
+  {
+   "id": "cut_rot",
+   "short": "Rotation adds memory capacity",
+   "title": "Rotation adds memory capacity",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "Rotation does not change the capacity ceiling of a linear associative memory of size d x d (mathematical).",
+   "exotic": false,
+   "refs": [],
+   "status_label": "pruned"
+  },
+  {
+   "id": "cut_comb",
+   "short": "Comb alone as memory",
+   "title": "A frequency comb alone as memory",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "A comb is a shared clock; it does not store a local phase (logical).",
+   "exotic": false,
+   "refs": [
+    "zhou26"
+   ],
+   "status_label": "pruned"
+  },
+  {
+   "id": "cut_mag",
+   "short": "Magnetic/topological phase cleaning",
+   "title": "Magnetic field or topology cleans laser phase",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "No evidence that a magnetic field or topology pushes phase noise below the spontaneous-emission and thermo-refractive floors; isolators stay alive as components.",
+   "exotic": false,
+   "refs": [
+    "wu26",
+    "glasgow",
+    "sun25"
+   ],
+   "evidence": 3,
+   "evidence_note": "defect robustness shown; \"topology narrows the linewidth\" not confirmed (narrowing in the cited work comes from injection locking)",
+   "note": "Pruned on absence of results, not on a proof (stated in the source notes).",
+   "status_label": "pruned"
+  },
+  {
+   "id": "cut_kur",
+   "short": "Kuramoto memory as endless context",
+   "title": "Kuramoto oscillator memory as the core of unbounded context",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "Oscillator associative memory works for few patterns only (capacity ~N/(2 log N) in Hopfield-type schemes; ~2 images in a laser network).",
+   "exotic": false,
+   "refs": [],
+   "status_label": "pruned"
+  },
+  {
+   "id": "exo_dpd",
+   "short": "Two-photon dissipation bit",
+   "title": "Two-photon dissipation: discrete bit (cat states, transfer to optics)",
+   "status": "tech",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Autonomous Z2 stabilisation by two-photon loss: microwave bit-flip times of 0.36 s and >10 s; no optical demonstration.",
+   "exotic": true,
+   "refs": [
+    "marquet24",
+    "reglade24",
+    "leghtas15",
+    "putterman25",
+    "konno24",
+    "larsen25"
+   ],
+   "evidence": 4,
+   "evidence_note": "microwave: bit held 0.36 s to >10 s at ~10 mK; optics not shown",
+   "threshold": {
+    "sweep": "optical two-photon loss kappa_2 and ratio kappa_2/kappa_1 (test 5)",
+    "needed": "kappa_2/2pi ~ 1 MHz at kappa_2/kappa_1 ~ 1e2",
+    "current": "not shown in optics; a passive Q = 1e8 gives only 82 ns (our arithmetic)"
+   },
+   "weakens": [
+    "Phase flip only >490 ns (~490 tokens): the bit is protected, not the superposition phase"
+   ],
+   "status_label": "waiting for technology"
+  },
+  {
+   "id": "exo_slow",
+   "short": "Parking in a slow mode",
+   "title": "Parking bright amplitude in a slow mode (spin wave, membrane, Brillouin phonon)",
+   "status": "check",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "Complex amplitude parked in a slow mode at room temperature (0.4 ms to 430 ms); the phase after 1 ms was never measured.",
+   "exotic": true,
+   "refs": [
+    "katz17",
+    "kristensen24",
+    "zhu24",
+    "stiller24"
+   ],
+   "evidence": 4,
+   "evidence_note": "amplitude lifetime 0.4 ms to 430 ms; phase not measured",
+   "threshold": {
+    "sweep": "phonon number N and storage time",
+    "needed": "~1e2-1e4 phonons suffice (estimate); membrane: n_th = 2.6e6, N = 196 phonons for 1 rad and 1.96e4 for 0.1 rad after 1 ms (simplified formula, speculation)",
+    "current": "phase not measured; lifetimes 430 ms (spin wave), 23 ms (membrane), up to 396 us (phonon)"
+   },
+   "weakens": [
+    "Energy, not phase, was measured in all cited works",
+    "One mode stores one number; a mode array is needed"
+   ],
+   "status_label": "needs check"
+  },
+  {
+   "id": "exo_wind",
+   "short": "Polariton winding-number bit",
+   "title": "Discrete bit: winding number in a polariton ring (persistent current of light)",
+   "status": "tech",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "The bit is the winding number of a circulating condensate, a discrete topological charge, not the free phase; shown for ~10 ns.",
+   "exotic": true,
+   "refs": [
+    "yao23",
+    "caves12"
+   ],
+   "evidence": 4,
+   "evidence_note": "tens to hundreds of round trips at 5-50 K (Yao 2023); not shown at ms",
+   "threshold": {
+    "sweep": "lifetime of the circulation",
+    "needed": "microseconds to milliseconds",
+    "current": "tens to hundreds of round trips (~10 ns) at 5-50 K; polariton lifetime 300-400 ps"
+   },
+   "status_label": "waiting for technology"
+  },
+  {
+   "id": "cut_ptc",
+   "short": "Photonic time crystals as memory",
+   "title": "Photonic time crystals as memory",
+   "status": "pruned",
+   "line": "memory",
+   "feeds": null,
+   "reason": "An amplifier, not a memory: exponential growth amplifies one unstable Floquet mode and does not fix a phase.",
+   "exotic": false,
+   "refs": [
+    "moussa23",
+    "xiong25",
+    "segal26",
+    "dixon26"
+   ],
+   "evidence": 4,
+   "evidence_note": "microwave: shown (2023, 2025); optics: one interface only (2026); periodic optical crystal not shown",
+   "note": "As an amplifier or converter the idea is not pruned; it waits for technology (reversible index switching of order one at optical frequency).",
+   "status_label": "pruned"
+  },
+  {
+   "id": "dissip",
+   "short": "Dissipative stabilisation",
+   "title": "Dissipative stabilisation: the environment as an attractor",
+   "status": "check",
+   "line": "noise",
+   "feeds": "S2",
+   "reason": "Engineered two-photon loss stabilises one bit (microwave); optical transfer is open; it does not squeeze an arbitrary continuous phase.",
+   "exotic": false,
+   "refs": [
+    "reglade24",
+    "putterman25",
+    "leghtas15"
+   ],
+   "threshold": {
+    "sweep": "optical two-photon loss kappa_2 (test 5)",
+    "needed": "kappa_2/2pi ~ 1 MHz at kappa_2/kappa_1 ~ 1e2",
+    "current": "not shown in optics; microwave kappa_2/2pi ~ 2 MHz [marquet24]"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "squeeze",
+   "short": "Squeezed light on chip",
+   "title": "Squeezed light on chip",
+   "status": "alive",
+   "line": "noise",
+   "feeds": "S2",
+   "reason": "2.4-4.9 dB measured on chips; helps phase readout; does not stop free-phase diffusion (at most x2 in laser linewidth in theory).",
+   "exotic": false,
+   "refs": [
+    "nehra22",
+    "wafersq"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "sampler",
+   "short": "Noise as a sampler",
+   "title": "Noise as a sampler: p-bits and Ising machines",
+   "status": "alive",
+   "line": "noise",
+   "feeds": "S3",
+   "reason": "Noise-injected optoelectronic Ising machines sample Boltzmann distributions and train a network at software level; no energy comparison with digital RNGs yet.",
+   "exotic": false,
+   "refs": [
+    "bohm22",
+    "popc25",
+    "honjo21"
+   ],
+   "supports": [
+    "100,000 spins [honjo21]"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "noisy_ssm",
+   "short": "Noise-designed layer",
+   "title": "Layer designed for noise",
+   "status": "check",
+   "line": "noise",
+   "feeds": "S3",
+   "reason": "Train a complex diagonal SSM/LRU with multiplicative phase noise exp(i xi); an open place in the literature.",
+   "exotic": false,
+   "refs": [
+    "foradori26",
+    "wright22"
+   ],
+   "threshold": {
+    "sweep": "linewidth dnu in an SSM/LRU from 1 Hz to 10 MHz (noise exp(i xi), xi ~ N(0, 2 pi dnu tau))",
+    "needed": "fails if the threshold moves by less than ~3x (compare: no noise, noise, Z_n projection)",
+    "current": "no measured tolerable dnu*tau"
+   },
+   "status_label": "needs check"
+  },
+  {
+   "id": "hwa",
+   "short": "Hardware-aware training",
+   "title": "Training with hardware noise",
+   "status": "alive",
+   "line": "noise",
+   "feeds": "S3",
+   "reason": "Train with the same noise as the hardware; the main competitor of E1 and E3.",
+   "exotic": false,
+   "refs": [
+    "wright22",
+    "analogfm"
+   ],
+   "status_label": "alive"
+  },
+  {
+   "id": "cut_sr",
+   "short": "Stochastic resonance keeps memory",
+   "title": "Stochastic resonance keeps memory",
+   "status": "pruned",
+   "line": "noise",
+   "feeds": null,
+   "reason": "Noise helps detect weak signals but speeds escape from wells, shortening retention (inferred from the mechanism).",
+   "exotic": false,
+   "refs": [
+    "kostner21"
+   ],
+   "status_label": "pruned"
+  },
+  {
+   "id": "cut_ep",
+   "short": "Exceptional points as stable elements",
+   "title": "Exceptional points as stable elements",
+   "status": "pruned",
+   "line": "noise",
+   "feeds": null,
+   "reason": "Noise diverges at exceptional points beyond the Petermann factor; harmful for phase memory.",
+   "exotic": false,
+   "refs": [
+    "zheng25",
+    "loughlin23",
+    "wiersig26"
+   ],
+   "evidence": 3,
+   "evidence_note": "against: no fundamental SNR gain (Loughlin 2023); conditional for: quantum Fisher information per photon may be larger (Wiersig 2026, unverified)",
+   "note": "A Petermann factor of 100 on a 10 kHz linewidth gives 79 rad after 1 ms (our arithmetic). Whether EPs help in metrology is a separate, open dispute.",
+   "status_label": "pruned"
+  },
+  {
+   "id": "lim_diff",
+   "short": "Limit: laser phase diffusion",
+   "title": "Limit: laser phase diffusion",
+   "status": "limit",
+   "line": "limits",
+   "feeds": null,
+   "reason": "Spontaneous emission gives a random walk sigma = sqrt(2 pi dnu t); it cannot be bypassed, only referenced, narrowed or pinned to an attractor.",
+   "exotic": false,
+   "refs": [
+    "rpphot"
+   ],
+   "status_label": "limit"
+  },
+  {
+   "id": "lim_q",
+   "short": "Limit: amplifier quantum noise",
+   "title": "Limit: quantum noise of amplifiers, number-phase uncertainty, Landauer",
+   "status": "limit",
+   "line": "limits",
+   "feeds": null,
+   "reason": "A phase-insensitive amplifier adds at least half a quantum of noise; phase ~0.03 rad needs hundreds of photons; Landauer does not constrain.",
+   "exotic": false,
+   "refs": [
+    "caves82",
+    "caves12",
+    "berut12"
+   ],
+   "status_label": "limit"
+  },
+  {
+   "id": "lim_trn",
+   "short": "Limit: thermo-refractive noise",
+   "title": "Limit: thermo-refractive noise and thermal drift",
+   "status": "limit",
+   "line": "limits",
+   "feeds": null,
+   "reason": "Temperature fluctuations change the refractive index; dominant on chip from 2 kHz to 1 MHz; reduced by a large mode volume or cooling.",
+   "exotic": false,
+   "refs": [
+    "liu23"
+   ],
+   "status_label": "limit"
+  }
+ ],
+ "syntheses": [
+  {
+   "id": "S1",
+   "title": "Short computations in light",
+   "status": "synthesis",
+   "summary": "Linear operations (matrix-vector products; if E2 succeeds, a hybrid with an optical Fourier transform and 1-2 attention layers) run in one optical pass and return to electronics. The phase lives for picoseconds, so noise does not accumulate.",
+   "inputs": [
+    "mvm",
+    "e1",
+    "e2",
+    "e3"
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Long-lived state outside the continuous phase",
+   "status": "synthesis",
+   "summary": "State between tokens is held in digital memory or in discrete coordinates of pumped attractors (phase wells 0/pi and Z_n, a pinned soliton in a slot, a bistable resonator) on a shared reference. Continuous phase is acceptable only on a short horizon (tens to hundreds of tokens as a phase difference on a shared reference).",
+   "inputs": [
+    "attr",
+    "zn",
+    "combo",
+    "diff",
+    "delay",
+    "native",
+    "soliton",
+    "bistab",
+    "ree",
+    "ref",
+    "laser",
+    "iso",
+    "squeeze",
+    "dissip",
+    "gkp_q",
+    "gkp_c",
+    "cryo",
+    "exo_dpd",
+    "exo_slow",
+    "exo_wind"
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Noise-tolerant layers",
+   "status": "synthesis",
+   "summary": "The model is designed so that noise is part of it: hardware-aware training, decaying (reservoir) memory, stochastic sampling instead of an exact register.",
+   "inputs": [
+    "hwa",
+    "sampler",
+    "noisy_ssm"
+   ]
+  }
+ ],
+ "theory": {
+  "id": "T",
+  "title": "Working hypothesis v0.1",
+  "status": "draft",
+  "text": "Light is useful for AI as a carrier of short computations: linear operations run in a single optical pass. Long-lived state between tokens is held in digital memory or in discrete coordinates of pumped attractors on a shared reference (including pinned solitons and bistable cells), not in a free continuous phase. Model layers are designed to tolerate noise. A soliton ring keeps an access restriction (period = N slots x 100 ps)."
+ },
+ "plan": [
+  {
+   "n": 1,
+   "title": "Revisit analog phase memory with ideal technology",
+   "sweep": "laser linewidth (31 mHz to 200 kHz), storage loss, readout noise",
+   "question": "Does continuous phase memory over N tokens work with ideal technology? Reference points: 1 rad after 1 ms needs dnu <= 159 Hz; Q = 1.2e12 for a 1 ms photon lifetime; 1 us of delay ~ 75 m of waveguide.",
+   "outcome": "If yes: \"pruned\" becomes \"waiting for technology\" with thresholds. If it fails even then (shot noise in readout, error accumulation in the computation itself): stays pruned.",
+   "nodes": [
+    "cut_free",
+    "lim_diff",
+    "L2"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Squeezing sweep for GKP",
+   "sweep": "squeezing (dB) and mesh loss",
+   "question": "At which squeezing and loss does the code start to protect?",
+   "outcome": "Reference: ~2.5 dB now, ~8-12 dB needed.",
+   "nodes": [
+    "gkp_q"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Lugiato-Lefever soliton ring, 100-1000 slots, laser noise",
+   "sweep": "number of slots; laser phase noise (10 kHz and 1 MHz) plus Langevin noise",
+   "question": "Bit errors, drift of the pinned soliton, interference at 100 ps writes.",
+   "outcome": "Reference: Jang 2016, 1 min ~ 1.25e8 round trips.",
+   "nodes": [
+    "soliton",
+    "native"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Phase attractors and Z_n under noise",
+   "sweep": "pump noise, number of wells n, energy per token",
+   "question": "How many wells survive at realistic noise?",
+   "outcome": "Fails if >~10 fJ per token or escape probability >~1e-6 per token.",
+   "nodes": [
+    "attr",
+    "zn",
+    "combo"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Optical bit from two-photon dissipation",
+   "sweep": "optical kappa_2 and kappa_2/kappa_1",
+   "question": "Where does the bit-flip time start to grow?",
+   "outcome": "Needs kappa_2/2pi ~ 1 MHz at kappa_2/kappa_1 ~ 1e2; microwave reference kappa_2/2pi ~ 2 MHz.",
+   "nodes": [
+    "exo_dpd",
+    "dissip"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "fr_emdrive",
+   "title": "EmDrive: reaction-less thrust from a closed cavity",
+   "law": "conservation of momentum",
+   "note": "Thrust below the photon-rocket value and a balance artefact were reported by Tajmar et al.",
+   "refs": [
+    "tajmar21"
+   ]
+  },
+  {
+   "id": "fr_zpe",
+   "title": "\"Free energy\" from zero-point fluctuations, the Casimir effect or a resonator",
+   "law": "second law of thermodynamics",
+   "note": "Fringe; no source recorded in the working notes.",
+   "refs": []
+  },
+  {
+   "id": "fr_vac",
+   "title": "Noise-free storage of a continuous phase by cooling the vacuum",
+   "law": "fluctuation-dissipation theorem (the vacuum adds half a quantum even at T = 0)",
+   "note": "Fringe as a U(1) memory; no source recorded.",
+   "refs": []
+  },
+  {
+   "id": "fr_amp",
+   "title": "Deterministic noise-free phase-preserving amplification",
+   "law": "Caves bound: at least half a quantum referred to the input at large gain",
+   "note": "Forbidden, not speculative.",
+   "refs": [
+    "caves12",
+    "caves82"
+   ]
+  },
+  {
+   "id": "fr_kerr",
+   "title": "Kerr-only isolator biased by its own signal",
+   "law": "dynamic reciprocity (Shi, Yu, Fan 2015; source not opened)",
+   "note": "Forbidden for this device class; modulated and electro-optic non-reciprocity are allowed.",
+   "refs": [
+    "shi15"
+   ]
+  }
+ ],
+ "refs": {
+  "ahmed25": {
+   "kind": "doi",
+   "id": "10.1038/s41586-025-08854-x",
+   "label": "",
+   "note": "Lightmatter chip. Energy figures (65.5e12 op/s at 78 W) came from an excerpt, not the abstract: unverified."
+  },
+  "pace25": {
+   "kind": "none",
+   "id": "",
+   "label": "Lightelligence PACE, Nature 640, 361 (2025)",
+   "note": "No DOI recorded in the working notes; not opened: unverified."
+  },
+  "sber26": {
+   "kind": "none",
+   "id": "https://www.kommersant.ru/doc/9146275",
+   "label": "Sber 32x32 photonic tile: 600 MHz, >1 TOPS (Kommersant; CNews 30.11.2026)",
+   "note": "Company claim relayed by news media; accuracy and power not disclosed. Unverified."
+  },
+  "liu24tfln": {
+   "kind": "arxiv",
+   "id": "2411.15037",
+   "label": "",
+   "note": "Modulator figures (V_pi 1.9 V, 0.69 fJ/bit) checked against the abstract."
+  },
+  "hamerly22": {
+   "kind": "doi",
+   "id": "10.1038/s41467-022-34308-3",
+   "label": "",
+   "note": "Mesh-error formulas E0 = sqrt(2N) sigma and Ec = (2/3) N sigma^2 as quoted in the internal test audit; bibliographic entry completed afterwards from Crossref."
+  },
+  "analogfm": {
+   "kind": "arxiv",
+   "id": "2505.09663",
+   "label": "",
+   "note": ""
+  },
+  "quamba": {
+   "kind": "arxiv",
+   "id": "2410.13229",
+   "label": "",
+   "note": ""
+  },
+  "fnet": {
+   "kind": "arxiv",
+   "id": "2105.03824",
+   "label": "",
+   "note": ""
+  },
+  "fnetar": {
+   "kind": "arxiv",
+   "id": "2107.10932",
+   "label": "",
+   "note": ""
+  },
+  "hyena": {
+   "kind": "arxiv",
+   "id": "2302.10866",
+   "label": "",
+   "note": ""
+  },
+  "zoology": {
+   "kind": "arxiv",
+   "id": "2312.04927",
+   "label": "",
+   "note": "Theorem 4.4 / Prop. 4.3 as read in the test audit."
+  },
+  "astralora": {
+   "kind": "arxiv",
+   "id": "2509.15113",
+   "label": "",
+   "note": "Code commit e2fe6b1 (2026-10-02) at github.com/AndreiChertkov/astralora was inspected in the audit."
+  },
+  "nokia26": {
+   "kind": "none",
+   "id": "",
+   "label": "Ashtiani et al., Nature 651, 927 (2026), on-chip backpropagation",
+   "note": "No DOI recorded; not opened: unverified."
+  },
+  "bandy24": {
+   "kind": "none",
+   "id": "",
+   "label": "Bandyopadhyay et al., Nat. Photon. 18, 1335 (2024)",
+   "note": "No DOI recorded; not opened: unverified."
+  },
+  "qant": {
+   "kind": "none",
+   "id": "",
+   "label": "Q.ANT Gen 2+ optical DFT (DCD, 19.11.2026; company press)",
+   "note": "Press excerpt only: unverified."
+  },
+  "mickeler26": {
+   "kind": "arxiv",
+   "id": "2604.09512",
+   "label": "",
+   "note": ""
+  },
+  "gray24": {
+   "kind": "arxiv",
+   "id": "2405.17355",
+   "label": "",
+   "note": "Published as Newton (2025), doi 10.1016/j.newton.2025.100108."
+  },
+  "honjo21": {
+   "kind": "doi",
+   "id": "10.1126/sciadv.abh0952",
+   "label": "",
+   "note": "In this machine the phases are held by measurement feedback (FPGA); '22 ms' is the computation schedule, not a bit lifetime."
+  },
+  "okawachi20": {
+   "kind": "doi",
+   "id": "10.1038/s41467-020-17919-6",
+   "label": "",
+   "note": ""
+  },
+  "goto59": {
+   "kind": "doi",
+   "id": "10.1109/JRPROC.1959.287195",
+   "label": "",
+   "note": ""
+  },
+  "grimsmo20": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevX.10.011058",
+   "label": "",
+   "note": ""
+  },
+  "honari18": {
+   "kind": "doi",
+   "id": "10.1515/nanoph-2020-0256",
+   "label": "",
+   "note": ""
+  },
+  "marquet24": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevX.14.021019",
+   "label": "",
+   "note": "Also arXiv:2307.06761; kappa_2/2pi ~ 2 MHz and 0.36 s read from the full text."
+  },
+  "reglade24": {
+   "kind": "doi",
+   "id": "10.1038/s41586-024-07294-3",
+   "label": "",
+   "note": "Also arXiv:2307.06617; 10 s and 490 ns checked against the abstract."
+  },
+  "leghtas15": {
+   "kind": "doi",
+   "id": "10.1126/science.aaa2085",
+   "label": "",
+   "note": ""
+  },
+  "putterman25": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevX.15.011070",
+   "label": "",
+   "note": ""
+  },
+  "konno24": {
+   "kind": "doi",
+   "id": "10.1126/science.adk7560",
+   "label": "",
+   "note": ""
+  },
+  "larsen25": {
+   "kind": "doi",
+   "id": "10.1038/s41586-025-09044-5",
+   "label": "",
+   "note": ""
+  },
+  "gkpthr": {
+   "kind": "arxiv",
+   "id": "1906.09767",
+   "label": "",
+   "note": "Fault-tolerance thresholds of ~8-12 dB squeezing are quoted from this literature as summarised in the notes."
+  },
+  "lloyd97": {
+   "kind": "arxiv",
+   "id": "quant-ph/9711021",
+   "label": "",
+   "note": ""
+  },
+  "zhou26": {
+   "kind": "doi",
+   "id": "10.1038/s41467-026-74265-9",
+   "label": "",
+   "note": "Linewidth 3-15 Hz and integral 1.1 kHz taken from an excerpt: not re-checked in the full text."
+  },
+  "zhang25": {
+   "kind": "doi",
+   "id": "10.1038/s41586-024-08354-4",
+   "label": "",
+   "note": "Cited in the notes for '>2000 comb lines per cm^2'; that specific number is NOT confirmed against this paper (it is an electro-optic comb in lithium tantalate): unverified."
+  },
+  "sun24": {
+   "kind": "none",
+   "id": "",
+   "label": "Sun et al., Nature 627, 540 (2024) (chip optical frequency division); Zhao et al., Nature 627, 546 (2024)",
+   "note": "No DOI recorded; not opened: unverified."
+  },
+  "lv25": {
+   "kind": "arxiv",
+   "id": "2510.00371",
+   "label": "",
+   "note": "25 mW, 200 GHz, >180 nm and 4.7 kHz linewidth read from the full text."
+  },
+  "gilmolina25": {
+   "kind": "none",
+   "id": "",
+   "label": "Gil-Molina et al., Nat. Photon. (2025), SiN soliton combs up to 158 mW",
+   "note": "No DOI recorded: unverified."
+  },
+  "liu25": {
+   "kind": "doi",
+   "id": "10.1038/s41467-025-61637-w",
+   "label": "",
+   "note": "31 mHz instantaneous linewidth (abstract); meter-scale coil resonator."
+  },
+  "heim25": {
+   "kind": "none",
+   "id": "",
+   "label": "Heim et al. (2025), 3-7 Hz fundamental / 27-60 Hz integral, 10 m coil",
+   "note": "No identifier recorded: unverified."
+  },
+  "reichler26": {
+   "kind": "doi",
+   "id": "10.1038/s41566-026-01985-1",
+   "label": "",
+   "note": ""
+  },
+  "lewis26": {
+   "kind": "arxiv",
+   "id": "2610.30532",
+   "label": "",
+   "note": "Off-chip reference laser; submitted 2026-10-21."
+  },
+  "loh25": {
+   "kind": "arxiv",
+   "id": "2403.12794",
+   "label": "",
+   "note": ""
+  },
+  "sun25": {
+   "kind": "doi",
+   "id": "10.1126/sciadv.ady8963",
+   "label": "",
+   "note": "Voigt linewidth 2 MHz (free-running) reduced to 4.2 kHz by injection locking, intrinsic 983 Hz: read from the Crossref abstract. Voigt, not pure Lorentzian."
+  },
+  "liu23": {
+   "kind": "doi",
+   "id": "10.1364/OL.503126",
+   "label": "",
+   "note": "Cited in the notes for the thermo-refractive-noise range 2 kHz-1 MHz; the paper is about a Brillouin laser, so the match to that statement is loose: unverified."
+  },
+  "komma12": {
+   "kind": "doi",
+   "id": "10.1063/1.4738989",
+   "label": "",
+   "note": ""
+  },
+  "merklein17": {
+   "kind": "doi",
+   "id": "10.1038/s41467-017-00717-y",
+   "label": "",
+   "note": ""
+  },
+  "stiller24": {
+   "kind": "doi",
+   "id": "10.1038/s44310-024-00004-x",
+   "label": "",
+   "note": "Also arXiv:2308.01009."
+  },
+  "kim25": {
+   "kind": "arxiv",
+   "id": "2503.07888",
+   "label": "",
+   "note": ""
+  },
+  "ceyig26": {
+   "kind": "arxiv",
+   "id": "2611.30501",
+   "label": "",
+   "note": "Preprint, 2026-11-23."
+  },
+  "jang16": {
+   "kind": "doi",
+   "id": "10.1364/OL.41.004526",
+   "label": "",
+   "note": "Also arXiv:1607.07154. 4536 bits, 10 Gbit/s, ~1 min."
+  },
+  "leo10": {
+   "kind": "doi",
+   "id": "10.1038/nphoton.2010.120",
+   "label": "",
+   "note": "About 15 bits; the '45,000 bit' figure is a calculated ceiling, not data."
+  },
+  "bao21": {
+   "kind": "doi",
+   "id": "10.1038/s41567-020-01152-5",
+   "label": "",
+   "note": ""
+  },
+  "wang17": {
+   "kind": "arxiv",
+   "id": "1703.10604",
+   "label": "",
+   "note": ""
+  },
+  "hill04": {
+   "kind": "doi",
+   "id": "10.1038/nature03045",
+   "label": "",
+   "note": ""
+  },
+  "liu10": {
+   "kind": "none",
+   "id": "",
+   "label": "Liu et al. (2010), nanocavity switch, 60 ps, 1.8 fJ",
+   "note": "No identifier recorded: unverified."
+  },
+  "nozaki12": {
+   "kind": "doi",
+   "id": "10.1038/nphoton.2012.2",
+   "label": "",
+   "note": ""
+  },
+  "alexoudi20": {
+   "kind": "doi",
+   "id": "10.1038/s41377-020-0325-9",
+   "label": "",
+   "note": ""
+  },
+  "ma21": {
+   "kind": "doi",
+   "id": "10.1038/s41467-021-22706-y",
+   "label": "",
+   "note": "Heat load: 300 W RF amplifier (per notes)."
+  },
+  "zhong15": {
+   "kind": "doi",
+   "id": "10.1038/nature14025",
+   "label": "",
+   "note": "The 6-hour figure is nuclear-spin coherence, not light retrieval."
+  },
+  "bonarota11": {
+   "kind": "doi",
+   "id": "10.1088/1367-2630/13/1/013013",
+   "label": "",
+   "note": ""
+  },
+  "heinze13": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevLett.111.033601",
+   "label": "",
+   "note": ""
+  },
+  "rios15": {
+   "kind": "doi",
+   "id": "10.1038/nphoton.2015.182",
+   "label": "",
+   "note": ""
+  },
+  "geler22": {
+   "kind": "doi",
+   "id": "10.1038/s41566-022-01003-0",
+   "label": "",
+   "note": ""
+  },
+  "yu26": {
+   "kind": "arxiv",
+   "id": "2604.11649",
+   "label": "",
+   "note": "Table values for Ce:YIG cell and memristor cited via this table; not checked at the original sources: unverified."
+  },
+  "love08": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevLett.101.067404",
+   "label": "",
+   "note": "CdTe microcavity, coherence ~150 ps."
+  },
+  "song25": {
+   "kind": "none",
+   "id": "",
+   "label": "Song et al., Sci. Adv. (2025), room-temperature polariton condensates",
+   "note": "No identifier recorded: unverified."
+  },
+  "yao23": {
+   "kind": "arxiv",
+   "id": "2302.07803",
+   "label": "",
+   "note": "Polariton lifetime 300-400 ps and 13.2 ns polling read from the full text."
+  },
+  "rpphot": {
+   "kind": "none",
+   "id": "https://www.rp-photonics.com/schawlow_townes_linewidth.html",
+   "label": "RP Photonics Encyclopedia: Schawlow-Townes linewidth",
+   "note": "Encyclopedia page, not a primary source."
+  },
+  "caves82": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevD.26.1817",
+   "label": "",
+   "note": ""
+  },
+  "caves12": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevA.86.063802",
+   "label": "",
+   "note": ""
+  },
+  "berut12": {
+   "kind": "doi",
+   "id": "10.1038/nature10872",
+   "label": "",
+   "note": "Experimental test of Landauer's principle; the bound itself is not re-derived here."
+  },
+  "zheng25": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevLett.134.133801",
+   "label": "",
+   "note": ""
+  },
+  "loughlin23": {
+   "kind": "doi",
+   "id": "10.1038/s41467-023-42739-9",
+   "label": "",
+   "note": "Cited in the notes as 'Loughlin & Sudhir 2024' (no fundamental SNR gain at exceptional points)."
+  },
+  "wiersig26": {
+   "kind": "none",
+   "id": "",
+   "label": "Wiersig (2026), quantum Fisher information per photon at exceptional points",
+   "note": "No identifier recorded: unverified."
+  },
+  "wu26": {
+   "kind": "doi",
+   "id": "10.1038/s41467-025-68173-7",
+   "label": "",
+   "note": ""
+  },
+  "glasgow": {
+   "kind": "none",
+   "id": "",
+   "label": "Glasgow ePrints 352246 (topological laser, ~126 kHz linewidth)",
+   "note": "Repository record not re-opened: unverified."
+  },
+  "nehra22": {
+   "kind": "doi",
+   "id": "10.1126/science.abo6213",
+   "label": "",
+   "note": ""
+  },
+  "wafersq": {
+   "kind": "arxiv",
+   "id": "2509.10445",
+   "label": "",
+   "note": ""
+  },
+  "bohm22": {
+   "kind": "doi",
+   "id": "10.1038/s41467-022-33441-3",
+   "label": "",
+   "note": ""
+  },
+  "popc25": {
+   "kind": "arxiv",
+   "id": "2511.04300",
+   "label": "",
+   "note": "Preprint."
+  },
+  "wright22": {
+   "kind": "doi",
+   "id": "10.1038/s41586-021-04223-6",
+   "label": "",
+   "note": ""
+  },
+  "foradori26": {
+   "kind": "doi",
+   "id": "10.1007/s40766-026-00085-8",
+   "label": "",
+   "note": ""
+  },
+  "kostner21": {
+   "kind": "doi",
+   "id": "10.1002/pssb.202100345",
+   "label": "",
+   "note": "Used in the notes for 'stochastic resonance shortens retention'; the match to that exact claim is loose: unverified."
+  },
+  "moussa23": {
+   "kind": "doi",
+   "id": "10.1038/s41567-023-01975-y",
+   "label": "",
+   "note": ""
+  },
+  "xiong25": {
+   "kind": "doi",
+   "id": "10.1038/s41467-025-66154-4",
+   "label": "",
+   "note": ""
+  },
+  "segal26": {
+   "kind": "doi",
+   "id": "10.1126/science.aek6411",
+   "label": "",
+   "note": "Published 2026-12-03; arXiv:2605.15632."
+  },
+  "dixon26": {
+   "kind": "arxiv",
+   "id": "2612.01973",
+   "label": "",
+   "note": "Submitted 2026-12-01."
+  },
+  "katz17": {
+   "kind": "arxiv",
+   "id": "1710.06844",
+   "label": "",
+   "note": "430 ms from the HTML version; abstract states 'storage for one second'."
+  },
+  "kristensen24": {
+   "kind": "doi",
+   "id": "10.1103/PhysRevLett.132.100802",
+   "label": "",
+   "note": ""
+  },
+  "zhu24": {
+   "kind": "doi",
+   "id": "10.1038/s41467-024-52064-4",
+   "label": "",
+   "note": "Lifetimes 396/173/81/32 us were read from figure captions: unverified."
+  },
+  "tajmar21": {
+   "kind": "doi",
+   "id": "10.1007/s12567-021-00385-1",
+   "label": "",
+   "note": ""
+  },
+  "shi15": {
+   "kind": "none",
+   "id": "",
+   "label": "Shi, Yu, Fan (2015), dynamic reciprocity of time-modulated systems",
+   "note": "Not opened: unverified."
+  },
+  "jacques19": {
+   "kind": "none",
+   "id": "",
+   "label": "Jacques et al. (2019), thermo-optic phase shifter reprogramming ~2-6 us",
+   "note": "No identifier recorded: unverified."
+  },
+  "hardwareaware": {
+   "kind": "none",
+   "id": "",
+   "label": "Hardware-aware training for in-memory computing, Rasch et al., arXiv:2302.08469",
+   "note": "Listed for context only."
+  },
+  "lru": {
+   "kind": "arxiv",
+   "id": "2303.06349",
+   "label": "",
+   "note": ""
+  }
+ }
+}

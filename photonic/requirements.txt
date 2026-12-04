@@ -1,0 +1,7 @@
+# Needed to run the checks and tests
+pytest>=7
+# Needed only to re-render the figures
+matplotlib>=3.7
+numpy>=1.24
+# Needed only for the optional audit simulations in experiments/audit_sims
+# torch>=2.0   (k3_mqar.py, k3_mesh_dft.py use it; the others use numpy only)

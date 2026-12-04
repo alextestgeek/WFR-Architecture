@@ -1,0 +1,16 @@
+unit tests passed: butterfly FFT == np.fft.fft(norm='ortho'); inverse round-trip == identity
+sigma=0.02 rad per phase element
+     N  (a) input-phase  (b) butterfly  s*sqrt(log2N) (c) unnorm abs err  s*sqrt(N)
+     8           0.0195         0.0317         0.0346             0.0534     0.0566
+    32           0.0193         0.0449         0.0447             0.1131     0.1131
+   128           0.0198         0.0531         0.0529             0.2247     0.2263
+   512           0.0199         0.0599         0.0600             0.4512     0.4525
+  2048           0.0200         0.0664         0.0663             0.9052     0.9051
+
+(d) causal FFT convolution y = IFFT(FFT(x)*FFT(h)) leakage of FUTURE inputs into PAST outputs
+  no padding (P=N, circular):        ||J_future||/||J_past|| = 0.317   <- leaks heavily
+  pad to 2N-1:                        = 3.11e-16
+  pad to 2N (ideal transforms):       = 1.37e-16
+  pad to 2N, NOISY butterfly sig=0.005: = 9.176e-03   <- causality broken at the noise level (~sigma*sqrt(2 log2 2N)=0.019)
+  pad to 2N, NOISY butterfly sig=0.02: = 3.668e-02   <- causality broken at the noise level (~sigma*sqrt(2 log2 2N)=0.075)
+  pad to 2N, NOISY butterfly sig=0.05: = 9.175e-02   <- causality broken at the noise level (~sigma*sqrt(2 log2 2N)=0.187)

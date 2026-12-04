@@ -1,0 +1,3 @@
+MQAR: 8 key-value pairs, seq len 32, d=64, 2 layers, 5000 steps, chance acc = 0.016
+  hconv  seed=0 params= 123136 future-leak=4.8e-07 test acc=0.773 final loss=0.611 (59s)
+  hconv  seed=1 params= 123136 future-leak=3.6e-07 test acc=0.723 final loss=0.689 (49s)

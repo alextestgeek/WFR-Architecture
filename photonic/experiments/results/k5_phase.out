@@ -1,0 +1,31 @@
+[convention check] simulated dnu=1e+06 Hz -> measured PSD FWHM = 8.516e+05 Hz (expect ~1e+06; periodogram+smoothing estimate, ~10-20% bias)
+[convention check] |<E(t+tau)E*(t)>| at tau=1e-07s: sim=0.7314, exp(-pi*dnu*tau)=0.7304
+[convention check] |<E(t+tau)E*(t)>| at tau=3e-07s: sim=0.3849, exp(-pi*dnu*tau)=0.3897
+[convention check] Var[dphi] at tau=2.0e-07s: sim=1.2623, 2*pi*dnu*tau=1.2566
+
+RMS phase sqrt(2*pi*dnu*tau), 1 ns/token:
+  dnu=  1e-02 Hz: 1 tok 7.93e-06 rad | 1e3 tok 0.000251 rad | 1e6 tok 0.00793 rad
+  dnu=  1e+02 Hz: 1 tok 7.93e-04 rad | 1e3 tok 0.0251 rad | 1e6 tok 0.793 rad
+  dnu=  1e+04 Hz: 1 tok 7.93e-03 rad | 1e3 tok 0.251 rad | 1e6 tok 7.93 rad
+  dnu=  1e+06 Hz: 1 tok 7.93e-02 rad | 1e3 tok 2.51 rad | 1e6 tok 79.3 rad
+
+Self-homodyne: if signal and reference come from the SAME laser, what matters is the path-length mismatch dL:
+  dnu=1 MHz, mismatch 0.1 cm (tau=5.0e-12s): rms 5.60e-03 rad
+  dnu=1 MHz, mismatch 1.0 cm (tau=5.0e-11s): rms 1.77e-02 rad
+  dnu=1 MHz, mismatch 20.0 cm (tau=1.0e-09s): rms 7.93e-02 rad
+
+Information in one stored phase with Gaussian uncertainty s (wrapped): I ~ log2(2*pi) - h(wrapped normal) bits
+  s=0.008 rad ->  7.57 bits per phase
+  s=0.080 rad ->  4.25 bits per phase
+  s=0.250 rad ->  2.60 bits per phase
+  s=1.000 rad ->  0.61 bits per phase
+  s=2.500 rad ->  0.00 bits per phase
+  s=7.900 rad ->  0.00 bits per phase
+
+Photon lifetime (storage) limit: tau_p = Q/(2*pi*f), f=193.4 THz (1550 nm)
+  Q=1e+05: tau_p=0.0823 ns = 0.0823 tokens @1ns
+  Q=1e+06: tau_p=0.823 ns = 0.823 tokens @1ns
+  Q=1e+07: tau_p=8.23 ns = 8.23 tokens @1ns
+  Q=1e+09: tau_p=823 ns = 823 tokens @1ns
+  delay 1 us: fiber 204 m (0.2 dB/km -> 0.0408 dB) | on-chip Si/SiN waveguide n_g~4: 75 m (1 dB/cm -> 7.5e+03 dB; 0.1 dB/m ultra-low-loss SiN -> 7.5 dB)
+  delay 1000 us: fiber 2.04e+05 m (0.2 dB/km -> 40.8 dB) | on-chip Si/SiN waveguide n_g~4: 7.5e+04 m (1 dB/cm -> 7.5e+06 dB; 0.1 dB/m ultra-low-loss SiN -> 7.5e+03 dB)

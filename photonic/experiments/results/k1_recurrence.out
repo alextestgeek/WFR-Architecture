@@ -1,0 +1,30 @@
+=== (1) stationary state-noise variance, complex lam=r*e^{i0.3}, r=1-1/L ===
+     L   theory s2/(1-r2)     L/2*s2          sim ratio sim/theory
+    10         5.2632e-04 5.0000e-04   5.2604e-04            0.999
+   100         5.0251e-03 5.0000e-03   5.0192e-03            0.999
+  1000         5.0025e-02 5.0000e-02   5.0296e-02            1.005
+
+=== (2) SNR of recalling token at lag L, LRU-normalized input gamma=sqrt(1-r^2) ===
+signal: one token u0=1 at t=0 (other inputs zero); noise either at INPUT (u+n) or in STATE (xi)
+L=   10: SNR(input noise) th= 2.63e+02 sim= 2.57e+02 | SNR(state noise) th= 5.00e+01 sim= 4.89e+01 | ratio=     5.3 (~1/gam^2 ~ L/2=5)
+L=  100: SNR(input noise) th= 3.08e+01 sim= 3.15e+01 | SNR(state noise) th= 6.13e-01 sim= 6.32e-01 | ratio=    50.3 (~1/gam^2 ~ L/2=50)
+L= 1000: SNR(input noise) th= 3.13e+00 sim= 3.11e+00 | SNR(state noise) th= 6.25e-03 sim= 5.33e-03 | ratio=   500.3 (~1/gam^2 ~ L/2=500)
+
+=== (3) multiplicative phase noise on lam: lam_t = r*e^{i(theta+delta_t)}, delta~N(0,sp^2) ===
+lag k=    10: |E e^(i*phase)| sim=0.9995  theory exp(-k*sp^2/2)=0.9995
+lag k=   100: |E e^(i*phase)| sim=0.9950  theory exp(-k*sp^2/2)=0.9950
+lag k=  1000: |E e^(i*phase)| sim=0.9505  theory exp(-k*sp^2/2)=0.9512
+lag k= 10000: |E e^(i*phase)| sim=0.6074  theory exp(-k*sp^2/2)=0.6065
+
+=== (4) torus |lam|=1 with additive state noise: Var grows linearly t*s2 (no stationary limit) ===
+t=   100: var sim=1.006e-02 theory t*s2=1.000e-02
+t=  1000: var sim=1.014e-01 theory t*s2=1.000e-01
+t= 10000: var sim=1.033e+00 theory t*s2=1.000e+00
+
+=== (5) static detuning: lam implemented as lam*e^{i*eps} (calibration error), eps=1e-3 ===
+lag     10: phase error = k*eps = 0.010 rad (grows LINEARLY, deterministic -> calibratable/trainable, not averaging)
+lag    100: phase error = k*eps = 0.100 rad (grows LINEARLY, deterministic -> calibratable/trainable, not averaging)
+lag   1000: phase error = k*eps = 1.000 rad (grows LINEARLY, deterministic -> calibratable/trainable, not averaging)
+lag  10000: phase error = k*eps = 10.000 rad (grows LINEARLY, deterministic -> calibratable/trainable, not averaging)
+
+Bits lost to state-noise amplification ~ 0.5*log2(L/2): {10: np.float64(1.16), 100: np.float64(2.82), 1000: np.float64(4.48), 10000: np.float64(6.14), 1000000: np.float64(9.47)}
