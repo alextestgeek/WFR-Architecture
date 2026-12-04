@@ -861,7 +861,13 @@ def main() -> None:
     )
     p.add_argument("--train-seed", type=int, default=42)
     p.add_argument("--val-seed", type=int, default=4242)
-    p.add_argument("--init-seed", type=int, default=42, help="инициализация весов WFRLM/ядра (воспроизводимость)")
+    p.add_argument("--init-seed", type=int, default=42, help="WFRLM/core weight initialization (reproducibility)")
+    p.add_argument(
+        "--seeds",
+        type=int,
+        default=5,
+        help="Number of seeds to run. Seed i uses init_seed+i and train_seed+i (default: 5).",
+    )
     p.add_argument("--log-json", type=Path, default=None)
     p.add_argument("--log-every-epochs", type=int, default=2)
     p.add_argument("--epoch-json", type=Path, default=None, help="пошаговый лог по эпохам (train/val CE)")
@@ -980,65 +986,91 @@ def main() -> None:
         epoch_csv = args.epoch_csv
         manifest_path = args.manifest_json
 
-    epoch_json = args.epoch_json or (
+    if args.seeds < 1:
+        raise SystemExit("--seeds must be >= 1")
+
+    epoch_json_base = args.epoch_json or (
         (out_dir / f"wikitext08_wikipush_epoch_{ts}.json") if args.wiki_push else (out_dir / "wikitext08_epoch_log.json")
     )
+    summaries = []
+    base_init = args.init_seed
+    base_train = args.train_seed
+    for seed_index in range(args.seeds):
+        init_seed = base_init + seed_index
+        train_seed = base_train + seed_index
+        epoch_json = epoch_json_base
+        seed_csv = epoch_csv
+        seed_manifest = manifest_path
+        seed_plot = wiki_plot
+        if args.seeds > 1:
+            epoch_json = Path(str(epoch_json_base).replace(".json", f"_seed{init_seed}.json"))
+            if epoch_csv is not None:
+                seed_csv = Path(str(epoch_csv).replace(".csv", f"_seed{init_seed}.csv"))
+            if manifest_path is not None:
+                seed_manifest = Path(str(manifest_path).replace(".json", f"_seed{init_seed}.json"))
+            if wiki_plot is not None:
+                seed_plot = Path(str(wiki_plot).replace(".png", f"_seed{init_seed}.png"))
 
-    r = train_wikitext_run(
-        corpus,
-        epochs=epochs,
-        seq_len=seq_len,
-        batch_size=args.batch_size,
-        num_train_batches=n_train,
-        num_val_batches=n_val,
-        use_rfp=not args.no_rfp,
-        rfp_interval=args.rfp_interval,
-        rfp_version=args.rfp_version,
-        online_rfp=args.online_rfp,
-        homeostatic_always_on=not args.no_homeostatic_always_on,
-        spike_rate_target=args.spike_rate_target,
-        train_seed=args.train_seed,
-        val_seed=args.val_seed,
-        init_seed=args.init_seed,
-        lr=args.lr,
-        optimizer=args.optimizer,
-        grad_clip_norm=args.grad_clip_norm,
-        log_path=args.log_json,
-        log_every_epochs=log_every,
-        save_png=not args.no_png,
-        epoch_json_path=epoch_json,
-        verbose_epochs=verbose_epochs,
-        integrity_checks=not args.no_integrity,
-        manifest_path=manifest_path,
-        epoch_csv_path=epoch_csv,
-        pos_mode=args.pos_mode,
-        content_mode=args.content_mode,
-        content_scale=args.content_scale,
-        num_resonance_layers=num_layers,
-        plot_path=wiki_plot,
-        loss_mode=args.loss_mode,
-        readout_feat_dim=args.readout_feat_dim,
-        readout_mlp_hidden=args.readout_mlp_hidden,
-        content_neighbor_mix=args.content_neighbor_mix,
-        phase_causal_kernel=args.phase_causal_kernel,
-        readout_wave_kernel=args.readout_wave_kernel,
-    )
+        r = train_wikitext_run(
+            corpus,
+            epochs=epochs,
+            seq_len=seq_len,
+            batch_size=args.batch_size,
+            num_train_batches=n_train,
+            num_val_batches=n_val,
+            use_rfp=not args.no_rfp,
+            rfp_interval=args.rfp_interval,
+            rfp_version=args.rfp_version,
+            online_rfp=args.online_rfp,
+            homeostatic_always_on=not args.no_homeostatic_always_on,
+            spike_rate_target=args.spike_rate_target,
+            train_seed=train_seed,
+            val_seed=args.val_seed,
+            init_seed=init_seed,
+            lr=args.lr,
+            optimizer=args.optimizer,
+            grad_clip_norm=args.grad_clip_norm,
+            log_path=args.log_json,
+            log_every_epochs=log_every,
+            save_png=not args.no_png,
+            epoch_json_path=epoch_json,
+            verbose_epochs=verbose_epochs,
+            integrity_checks=not args.no_integrity,
+            manifest_path=seed_manifest,
+            epoch_csv_path=seed_csv,
+            pos_mode=args.pos_mode,
+            content_mode=args.content_mode,
+            content_scale=args.content_scale,
+            num_resonance_layers=num_layers,
+            plot_path=seed_plot,
+            loss_mode=args.loss_mode,
+            readout_feat_dim=args.readout_feat_dim,
+            readout_mlp_hidden=args.readout_mlp_hidden,
+            content_neighbor_mix=args.content_neighbor_mix,
+            phase_causal_kernel=args.phase_causal_kernel,
+            readout_wave_kernel=args.readout_wave_kernel,
+        )
 
-    summary = {
-        "metrics": asdict(r.metrics),
-        "vocab_size": corpus.vocab_size,
-        "ln_vocab": math.log(corpus.vocab_size),
-        "final_train_ce": r.history_train_ce[-1] if r.history_train_ce else None,
-        "final_train_rc": r.history_train_rc[-1] if r.history_train_rc else None,
-        "final_train_energy": r.history_train_energy[-1] if r.history_train_energy else None,
-        "val_batches_sha256": r.val_fingerprint,
-        "artifacts": {
-            "epoch_log": str(epoch_json),
-            "epoch_csv": str(epoch_csv) if epoch_csv else None,
-            "manifest_json": str(manifest_path) if manifest_path else None,
-            "vocab_meta": str(out_dir / "wikitext08_vocab_meta.json"),
-        },
-    }
+        summaries.append({
+            "seed_index": seed_index,
+            "init_seed": init_seed,
+            "train_seed": train_seed,
+            "metrics": asdict(r.metrics),
+            "vocab_size": corpus.vocab_size,
+            "ln_vocab": math.log(corpus.vocab_size),
+            "final_train_ce": r.history_train_ce[-1] if r.history_train_ce else None,
+            "final_train_rc": r.history_train_rc[-1] if r.history_train_rc else None,
+            "final_train_energy": r.history_train_energy[-1] if r.history_train_energy else None,
+            "val_batches_sha256": r.val_fingerprint,
+            "artifacts": {
+                "epoch_log": str(epoch_json),
+                "epoch_csv": str(seed_csv) if seed_csv else None,
+                "manifest_json": str(seed_manifest) if seed_manifest else None,
+                "vocab_meta": str(out_dir / "wikitext08_vocab_meta.json"),
+            },
+        })
+
+    summary = {"seeds": args.seeds, "runs": summaries}
     print(json.dumps(summary, indent=2), flush=True)
     with open(out_dir / "wikitext08_last_run.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)

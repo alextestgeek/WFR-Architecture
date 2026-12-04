@@ -2,6 +2,10 @@
 
 **Wave-Fractal-Resonant Architecture** — a novel AI architecture that replaces matrix multiplications with wave physics, resonance, and fractal self-organization.
 
+![Resonance phase-space attractor](docs/assets/hero_attractor.png)
+
+*Encoder phase portrait (channels 0 and 1) and the measured RC / mean absolute resonance traces. Software simulation from `scripts/render_attractor.py` (seed=42, 256 positions, untrained network, homeostat off, CPU). Not an optical measurement. In this run mean absolute resonance stays near 0 while RC stays near 1.*
+
 ## How It Works — Plain Language
 
 Modern neural networks  are built on **transformers** that multiply huge matrices of numbers. The longer the input text, the more memory and compute they need — often quadratically.
@@ -14,25 +18,25 @@ WFR takes a different path: instead of matrix multiplication, information is enc
 
 2. **Fractal Resonance Layers** — a stack of "tuning forks," each tuned to its own frequency. Low layers catch broad patterns (topic), high layers catch fine ones (specific words). A layer resonates when its frequency matches the incoming signal; otherwise it stays silent.
 
-3. **Spike Detector** — when waves from several layers align (constructive interference), a **spike** fires. No alignment — no computation. The system is event-driven: it only reacts to meaningful coincidences.
+3. **Spike Detector** — when waves from several layers align (constructive interference), a **spike** fires. Spikes are computed densely at each position and enter the readout only as scalars. The 32 parallel resonators are kept active by construction via homeostatic regulation.
 
 4. **Self-Tuning (v2.0–v2.1)**:
    - **Phase-Locking** — periodic re-synchronization, like a conductor keeping an orchestra in time. Without it, long texts lose coherence.
    - **Homeostatic Regulation** — automatic sensitivity adjustment per layer. Silent layer → lower threshold. Overactive → raise threshold. Works like a thermostat.
    - **Surrogate Gradient** — makes the discrete spike mechanism smooth enough for gradient-based training.
 
-### What's proven
+### Hypotheses and Status
 
-- **O(1) memory** — 492 bytes/token from 512 to 100M tokens (a transformer would need terabytes at 100M).
-- **32 active layers** — after fixing a sign bug in homeostatic regulation, all layers stay alive.
-- **Phase-Locking** boosts stability **×42** on long contexts.
-- **Pattern-order signatures (Phase 0, no training)** — six synthetic position orders at fixed length yield **non-collapsed** aggregated signatures (standing-wave quarters + spikes + RC; Experiment 04). Strong pairwise separation everywhere is **not** claimed.
+- **Activation memory per position** — Supported with caveat: activations ~492 B/position in one forward pass over synthetic integer inputs; total memory is O(N); the model carries no recurrent state between tokens.
+- **32 active layers** — Supported: after fixing a sign bug in homeostatic regulation, all layers stay alive.
+- **Phase-Locking impact** — Artifact: the reported ×42 stability boost is a float32 rounding artifact. In exact arithmetic, 2π·2^m·i is an exact multiple of 2π, so RC stays ~0.98 at every length. The locking step subtracts each group's mean phase, so pure noise gives RC ~0.45. The observed 0.464 at 100M is noise level.
+- **Pattern-order signatures (Phase 0, no training)** — Supported with caveat: six synthetic position orders at fixed length yield non-collapsed aggregated signatures (standing-wave quarters + spikes + RC; Experiment 04). Strong pairwise separation everywhere is not claimed.
 
 ### What's not proven yet
 
 - **Learning at scale / RFP for LM dominance** — toy next-token training and **RFP v0** (Adam + composite loss + plasticity on frequencies / `phase_bias` / decay) are implemented (`wfr_lm.py`, `wfr_rfp.py`, [`experiments/06-rfp-v0/`](experiments/06-rfp-v0/), [`docs/11-rfp-v0-spec.md`](docs/11-rfp-v0-spec.md)). On **real** text (WikiText-2 char), **fair parity vs a matched causal Transformer** is already measured (Experiment 09); **RFP** as a necessary step for LM quality remains a **separate hypothesis** after CE parity is tightened — see roadmap stage **E** in [`docs/12-wfr-llm-breakthrough-roadmap.md`](docs/12-wfr-llm-breakthrough-roadmap.md).
 - **Speed** — still ~O(n) time in practice on GPU, not sub-linear.
-- **Head-to-head with transformers** — **measured under a stated protocol, not «SOTA won»**: char WikiText-2, **`--fair-parity`**, match-capacity, shared val. **Outcome:** narrow readout is the main CE gap; at **`readout_feat_dim=32`** WFRLM is **competitive / slightly ahead** on best val CE vs the matched baseline in long A100 runs; **stage D.1** (paired context lengths **96 / 512**) shows **Δ(WFR−TF) &lt; 0 at T=512** in two independent A100 JSONs — **Δ at T=96 is seed-sensitive** (`H6` in [`docs/14-core-readiness-and-breakthrough-matrix.md`](docs/14-core-readiness-and-breakthrough-matrix.md)). Full snapshot: [`docs/13-project-status-snapshot.md`](docs/13-project-status-snapshot.md).
+- **Head-to-head with transformers** — Inconclusive: both models reach CE ~3.1 on WikiText-2 char, which is near a unigram baseline. The transformer has d_model=8 and ~12.6k params, the run used a single seed, and the best epoch was selected on the validation set. Narrow readout is the main CE gap; stage D.1 (paired context lengths 96 / 512) shows seed-sensitive results. Full details: [`docs/13-project-status-snapshot.md`](docs/13-project-status-snapshot.md) and [`docs/14-core-readiness-and-breakthrough-matrix.md`](docs/14-core-readiness-and-breakthrough-matrix.md).
 - Still open: **BPE / subword**, longer training budgets, sliding-window Transformer baseline parity, combo sweeps — [`docs/16-next-phases-verified.md`](docs/16-next-phases-verified.md).
 
 ### Training: evidence and LM calibration (April 2026)
@@ -68,9 +72,9 @@ $$
 \phi_l(z) = \sin(2\pi f_l z) \cdot e^{-\alpha |z-\theta_l|} \quad \text{when } |z| > \theta_l
 $$
 
-### Resonance-Triggered Spiking (Event-Driven)
+### Resonance-Triggered Spiking
 
-Spikes fire only on constructive interference — the system is inherently event-driven:
+Spikes fire when constructive interference exceeds a threshold:
 
 $$
 R = \Re\left(\sum_j w_j \cdot e^{i(\phi_j - \phi_{\text{target}})}\right), \quad \text{spike} \iff |R| > \theta
@@ -207,9 +211,7 @@ From the repo root, run **`pip install -e .`** for an editable install of the `w
 
 ## License
 
-**AGPL-3.0** — see [LICENSE](LICENSE).
-
-All commits are GPG-signed for verified authorship.
+**Apache-2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ---
 

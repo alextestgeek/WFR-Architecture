@@ -1,6 +1,6 @@
 {
   "meta": {
-    "dataset_dir": "/home/alex1/Desktop/WFR-Memory-Test/data/hf/wikitext-2-raw-v1",
+    "dataset_dir": "data/hf/wikitext-2-raw-v1",
     "train_chars": 10916756,
     "val_chars": 1144610,
     "test_chars": 1288512,

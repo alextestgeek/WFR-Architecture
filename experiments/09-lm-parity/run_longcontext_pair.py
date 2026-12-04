@@ -1,14 +1,15 @@
 """
-Этап D (черновик D.1): два (или несколько) seq_len подряд — те же fair-parity правила,
-для каждой длины отдельный match-capacity; отчёт CE + wall time + peak CUDA memory.
+Stage D draft (D.1): several seq_len values under the same fair-parity rules.
+Each length gets its own match-capacity run. The report stores CE, wall time, and peak CUDA memory.
 
-Запуск из корня:
+From the repository root:
   python experiments/09-lm-parity/run_longcontext_pair.py --fair-parity --seq-lens 96,512 \\
     --epochs 48 --num-train-batches 20 --num-val-batches 8 --batch-size 8 --readout-feat-dim 32
 
-С `--quick` эпохи и батчи ужимаются как в run_parity_pair.
+`--quick` shortens epochs and batches the same way as run_parity_pair.
+`--seeds` (default 5) repeats the grid with init_seed+i and train_seed+i.
 
-Выход: experiments/09-lm-parity/outputs/longcontext_pair_<ts>.json
+Output: experiments/09-lm-parity/outputs/longcontext_pair_<ts>.json
 """
 
 from __future__ import annotations
@@ -58,48 +59,65 @@ def main() -> None:
         "--seq-lens",
         type=str,
         default="96,512",
-        help="через запятую, например 96,512 — отдельный parity-прогон на каждой длине",
+        help="Comma-separated lengths, for example 96,512. One parity run per length.",
     )
     args0 = ap.parse_args()
+    if args0.seeds < 1:
+        raise SystemExit("--seeds must be >= 1")
     seq_lens = _parse_seq_lens(args0.seq_lens)
 
     corpus = WikiTextCharCorpus.from_hf_disk(max_vocab=256)
     runs: list[dict] = []
+    base_init = args0.init_seed
+    base_train = args0.train_seed
 
-    for seq_len in seq_lens:
-        args = copy.deepcopy(args0)
-        args.seq_len = seq_len
-        wfr_lr = normalize_parity_args(args)
+    for seed_index in range(args0.seeds):
+        for seq_len in seq_lens:
+            args = copy.deepcopy(args0)
+            args.seq_len = seq_len
+            args.init_seed = base_init + seed_index
+            args.train_seed = base_train + seed_index
+            wfr_lr = normalize_parity_args(args)
 
-        if torch.cuda.is_available():
-            torch.cuda.reset_peak_memory_stats()
+            if torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats()
+                torch.cuda.synchronize()
 
-        t0 = time.perf_counter()
-        payload = run_parity_train_payload(args, wfr_lr, corpus)
-        t1 = time.perf_counter()
+            t0 = time.perf_counter()
+            payload = run_parity_train_payload(args, wfr_lr, corpus)
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            t1 = time.perf_counter()
 
-        peak_mib = None
-        if torch.cuda.is_available():
-            peak_mib = round(torch.cuda.max_memory_allocated() / (1024**2), 3)
+            peak_mib = None
+            if torch.cuda.is_available():
+                peak_mib = round(torch.cuda.max_memory_allocated() / (1024**2), 3)
 
-        comp = payload.get("comparison") or {}
-        row = {
-            "seq_len": seq_len,
-            "parity_payload": payload,
-            "d1_metrics": {
-                "wall_seconds_full_pair": round(t1 - t0, 3),
-                "peak_cuda_mib": peak_mib,
-                "cuda_available": torch.cuda.is_available(),
-            },
-        }
-        runs.append(row)
-        dce = comp.get("delta_best_val_ce_wfr_minus_transformer")
-        print(f"seq_len={seq_len} delta={dce} wall_s={row['d1_metrics']['wall_seconds_full_pair']} peak_mib={peak_mib}")
+            comp = payload.get("comparison") or {}
+            row = {
+                "seq_len": seq_len,
+                "seed_index": seed_index,
+                "init_seed": args.init_seed,
+                "train_seed": args.train_seed,
+                "parity_payload": payload,
+                "d1_metrics": {
+                    "wall_seconds_full_pair": round(t1 - t0, 3),
+                    "peak_cuda_mib": peak_mib,
+                    "cuda_available": torch.cuda.is_available(),
+                },
+            }
+            runs.append(row)
+            dce = comp.get("delta_best_val_ce_wfr_minus_transformer")
+            print(
+                f"seed_index={seed_index} seq_len={seq_len} delta={dce} "
+                f"wall_s={row['d1_metrics']['wall_seconds_full_pair']} peak_mib={peak_mib}"
+            )
 
     out = {
         "experiment": "09-lm-parity-D1-draft",
-        "roadmap": "docs/12-wfr-llm-breakthrough-roadmap.md §D.1",
+        "roadmap": "docs/12-wfr-llm-breakthrough-roadmap.md section D.1",
         "seq_lens_requested": seq_lens,
+        "seeds": args0.seeds,
         "runs": runs,
     }
     out_dir = _EXP09 / "outputs"

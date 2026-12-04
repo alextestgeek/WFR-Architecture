@@ -28,7 +28,7 @@
     "corr_delta_pb_delta_ce": -0.9902040142761246,
     "rescue_step_fraction": 1.0,
     "spike_in_0_18_0_32": false,
-    "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_010.json"
+    "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_010.json"
   },
   "best_in_spike_band_0_18_0_32": null,
   "results": [
@@ -43,7 +43,7 @@
       "corr_delta_pb_delta_ce": -0.9599844271060257,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_000.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_000.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -56,7 +56,7 @@
       "corr_delta_pb_delta_ce": -0.9927545815644634,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_001.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_001.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -69,7 +69,7 @@
       "corr_delta_pb_delta_ce": -0.9921043605401196,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_002.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_002.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -82,7 +82,7 @@
       "corr_delta_pb_delta_ce": -0.9908891822153351,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_003.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_003.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -95,7 +95,7 @@
       "corr_delta_pb_delta_ce": -0.9908347213199581,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_004.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_004.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -108,7 +108,7 @@
       "corr_delta_pb_delta_ce": -0.9914664388128869,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_005.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_005.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -121,7 +121,7 @@
       "corr_delta_pb_delta_ce": -0.7492883152559469,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_006.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_006.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -134,7 +134,7 @@
       "corr_delta_pb_delta_ce": -0.9908347213199581,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_007.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_007.json"
     },
     {
       "spike_rate_target": 0.23,
@@ -147,7 +147,7 @@
       "corr_delta_pb_delta_ce": -0.9915473686981288,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_008.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_008.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -160,7 +160,7 @@
       "corr_delta_pb_delta_ce": -0.9671293693576961,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_009.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_009.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -173,7 +173,7 @@
       "corr_delta_pb_delta_ce": -0.9902040142761246,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_010.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_010.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -186,7 +186,7 @@
       "corr_delta_pb_delta_ce": -0.9864624379317045,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_011.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_011.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -199,7 +199,7 @@
       "corr_delta_pb_delta_ce": -0.9824931825500723,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_012.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_012.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -212,7 +212,7 @@
       "corr_delta_pb_delta_ce": -0.9846946916880599,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_013.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_013.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -225,7 +225,7 @@
       "corr_delta_pb_delta_ce": -0.763812361307086,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_014.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_014.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -238,7 +238,7 @@
       "corr_delta_pb_delta_ce": -0.9868606579898995,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_015.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_015.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -251,7 +251,7 @@
       "corr_delta_pb_delta_ce": -0.15499177182544685,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_016.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_016.json"
     },
     {
       "spike_rate_target": 0.25,
@@ -264,7 +264,7 @@
       "corr_delta_pb_delta_ce": -0.8360318009145226,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_017.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_017.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -277,7 +277,7 @@
       "corr_delta_pb_delta_ce": -0.7266599729056284,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_018.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_018.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -290,7 +290,7 @@
       "corr_delta_pb_delta_ce": -0.25211857556808304,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_019.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_019.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -303,7 +303,7 @@
       "corr_delta_pb_delta_ce": -0.08277005383938944,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_020.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_020.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -316,7 +316,7 @@
       "corr_delta_pb_delta_ce": -0.541411576734824,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_021.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_021.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -329,7 +329,7 @@
       "corr_delta_pb_delta_ce": -0.21645364535526881,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_022.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_022.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -342,7 +342,7 @@
       "corr_delta_pb_delta_ce": 0.18786063022368088,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_023.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_023.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -355,7 +355,7 @@
       "corr_delta_pb_delta_ce": -0.9889208382569019,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_024.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_024.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -368,7 +368,7 @@
       "corr_delta_pb_delta_ce": -0.998092156250159,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_025.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_025.json"
     },
     {
       "spike_rate_target": 0.27,
@@ -381,7 +381,7 @@
       "corr_delta_pb_delta_ce": -0.12706693518584503,
       "rescue_step_fraction": 1.0,
       "spike_in_0_18_0_32": false,
-      "log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v03_grid_run_026.json"
+      "log_path": "experiments/06-rfp-v0/outputs/rfp_v03_grid_run_026.json"
     }
   ]
 }

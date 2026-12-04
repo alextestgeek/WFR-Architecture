@@ -1,9 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
 """
-Официальный wrapper WFRLM: WFR core + контентный канал + readout.
+Official WFRLM wrapper: WFR core + content channel + readout.
 
-Ядро: пакет :mod:`wfr.core` (репозиторий в PYTHONPATH или cwd при запуске из корня).
+Core: package :mod:`wfr.core` (repository in PYTHONPATH or cwd when running from root).
 
-Трактовка токена как фазового сдвига и readout: docs/03-theory.md §10.
+Token interpretation as phase shift and readout: docs/03-theory.md §10.
 """
 
 from __future__ import annotations
@@ -56,7 +57,7 @@ class WFRLM(nn.Module):
         if readout_mlp_hidden is not None and readout_mlp_hidden < 1:
             raise ValueError("readout_mlp_hidden must be >= 1 when set")
         if readout_wave_kernel < 1:
-            raise ValueError("readout_wave_kernel must be >= 1 (1 = без локальной смеси волны)")
+            raise ValueError("readout_wave_kernel must be >= 1 (1 = no local wave mixing)")
         self.readout_wave_kernel = readout_wave_kernel
         self._readout_wave_dw: Optional[nn.Conv1d] = None
         if readout_wave_kernel > 1:
@@ -65,8 +66,8 @@ class WFRLM(nn.Module):
             )
             nn.init.zeros_(self._readout_wave_dw.weight)
         self.content_neighbor_mix = bool(content_neighbor_mix)
-        # Causal: фазовый вклад позиции t зависит от токена t и (масштабированно) от t−1.
-        # Ядро WFRNetwork не меняется; это локальная связь до резонансного стека.
+        # Causal: phase contribution at position t depends on token t and (scaled) on t−1.
+        # WFRNetwork core is unchanged; this is a local connection before the resonance stack.
         self._content_neighbor_scale = (
             nn.Parameter(torch.zeros(1)) if self.content_neighbor_mix else None
         )
@@ -104,15 +105,24 @@ class WFRLM(nn.Module):
         out = self.core(positions, content_delta=content_delta)
 
         resonance_out = out["standing_wave"]
-        batch = resonance_out.shape[0]
+        batch, seq_len = resonance_out.shape
 
         thr = self.core.threshold
         spikes = (torch.abs(resonance_out) > thr).float()
-        energy = spikes.mean()
+        # Causal per-example energy: cumulative mean up to position t for each batch item
+        energy = torch.zeros(batch, seq_len, device=resonance_out.device)
+        for t in range(seq_len):
+            energy[:, t] = spikes[:, :t+1].mean(dim=1)
 
-        rc = out["resonance_confidence"]
-        if self.core.rc is not None:
-            rc = self.core.rc
+        # Causal per-example RC: compute from phases up to position t for each batch item
+        phases = out["phases"]  # [batch, seq_len, num_phases]
+        rc = torch.zeros(batch, seq_len, device=resonance_out.device)
+        for t in range(seq_len):
+            phase_window = phases[:, :t+1, :]  # [batch, t+1, num_phases]
+            complex_phases = torch.exp(1j * phase_window)
+            mean_vector = complex_phases.mean(dim=1)  # [batch, num_phases]
+            coherence = torch.abs(mean_vector).mean(dim=1)  # [batch]
+            rc[:, t] = coherence
 
         wave_for_logits = resonance_out
         if self._readout_wave_dw is not None:
@@ -122,7 +132,7 @@ class WFRLM(nn.Module):
             x = self._readout_wave_dw(x)
             wave_for_logits = resonance_out + x.squeeze(1)
 
-        logits = self.readout(wave_for_logits, rc, energy, batch)
+        logits = self.readout(wave_for_logits, rc, energy)
 
         layer_resonance_means = torch.stack(
             [r.detach().abs().mean() for r in out["layer_resonances"]]
@@ -150,24 +160,19 @@ class WFRLM(nn.Module):
         wave: torch.Tensor,
         rc: torch.Tensor,
         energy: torch.Tensor,
-        batch: int,
     ) -> torch.Tensor:
-        """[B,T] standing wave → [B,T,readout_feat_dim] (база: wave, rc, energy; остальное — от wave) → logits."""
+        """[B,T] standing wave + [B,T] rc + [B,T] energy → [B,T,readout_feat_dim] → logits."""
         if wave.dim() != 2:
             raise ValueError("Expected standing_wave [batch, seq]")
-        _b, seq = wave.shape
-        wave_feat = wave.unsqueeze(-1)
-        if rc.dim() == 0:
-            rc_feat = rc.view(1, 1, 1).expand(batch, seq, 1)
-        else:
-            rc_feat = rc.view(batch, 1, 1).expand(-1, seq, 1)
-        if energy.dim() == 0:
-            energy_b = energy.view(1, 1, 1).expand(batch, seq, 1)
-        else:
-            energy_b = energy.view(batch, 1, 1).expand(-1, seq, 1)
+        batch, seq = wave.shape
+        
+        # All inputs are now [batch, seq]
+        wave_feat = wave.unsqueeze(-1)  # [B, T, 1]
+        rc_feat = rc.unsqueeze(-1)  # [B, T, 1]
+        energy_feat = energy.unsqueeze(-1)  # [B, T, 1]
 
-        parts = [wave_feat, rc_feat, energy_b]
+        parts = [wave_feat, rc_feat, energy_feat]
         if self._wave_extra is not None:
             parts.append(self._wave_extra(wave_feat))
         features = torch.cat(parts, dim=-1)
-        return self.head(features)  # Linear или MLP (feat → hidden → vocab)
+        return self.head(features)  # Linear or MLP (feat → hidden → vocab)

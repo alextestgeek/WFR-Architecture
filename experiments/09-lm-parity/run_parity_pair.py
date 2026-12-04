@@ -53,6 +53,7 @@ def build_parity_argument_parser() -> argparse.ArgumentParser:
     ap.add_argument("--init-seed", type=int, default=42)
     ap.add_argument("--train-seed", type=int, default=42)
     ap.add_argument("--val-seed", type=int, default=4242)
+    ap.add_argument("--seeds", type=int, default=5, help="Number of random seeds to run (default: 5)")
     ap.add_argument("--num-resonance-layers", type=int, default=4, metavar="N")
     ap.add_argument(
         "--readout-feat-dim",
@@ -326,19 +327,34 @@ def run_parity_train_payload(args: argparse.Namespace, wfr_lr: float, corpus: Wi
 def main() -> None:
     ap = build_parity_argument_parser()
     args = ap.parse_args()
-    wfr_lr = normalize_parity_args(args)
+    if args.seeds < 1:
+        raise SystemExit("--seeds must be >= 1")
     corpus = WikiTextCharCorpus.from_hf_disk(max_vocab=256)
-    payload = run_parity_train_payload(args, wfr_lr, corpus)
+    base_init = args.init_seed
+    base_train = args.train_seed
+    runs = []
+    for i in range(args.seeds):
+        args.init_seed = base_init + i
+        args.train_seed = base_train + i
+        wfr_lr = normalize_parity_args(args)
+        payload = run_parity_train_payload(args, wfr_lr, corpus)
+        payload["seed_index"] = i
+        runs.append(payload)
+        print(json.dumps({"seed_index": i, **payload["comparison"]}, indent=2))
     out_dir = _EXP09 / "outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     path = out_dir / f"parity_pair_{ts}.json"
+    summary = {
+        "experiment": "09-lm-parity-A2",
+        "seeds": args.seeds,
+        "init_seed_base": base_init,
+        "train_seed_base": base_train,
+        "runs": runs,
+    }
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-    tf_ce = float(payload["transformer"]["best_val_ce"])
-    wfr_ce = float(payload["wfr_lm"]["best_val_ce"])
-    print(json.dumps(payload["comparison"], indent=2))
-    print(json.dumps({"transformer_best_val_ce": tf_ce, "wfr_best_val_ce": wfr_ce}, indent=2))
-    print(f"Wrote {path}")
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+    print(f"Wrote {path} ({args.seeds} seed(s); this process did not claim a new scientific result)")
 
 
 if __name__ == "__main__":

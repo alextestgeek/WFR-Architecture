@@ -1,11 +1,9 @@
 """
-WFR Memory & Complexity Test
-Проверка утверждений теории о O(1)/O(log n) памяти и сложности.
+WFR memory and complexity probe.
 
-Мы честно измеряем:
-- Память на токен при росте контекста
-- Время forward pass
-- Эмпирическую сложность
+Reports parameter (state) memory separately from peak activation memory.
+Timing on CUDA is bracketed by torch.cuda.synchronize().
+Activation bytes per position are not total memory and are not O(1) proof.
 """
 
 import torch
@@ -23,14 +21,13 @@ if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
 from wfr.core import WFRNetwork
 
-# ==================== КОНФИГУРАЦИЯ ====================
+# Configuration
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 OUTPUT_DIR = Path(__file__).parent / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# Поэтапное тестирование до 100 миллионов токенов
-# Начинаем с маленьких, затем резко увеличиваем, чтобы увидеть поведение
+# Length sweep up to 100 million positions. Short lengths first, then large jumps.
 CONTEXT_SIZES = [
     512, 
     2048, 
@@ -45,7 +42,7 @@ CONTEXT_SIZES = [
     16777216,    # 16M
     33554432,    # 32M
     67108864,    # 64M
-    100000000    # 100M (цель)
+    100000000    # 100M positions (target length of this probe)
 ]
 BEST_CONFIG = {
     "target_mode": "frequency",
@@ -77,7 +74,7 @@ def measure_memory_and_time():
     ).to(DEVICE)
     model.target_mode = BEST_CONFIG["target_mode"]
     
-    # Применяем параметры
+    # Apply the recorded Phase 0 frequency and threshold settings.
     for i, layer in enumerate(model.resonance_layers):
         if i < len(BEST_CONFIG["frequencies"]):
             layer.frequency.data = torch.tensor(BEST_CONFIG["frequencies"][i], device=DEVICE)
@@ -88,27 +85,32 @@ def measure_memory_and_time():
         
         positions = torch.arange(seq_len, device=DEVICE).unsqueeze(0)
         
-        # Замер памяти и времени
+        state_bytes = sum(p.numel() * p.element_size() for p in model.parameters())
         if DEVICE.type == 'cuda':
             torch.cuda.reset_peak_memory_stats()
             torch.cuda.empty_cache()
+            torch.cuda.synchronize()
             mem_before = torch.cuda.memory_allocated()
             print(f"  VRAM before: {mem_before / (1024**2):.1f} MB")
         else:
             mem_before = 0
-        
+
+        if DEVICE.type == 'cuda':
+            torch.cuda.synchronize()
         start_time = time.time()
-        
+
         with torch.no_grad():
             output = model(positions)
+        if DEVICE.type == 'cuda':
+            torch.cuda.synchronize()
         if seq_len == CONTEXT_SIZES[0]:
             assert output["phases"].device == positions.device
             assert output["phases"].device.type == DEVICE.type, (
                 f"expected tensors on {DEVICE.type}, got {output['phases'].device}"
             )
-        
+
         elapsed = time.time() - start_time
-        
+
         if DEVICE.type == 'cuda':
             mem_after = torch.cuda.max_memory_allocated()
             mem_used = mem_after - mem_before
@@ -125,6 +127,8 @@ def measure_memory_and_time():
             "context": seq_len,
             "rc": round(rc, 4),
             "time_sec": round(elapsed, 4),
+            "state_memory_bytes": int(state_bytes),
+            "activation_memory_bytes": int(mem_used),
             "memory_bytes": int(mem_used),
             "memory_per_token_bytes": round(mem_per_token, 2),
             "active_layers": active_layers,
@@ -136,7 +140,7 @@ def measure_memory_and_time():
         print(f"  RC: {rc:.4f} | Time: {elapsed:.4f}s | "
               f"Mem/token: {mem_per_token/1024:.1f} KB | Active: {active_layers}/4")
     
-    # Сохраняем результаты
+    # Save results.
     save_results(results)
     plot_results(results)
     
@@ -148,7 +152,7 @@ def save_results(results):
     path = OUTPUT_DIR / f"memory_test_{timestamp}.json"
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
-    print(f"\nРезультаты сохранены: {path}")
+    print(f"\nResults saved: {path}")
 
 
 def plot_results(results):
@@ -156,7 +160,7 @@ def plot_results(results):
     mem_per_token = [results["contexts"][c]["memory_per_token_bytes"]/1024 for c in contexts]
     times = [results["contexts"][c]["time_sec"] for c in contexts]
     
-    # Добавляем логарифмическую шкалу для больших значений
+    # Log scale for the long lengths.
     import numpy as np
     log_contexts = [np.log10(c) for c in contexts]
     
@@ -165,7 +169,7 @@ def plot_results(results):
     ax1.plot(contexts, mem_per_token, 'o-', label='Memory per token (KB)')
     ax1.set_xlabel('Context Length')
     ax1.set_ylabel('Memory per Token (KB)')
-    ax1.set_title('Memory Scaling (should be flat = O(1))')
+    ax1.set_title('Activation memory per position (one forward pass)')
     ax1.set_xscale('log')
     ax1.grid(True)
     ax1.legend()
@@ -182,9 +186,9 @@ def plot_results(results):
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "memory_complexity.png", dpi=150)
     plt.close()
-    print(f"Графики сохранены: {OUTPUT_DIR}/memory_complexity.png")
+    print(f"Plots saved: {OUTPUT_DIR}/memory_complexity.png")
 
 
 if __name__ == "__main__":
     measure_memory_and_time()
-    print("\nТест на память и сложность завершён.")
+    print("\nMemory and complexity probe finished.")

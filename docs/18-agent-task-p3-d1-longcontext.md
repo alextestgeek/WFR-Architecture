@@ -1,81 +1,85 @@
-# 18. Задача для агента: этап P3 — D.1 long context (честный parity + память)
+# 18. Agent task: stage P3 — D.1 long context (fair parity and memory)
 
 **ID:** `TASK-P3-D1`  
-**Дата:** 4 апреля 2026  
-**Связь:** [`16-next-phases-verified.md`](16-next-phases-verified.md) §3 P3, [`14-core-readiness-and-breakthrough-matrix.md`](14-core-readiness-and-breakthrough-matrix.md) **H6**, [`12-wfr-llm-breakthrough-roadmap.md`](12-wfr-llm-breakthrough-roadmap.md) этап D.
+**Date:** 4 April 2026  
+**Links:** [`16-next-phases-verified.md`](16-next-phases-verified.md) section 3 P3, [`14-core-readiness-and-breakthrough-matrix.md`](14-core-readiness-and-breakthrough-matrix.md) **H6**, [`12-wfr-llm-breakthrough-roadmap.md`](12-wfr-llm-breakthrough-roadmap.md) stage D.
+
+This file is an agent work brief. It was kept because the cleanup request named `docs/17*` and `docs/19*`, not this file. The linked manifest `docs/17-agent-continuous-work-manifest.md` is no longer in the public tree.
 
 ---
 
-## Зачем это нужно
+## Why this task exists
 
-Сейчас заявка WFR про **длинный контекст и память** слабее всего **измерена** на парных прогонах LM: в `16` и `14` прямо сказано, что **U6 / H6** требуют канонического отчёта D.1 (`96` vs `512` или другая пара) с **CE, wall time, peak CUDA** в одном JSON. Без этого агенты и люди продолжают спорить «на словах».
+The WFR claim about **long context and memory** was the least measured claim on paired LM runs. Documents `16` and `14` say **U6 / H6** need a canonical D.1 report (`96` vs `512`, or another pair) with **CE, wall time, and peak CUDA** in one JSON.
 
-Это **не** замена ядру и **не** уход в обычный LLM: используется уже готовый [`run_longcontext_pair.py`](../experiments/09-lm-parity/run_longcontext_pair.py) + fair-parity.
-
----
-
-## Ограничения (манифест)
-
-Соблюдать [`17-agent-continuous-work-manifest.md`](17-agent-continuous-work-manifest.md): не добавлять self-attention в `wfr/core.py`; изменения только в скриптах запуска/доках/верификации, если не открыт отдельный RFC.
+This task does **not** replace the core and does **not** switch the model to a standard LLM. It uses the existing [`run_longcontext_pair.py`](../experiments/09-lm-parity/run_longcontext_pair.py) plus fair parity.
 
 ---
 
-## Ветка A — полный прогон (есть GPU A100 / удалённый сервер)
+## Constraints
 
-1. Синк репозитория на сервер (как в `experiments/08-wikitext-rfp/remote_sync_wikitext.ps1` и `RULES.md` §6).
-2. Нормализовать CRLF и права:
+Do not add self-attention to `wfr/core.py`. Unless a separate RFC is opened, changes stay in launch scripts, docs, and verification.
+
+---
+
+## Branch A — full run (A100 or the remote server)
+
+1. Sync the repository to the server (as in `experiments/08-wikitext-rfp/remote_sync_wikitext.ps1` and local `RULES.md` section 6).
+2. Normalize CRLF and permissions:
    ```bash
    sed -i 's/\r$//' experiments/09-lm-parity/remote_gpu_longcontext_d32.sh
    chmod +x experiments/09-lm-parity/remote_gpu_longcontext_d32.sh
    ```
-3. Запуск по умолчанию (readout 32, seq `96,512`, 48 ep, те же батчи, что parity):
+3. Default launch (readout 32, seq `96,512`, 48 epochs, the same batches as parity):
    ```bash
    bash experiments/09-lm-parity/remote_gpu_longcontext_d32.sh
    ```
-   При OOM на длинной длине: `PARITY_BATCH=8 bash experiments/09-lm-parity/remote_gpu_longcontext_d32.sh`.
-4. Скачать артефакты; положить JSON + лог в **`experiments/09-lm-parity/outputs/remote_a100/runs/<тег>/`** (как для других A100-прогонов, см. [`09-lm-parity/README`](../experiments/09-lm-parity/README.md)).
-5. Локально проверить структуру:
+   On OOM at the long length: `PARITY_BATCH=8 bash experiments/09-lm-parity/remote_gpu_longcontext_d32.sh`.
+4. Download artifacts. Put the JSON and the log in **`experiments/09-lm-parity/outputs/remote_a100/runs/<tag>/`** (same layout as other A100 runs; see [`09-lm-parity/README`](../experiments/09-lm-parity/README.md)).
+5. Check the structure locally:
    ```powershell
-   python experiments/09-lm-parity/verify_longcontext_artifacts.py experiments/09-lm-parity/outputs/remote_a100/runs/<тег>
+   python experiments/09-lm-parity/verify_longcontext_artifacts.py experiments/09-lm-parity/outputs/remote_a100/runs/<tag>
    ```
-6. **Обновить документацию:**
-   - [`14-core-readiness-and-breakthrough-matrix.md`](14-core-readiness-and-breakthrough-matrix.md) §3: строка **H6** — статус, дата, путь к JSON; кратко: при росте `seq_len` как ведут себя Δ, `peak_cuda_mib` у WFR vs TF (из вложенных `parity_payload`).
-   - [`13-project-status-snapshot.md`](13-project-status-snapshot.md) — абзац про D.1 / длинный контекст со ссылкой на `runs/…`.
-   - При необходимости одна строка в [`experiments/09-lm-parity/README.md`](../experiments/09-lm-parity/README.md) в раздел про D.1.
+6. **Update the docs:**
+   - [`14-core-readiness-and-breakthrough-matrix.md`](14-core-readiness-and-breakthrough-matrix.md) section 3: row **H6** — status, date, path to the JSON; a short note on how Δ and `peak_cuda_mib` for WFR vs the Transformer move as `seq_len` grows (from the nested `parity_payload`).
+   - [`13-project-status-snapshot.md`](13-project-status-snapshot.md) — a paragraph on D.1 / long context with a link to `runs/…`.
+   - If needed, one line in [`experiments/09-lm-parity/README.md`](../experiments/09-lm-parity/README.md) in the D.1 section.
 
-### Критерий готовности ветки A
+### Branch A done when
 
-- Есть валидный `longcontext_pair_*.json` (verify exit 0).
-- В §**14** обновлена **H6** с ссылкой на файл.
-- В коммите видно **два** `seq_len` и для каждого — **delta_best_val_ce**, **peak_cuda_mib** (или явно «CPU», если прогон вынужденно без CUDA — тогда задача считается **черновиком**, не закрытием H6).
+- A valid `longcontext_pair_*.json` exists (`verify` exit 0).
+- Section **14** has an updated **H6** row that links the file.
+- The commit shows **two** `seq_len` values and, for each, **delta_best_val_ce** and **peak_cuda_mib** (or an explicit "CPU" if the run had no CUDA — that is a **draft**, not a close of H6).
 
 ---
 
-## Ветка B — только локально (нет GPU)
+## Branch B — local only (no GPU)
 
-Цель: не блокировать работу; подготовить/проверить цепочку.
+Goal: do not block other work; prepare and check the chain.
 
-1. Убедиться, что скрипт стартует и пишет JSON:
+1. Confirm the script starts and writes JSON:
    ```powershell
    cd c:\WFR-Architecture
-   python experiments/09-lm-parity/run_longcontext_pair.py --quick --fair-parity --seq-lens 96,128
+   python experiments/09-lm-parity/run_longcontext_pair.py --quick --fair-parity --seeds 1 --seq-lens 96,128
    ```
-2. Запустить `verify_longcontext_artifacts.py` на каталоге `experiments/09-lm-parity/outputs` (или на свежем JSON).
-3. Если найдены огрехи в README / `NEXT_PHASE_RUNBOOK.md` (неясные переменные окружения, шаг копирования в `runs/`) — **минимальный патч** + ссылка на эту задачу **18**.
+2. Run `verify_longcontext_artifacts.py` on `experiments/09-lm-parity/outputs` (or on the fresh JSON).
+3. If the README or `NEXT_PHASE_RUNBOOK.md` is unclear (environment variables, the copy step into `runs/`), make a **minimal patch** and point at this task **18**.
 
-Ветка B **не закрывает** H6 на таблице A100; в §14 помечать как «локальная регрессия скрипта / док» при отсутствии GPU-JSON.
+Branch B **does not close** H6 on the A100 table. In section 14, mark it as "local script or doc regression" when there is no GPU JSON.
 
----
-
-## Отчёт агенту в конце сессии (обязательно)
-
-Коротко, в коммите или в конце `07-experiment-plan.md`:
-
-- Какая ветка (A или B).
-- Путь к JSON / логу.
-- Числа: по каждому `seq_len` — best val CE WFR/TF, Δ, peak MiB, wall s.
-- Следующий шаг (например: повтор с другим сидом, `PARITY_EPOCHS=96`, или окно у TF — если появится отдельная гипотеза и RFC).
+`--seeds` now defaults to 5. The command above passes `--seeds 1` so a local check stays one pair of lengths.
 
 ---
 
-*После закрытия ветки A матрицу H6 ведите по правилу [`14` §4 п.6](14-core-readiness-and-breakthrough-matrix.md) (при споре — второй прогон).*
+## End-of-session report
+
+Short, in the commit or at the end of `07-experiment-plan.md`:
+
+- Which branch (A or B).
+- Path to the JSON and the log.
+- Numbers: for each `seq_len`, best val CE for WFR and the Transformer, Δ, peak MiB, wall seconds.
+- Next step (for example another seed, `PARITY_EPOCHS=96`, or a Transformer window — only if a separate hypothesis and an RFC exist).
+
+---
+
+*After branch A is closed, keep the H6 row under the rule in [`14` section 4 item 6](14-core-readiness-and-breakthrough-matrix.md) (a second run if the result is disputed).*

@@ -8,5 +8,5 @@
     "corr_delta_pb_delta_ce": -0.25903328796873865,
     "mode": "rfp_every_8_v02"
   },
-  "detailed_log_path": "/home/alex1/Desktop/WFR-Memory-Test/experiments/06-rfp-v0/outputs/rfp_v02_long_run022_80ep_20260401_180846.json"
+  "detailed_log_path": "../../experiments/06-rfp-v0/outputs/rfp_v02_long_run022_80ep_20260401_180846.json"
 }

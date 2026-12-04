@@ -1,10 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
 """
-WFR-Architecture — каноническое ядро (v2.0).
+WFR-Architecture — canonical core (v2.0).
 
-Физика волн, резонанс, спайки, RC, surrogate gradient, WFRNetwork.
+Wave physics, resonance, spikes, RC, surrogate gradient, WFRNetwork.
 
-Единственная копия ядра в репозитории: импорт ``from wfr.core import ...``.
-Запуск скриптов из корня или ``pip install -e .`` (см. ``pyproject.toml``).
+The only copy of the core in the repository: import ``from wfr.core import ...``.
+Run scripts from root or ``pip install -e .`` (see ``pyproject.toml``).
 """
 
 from __future__ import annotations
@@ -21,8 +22,8 @@ class WavePhaseEncoder(nn.Module):
     """
     Wave Phase Encoder (WPE)
     
-    Кодирует позиции через набор фаз с фрактальной иерархией.
-    Память O(1) на позицию, независимо от длины контекста.
+    Encodes positions through a set of phases with fractal hierarchy.
+    Memory O(1) per position, independent of context length.
     """
 
     def __init__(self, num_phases: int = 16, num_fractal_levels: int = 6,
@@ -44,19 +45,25 @@ class WavePhaseEncoder(nn.Module):
 
     def forward(self, positions: torch.Tensor) -> torch.Tensor:
         """
-        positions: [batch, seq_len] — целые числа (позиции)
-        returns:   [batch, seq_len, num_phases] — фазы в [0, 2π)
+        positions: [batch, seq_len] — integers (positions)
+        returns:   [batch, seq_len, num_phases] — phases in [0, 2π)
         """
-        i = positions.unsqueeze(-1).float()
-        f = self.base_freqs.unsqueeze(0).unsqueeze(0)
+        # Compute in float64 to avoid accumulation of rounding errors
+        i = positions.unsqueeze(-1).double()
+        f = self.base_freqs.unsqueeze(0).unsqueeze(0).double()
 
-        base_phase = 2 * math.pi * f * i
+        # Compute base phase and reduce modulo 2π before casting to avoid overflow
+        base_phase_raw = 2 * math.pi * f * i
+        base_phase = torch.fmod(base_phase_raw, 2 * math.pi).float()
 
+        # Fractal term: make it depend on both position and channel
         fractal_term = torch.zeros_like(base_phase)
         for l in range(self.num_fractal_levels):
             log_pos = torch.log2(i + 2)
-            fractal_term += self.alpha[l] * torch.sin(
-                2 * math.pi * self.beta[l] * log_pos + self.gamma[l]
+            # Add channel-dependent phase shift: different for each frequency
+            channel_shift = f * 0.1  # Small channel-dependent offset
+            fractal_term += self.alpha[l].float() * torch.sin(
+                2 * math.pi * self.beta[l].float() * log_pos.float() + self.gamma[l].float() + channel_shift.float()
             )
 
         phases = (base_phase + fractal_term) % (2 * math.pi)
@@ -68,10 +75,10 @@ class WavePhaseEncoder(nn.Module):
 
     def _apply_phase_locking(self, phases: torch.Tensor) -> torch.Tensor:
         """
-        Phase-Locking (WPE-L): глобальная фазовая синхронизация.
+        Phase-Locking (WPE-L): global phase synchronization.
         
-        Каждые phase_lock_group частот вычитаем среднюю фазу группы
-        (центр масс на единичной окружности), приводя к нулю.
+        Every phase_lock_group frequencies subtract the group's mean phase
+        (center of mass on the unit circle), bringing it to zero.
         
         φ^(l)_{i,m} ← φ^(l)_{i,m} - arg(1/M · Σ e^{iφ_j})
         """
@@ -92,10 +99,10 @@ class WavePhaseEncoder(nn.Module):
 
 class FractalResonanceLayer(nn.Module):
     """
-    Один уровень фрактального резонатора.
+    One level of the fractal resonator.
     
-    Принимает фазы, вычисляет резонансную функцию,
-    возвращает амплитуды резонанса.
+    Takes phases, computes resonance function,
+    returns resonance amplitudes.
     """
 
     def __init__(self, num_phases: int = 16, frequency: float = 1.0, threshold: float = 0.3):
@@ -106,7 +113,7 @@ class FractalResonanceLayer(nn.Module):
         self.weights = nn.Parameter(torch.randn(num_phases) * 0.1)
 
     def resonance_function(self, z: torch.Tensor) -> torch.Tensor:
-        """φ(z) = sin(2π·f·z) · exp(-α·|z - θ|) при |z| > θ"""
+        """phi(z) = sin(2π·f·z) · exp(-α·|z - θ|) when |z| > θ"""
         amplitude = torch.sin(2 * math.pi * self.frequency * z)
         envelope = torch.exp(-self.decay * torch.abs(z - self.threshold))
         mask = torch.abs(z) > self.threshold
@@ -115,7 +122,7 @@ class FractalResonanceLayer(nn.Module):
     def forward(self, phases: torch.Tensor) -> torch.Tensor:
         """
         phases: [batch, seq_len, num_phases]
-        returns: [batch, seq_len] — амплитуда резонанса на этом уровне
+        returns: [batch, seq_len] — resonance amplitude at this level
         """
         weighted = phases * self.weights.unsqueeze(0).unsqueeze(0)
         combined = weighted.sum(dim=-1)
@@ -125,10 +132,10 @@ class FractalResonanceLayer(nn.Module):
 
 class ResonanceTriggeredSpike(nn.Module):
     """
-    Event-driven спайковый механизм.
+    Event-driven spike mechanism.
     
-    Спайк генерируется только при конструктивной интерференции
-    выше порога.
+    Spike is generated only when constructive interference
+    exceeds the threshold.
     """
 
     def __init__(self, spike_threshold: float = 0.5):
@@ -139,8 +146,8 @@ class ResonanceTriggeredSpike(nn.Module):
 
     def forward(self, resonance: torch.Tensor) -> torch.Tensor:
         """
-        resonance: [batch, seq_len] — амплитуды резонанса
-        returns:   [batch, seq_len] — бинарные спайки (0 или 1)
+        resonance: [batch, seq_len] — resonance amplitudes
+        returns:   [batch, seq_len] — binary spikes (0 or 1)
         """
         spikes = (torch.abs(resonance) > self.spike_threshold).float()
         return spikes
@@ -148,17 +155,17 @@ class ResonanceTriggeredSpike(nn.Module):
 
 class ResonanceConfidence(nn.Module):
     """
-    Вычисляет метрику устойчивости резонансного паттерна (RC).
+    Computes resonance pattern stability metric (RC).
     
-    RC = средняя когерентность фаз по последовательности.
-    Высокий RC → устойчивая стоячая волна.
-    Низкий RC → шум или нестабильный паттерн.
+    RC = mean phase coherence across the sequence.
+    High RC → stable standing wave.
+    Low RC → noise or unstable pattern.
     """
 
     def forward(self, phases: torch.Tensor) -> torch.Tensor:
         """
         phases: [batch, seq_len, num_phases]
-        returns: скаляр RC в [0, 1]
+        returns: scalar RC in [0, 1]
         """
         complex_phases = torch.exp(1j * phases)
         mean_vector = complex_phases.mean(dim=1)
@@ -168,14 +175,14 @@ class ResonanceConfidence(nn.Module):
 
 class SurrogateSpikeFunction(torch.autograd.Function):
     """
-    Multi-scale surrogate gradient для дифференцируемого спайкинга.
+    Multi-scale surrogate gradient for differentiable spiking.
     
-    Forward: жёсткий порог (|u| > θ) → бинарный спайк.
-    Backward: surrogate gradient с масштабным коэффициентом γ_l:
+    Forward: hard threshold (|u| > θ) → binary spike.
+    Backward: surrogate gradient with scale γ_l:
     
     ∂spk/∂u ≈ γ_l · β / (1 + |β(u - θ)|)²
     
-    γ_l = 0.92 для ключевых уровней (l mod 4 == 0), 0.98 иначе.
+    γ_l = 0.92 for key levels (l mod 4 == 0), 0.98 otherwise.
     """
 
     @staticmethod
@@ -203,10 +210,10 @@ def surrogate_spike(u: torch.Tensor, threshold: torch.Tensor,
 
 class PhaseInterference(nn.Module):
     """
-    Phase Interference Calculator — точная реализация по теории.
+    Phase Interference Calculator — precise theory implementation.
     
-    Вычисляет меру резонанса R = Re(e^{i(φ_j - φ_target)}) = cos(Δφ)
-    Используется для Resonance-Triggered Spiking.
+    Computes resonance measure R = Re(e^{i(φ_j - φ_target)}) = cos(Δφ)
+    Used for Resonance-Triggered Spiking.
     """
 
     def __init__(self):
@@ -214,7 +221,7 @@ class PhaseInterference(nn.Module):
 
     def resonance_measure(self, phases: torch.Tensor, target_phase: torch.Tensor = None) -> torch.Tensor:
         """
-        Вычисляет конструктивную интерференцию между фазами.
+        Computes constructive interference between phases.
         R(φ_j, φ_target) = cos(φ_j - φ_target)
         
         phases: [batch, seq_len, num_phases]
@@ -229,7 +236,7 @@ class PhaseInterference(nn.Module):
 
     def complex_interference(self, phases: torch.Tensor, weights: torch.Tensor, target_phase: torch.Tensor = None) -> torch.Tensor:
         """
-        Комплексная версия по теории:
+        Complex version per theory:
         R = Re(∑_j w_j · e^{i(φ_j - φ_target)})
         """
         if target_phase is None:
@@ -246,9 +253,9 @@ class PhaseInterference(nn.Module):
 
 class TheoreticalResonanceLayer(nn.Module):
     """
-    Теоретически корректный резонансный слой.
+    Theoretically correct resonance layer.
     
-    Использует PhaseInterference + resonance_function по формуле из теории.
+    Uses PhaseInterference + resonance_function per theory formula.
     """
 
     def __init__(self, num_phases: int = 16, frequency: float = 1.0, threshold: float = 0.3,
@@ -262,19 +269,18 @@ class TheoreticalResonanceLayer(nn.Module):
         self.threshold = self.spike_threshold  # backward compat
         self.decay = nn.Parameter(torch.tensor(2.0))
         self.weights = nn.Parameter(torch.randn(num_phases) * 0.1)
-        # Глобальный фазовый сдвиг слоя θ_l (RFP v0)
+        # Global layer phase shift θ_l (RFP v0)
         self.phase_bias = nn.Parameter(torch.zeros(1))
         self.interference = PhaseInterference()
 
         self.homeostatic_enabled = homeostatic_enabled
         self.homeostatic_always_on = homeostatic_always_on
+        self._force_adapt = False
         self.spike_rate_target = spike_rate_target
         self.homeostatic_eta = homeostatic_eta
-        
-        print(f"  Layer {layer_idx}: freq={frequency:.2f}, threshold={threshold:.3f}")
 
     def resonance_function(self, z: torch.Tensor) -> torch.Tensor:
-        """φ(z) = sin(2π·f·z) · exp(-α·|z - θ|) при |z| > θ"""
+        """phi(z) = sin(2π·f·z) · exp(-α·|z - θ|) when |z| > θ"""
         amplitude = torch.sin(2 * math.pi * self.frequency * z)
         envelope = torch.exp(-self.decay * torch.abs(z - self.threshold))
         mask = torch.abs(z) > self.threshold
@@ -290,48 +296,54 @@ class TheoreticalResonanceLayer(nn.Module):
         phases = phases + self.phase_bias
 
         if target_mode == "mean":
-            # Вариант A: средняя фаза по всем компонентам
+            # Variant A: mean phase over all components
             target_phase = phases.mean(dim=-1, keepdim=True)
         elif target_mode == "frequency":
-            # Вариант B: собственная частота слоя
+            # Variant B: layer's own frequency
             target_phase = torch.full((batch, seq_len, 1), self.frequency.item() * 0.1, 
                                     device=phases.device, dtype=phases.dtype)
         elif target_mode == "base":
-            # Вариант C: первая компонента фаз (базовая частота)
+            # Variant C: first phase component (base frequency)
             target_phase = phases[:, :, :1]
         else:
             target_phase = phases.mean(dim=-1, keepdim=True)
         
-        # 1. Фазовая интерференция по теории
+        # 1. Phase interference per theory
         interference = self.interference.complex_interference(
             phases, self.weights, target_phase
         )
         
-        # 2. Применяем резонансную функцию
+        # 2. Apply resonance function
         resonance = self.resonance_function(interference)
 
-        # 3. Surrogate spike (дифференцируемый спайкинг)
+        # 3. Surrogate spike (differentiable spiking)
         spikes = surrogate_spike(
             torch.abs(resonance), self.spike_threshold,
             layer_idx=self.layer_idx
         )
 
-        # 4. Homeostatic regulation порога спайка
-        if self.homeostatic_enabled and (self.homeostatic_always_on or not self.training):
+        # 4. Homeostatic regulation of the spike threshold.
+        # Eval never mutates thresholds, even if homeostatic_always_on is set.
+        # Updates run only in train mode when homeostatic_always_on is set,
+        # or while warm_up_homeostat() forces adaptation.
+        if self.homeostatic_enabled and self.training and (
+            self.homeostatic_always_on or self._force_adapt
+        ):
             with torch.no_grad():
                 r_real = spikes.mean().item()
                 delta = self.homeostatic_eta * (r_real - self.spike_rate_target)
-                self.spike_threshold.data.clamp_(min=0.05, max=2.0).add_(delta)
+                # Add first, then clamp, so the step stays inside [0.05, 2.0].
+                self.spike_threshold.data.add_(delta).clamp_(min=0.05, max=2.0)
 
         return resonance
 
 
 class WFRNetwork(nn.Module):
     """
-    Полная WFR-сеть — ТЕОРЕТИЧЕСКИ КОРРЕКТНАЯ версия.
+    Full WFR network — THEORETICALLY CORRECT version.
     
-    Поток: WPE → PhaseInterference → TheoreticalResonanceLayer → Standing Wave
-    Полностью соответствует формулам из 02-architecture.md и 03-theory.md.
+    Flow: WPE → PhaseInterference → TheoreticalResonanceLayer → Standing Wave
+    Fully corresponds to formulas from 02-architecture.md and 03-theory.md.
     """
 
     def __init__(
@@ -350,7 +362,7 @@ class WFRNetwork(nn.Module):
         super().__init__()
         self.encoder = WavePhaseEncoder(num_phases, num_fractal_levels)
         if phase_causal_kernel < 1:
-            raise ValueError("phase_causal_kernel must be >= 1 (1 = выключена каузальная смесь по времени)")
+            raise ValueError("phase_causal_kernel must be >= 1 (1 = causal temporal mixing disabled)")
         self.phase_causal_kernel = phase_causal_kernel
         self._phase_causal_dw: Optional[nn.Conv1d] = None
         if phase_causal_kernel > 1:
@@ -385,22 +397,47 @@ class WFRNetwork(nn.Module):
         self.target_mode = "frequency"
 
         self.confidence = ResonanceConfidence()
-        # Последний скалярный RC (для readout / RFP); обновляется в forward
+        # Last scalar RC (for readout / RFP); updated in forward.
         self.rc: Optional[torch.Tensor] = None
+
+    def warm_up_homeostat(
+        self,
+        positions: torch.Tensor,
+        steps: int = 1,
+        content_delta: Optional[torch.Tensor] = None,
+    ) -> None:
+        """Explicit warm-up. Temporarily enables threshold updates, then restores mode.
+
+        Eval forward passes do not adapt. Call this before eval if a warm-up is required.
+        """
+        if steps < 1:
+            raise ValueError("steps must be >= 1")
+        was_training = self.training
+        self.train()
+        for layer in self.resonance_layers:
+            layer._force_adapt = True
+        try:
+            with torch.no_grad():
+                for _ in range(steps):
+                    self.forward(positions, content_delta=content_delta)
+        finally:
+            for layer in self.resonance_layers:
+                layer._force_adapt = False
+            self.train(was_training)
 
     @property
     def threshold(self) -> torch.Tensor:
-        """Средний порог спайка по слоям — для пороговых метрик в WFRLM."""
+        """Mean spike threshold across layers — for threshold metrics in WFRLM."""
         return torch.stack([layer.spike_threshold for layer in self.resonance_layers]).mean()
 
     def forward(self, positions: torch.Tensor, content_delta: Optional[torch.Tensor] = None):
         """
         positions: [batch, seq_len]
-        content_delta: опционально [batch, seq_len, num_phases] — контентный сдвиг фаз (WFRLM).
-        returns: dict с полной диагностикой
+        content_delta: optional [batch, seq_len, num_phases] — content phase shift (WFRLM).
+        returns: dict with full diagnostics
         
-        Теперь используем теоретически корректный путь:
-        WPE → (опц.) каузальная depthwise-смесь фаз по времени → TheoreticalResonanceLayer …
+        Now uses theoretically correct path:
+        WPE → (optional) causal depthwise phase mixing over time → TheoreticalResonanceLayer …
         """
         phases = self.encoder(positions)
         if content_delta is not None:

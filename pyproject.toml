@@ -8,8 +8,26 @@ version = "0.1.0"
 description = "Wave-Fractal-Resonant LLM research stack"
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Alex"}
+]
 dependencies = [
     "torch",
+    "numpy",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+]
+data = [
+    "datasets>=2.0",
+]
+viz = [
+    "matplotlib>=3.5",
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.22",
 ]
 
 [tool.setuptools.packages.find]
@@ -18,7 +36,4 @@ include = ["wfr*"]
 
 [tool.setuptools]
 py-modules = ["wfr_lm", "wfr_rfp"]
-
-[project.optional-dependencies]
-viz = ["fastapi>=0.100", "uvicorn[standard]>=0.22"]
 
