@@ -1,9 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
 """
-Официальный wrapper WFRLM: WFR core + контентный канал + readout.
+Official WFRLM wrapper: WFR core + content channel + readout.
 
-Ядро: пакет :mod:`wfr.core` (репозиторий в PYTHONPATH или cwd при запуске из корня).
+Core: package :mod:`wfr.core` (repository in PYTHONPATH or cwd when running from root).
 
-Трактовка токена как фазового сдвига и readout: docs/03-theory.md §10.
+Token interpretation as phase shift and readout: docs/03-theory.md §10.
 """
 
 from __future__ import annotations
@@ -56,7 +57,7 @@ class WFRLM(nn.Module):
         if readout_mlp_hidden is not None and readout_mlp_hidden < 1:
             raise ValueError("readout_mlp_hidden must be >= 1 when set")
         if readout_wave_kernel < 1:
-            raise ValueError("readout_wave_kernel must be >= 1 (1 = без локальной смеси волны)")
+            raise ValueError("readout_wave_kernel must be >= 1 (1 = no local wave mixing)")
         self.readout_wave_kernel = readout_wave_kernel
         self._readout_wave_dw: Optional[nn.Conv1d] = None
         if readout_wave_kernel > 1:
@@ -65,8 +66,8 @@ class WFRLM(nn.Module):
             )
             nn.init.zeros_(self._readout_wave_dw.weight)
         self.content_neighbor_mix = bool(content_neighbor_mix)
-        # Causal: фазовый вклад позиции t зависит от токена t и (масштабированно) от t−1.
-        # Ядро WFRNetwork не меняется; это локальная связь до резонансного стека.
+        # Causal: phase contribution at position t depends on token t and (scaled) on t−1.
+        # WFRNetwork core is unchanged; this is a local connection before the resonance stack.
         self._content_neighbor_scale = (
             nn.Parameter(torch.zeros(1)) if self.content_neighbor_mix else None
         )

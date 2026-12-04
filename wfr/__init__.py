@@ -1,12 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
 """
-WFR-Architecture — публичное API исследовательского репозитория.
+WFR-Architecture — public API of the research repository.
 
-- :mod:`wfr.core` — WPE, резонанс, спайки, ``WFRNetwork``
-- :mod:`wfr.losses` — композитный лосс Phase 1 (CE + RC + energy)
+- :mod:`wfr.core` — WPE, resonance, spikes, ``WFRNetwork``
+- :mod:`wfr.losses` — composite Phase 1 loss (CE + RC + energy)
 
-Корневые модули ``wfr_lm``, ``wfr_rfp`` (пакет + ``pip install -e .``) — LM и RFP.
+Root modules ``wfr_lm``, ``wfr_rfp`` (package + ``pip install -e .``) — LM and RFP.
 
-Рекомендуется из корня репозитория: ``pip install -e .`` — тогда ``import wfr.core`` всегда актуален.
+Recommended from repository root: ``pip install -e .`` — then ``import wfr.core`` is always up to date.
 """
 
 from __future__ import annotations

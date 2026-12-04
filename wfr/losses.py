@@ -1,8 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
 """
-Единая целевая функция обучения WFR-LM (теория §6 / Exp 05–08).
+Unified training objective for WFR-LM (theory §6 / Exp 05–08).
 
-L = α · L_task + β · (1 − RC) + γ · E, где L_task — next-token CE,
-E — средняя доля спайков по standing wave (как ``WFRLM`` задаёт ``state.energy``).
+L = α · L_task + β · (1 − RC) + γ · E, where L_task is next-token CE,
+E is the mean spike fraction over the standing wave (as ``WFRLM`` sets ``state.energy``).
 """
 
 from __future__ import annotations
@@ -12,14 +13,14 @@ from typing import Any
 import torch
 import torch.nn.functional as F
 
-# Значения зафиксированы в Phase 1; менять только осознанно (и в docs).
+# Values fixed in Phase 1; change only deliberately (and in docs).
 ALPHA = 1.0
 BETA = 0.15
 GAMMA = 0.1
 
 
 def next_token_cross_entropy(logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-    """Next-token CE: logits [B,T,V], targets [B,T] — сдвиг на один шаг."""
+    """Next-token CE: logits [B,T,V], targets [B,T] — shift by one step."""
     return F.cross_entropy(
         logits[:, :-1].reshape(-1, logits.size(-1)),
         targets[:, 1:].reshape(-1),

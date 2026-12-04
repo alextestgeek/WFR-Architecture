@@ -1,16 +1,17 @@
-# Hugging Face — локальные датасеты для WFR
+# Hugging Face — Local Datasets for WFR
 
 ## `wikitext-2-raw-v1`
 
-- **Карточка:** [wikitext](https://huggingface.co/datasets/wikitext) (конфиг `wikitext-2-raw-v1`).
-- **Зачем:** небольшой реальный текст (~2–4 MB) для next-token / языкового fine-tuning без бенчмарка «как у GPT-4».
-- **Сплиты:** `train`, `validation`, `test`.
+- **Card:** [wikitext](https://huggingface.co/datasets/wikitext) (config `wikitext-2-raw-v1`).
+- **Purpose:** small real text (~2–4 MB) for next-token / language fine-tuning without GPT-4-level benchmarking.
+- **Splits:** `train`, `validation`, `test`.
+- **License:** WikiText-2 is licensed under CC BY-SA 4.0.
 
-Скачивание:
+Download:
 
-```powershell
+```bash
 pip install datasets
 python data/hf/download_wikitext2.py
 ```
 
-Артефакт: папка `data/hf/wikitext-2-raw-v1/` (`DatasetDict` от `datasets.save_to_disk`).
+Artifact: folder `data/hf/wikitext-2-raw-v1/` (`DatasetDict` from `datasets.save_to_disk`).

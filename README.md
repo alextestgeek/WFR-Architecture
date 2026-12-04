@@ -207,9 +207,7 @@ From the repo root, run **`pip install -e .`** for an editable install of the `w
 
 ## License
 
-**AGPL-3.0** — see [LICENSE](LICENSE).
-
-All commits are GPG-signed for verified authorship.
+**Apache-2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ---
 

@@ -1,7 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
 """
-Resonant Field Plasticity (RFP) v0 — шаги поверх Adam + composite loss.
+Resonant Field Plasticity (RFP) v0 — steps on top of Adam + composite loss.
 
-Параметры ядра: :mod:`wfr.core` (TheoreticalResonanceLayer и др.).
+Core parameters: :mod:`wfr.core` (TheoreticalResonanceLayer etc.).
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ if TYPE_CHECKING:
 
 
 def get_param_by_name(network: torch.nn.Module, name: str) -> torch.nn.Parameter:
-    """Имя вида layer_0.frequency | layer_0.freq | layer_0.phase_bias | layer_0.decay | layer_0.spike_threshold."""
+    """Name like layer_0.frequency | layer_0.freq | layer_0.phase_bias | layer_0.decay | layer_0.spike_threshold."""
     m = re.match(r"layer_(\d+)\.(.+)", name.strip())
     if not m:
         raise KeyError(f"Bad RFP param name: {name}")
