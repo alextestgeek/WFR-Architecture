@@ -53,6 +53,7 @@ def build_parity_argument_parser() -> argparse.ArgumentParser:
     ap.add_argument("--init-seed", type=int, default=42)
     ap.add_argument("--train-seed", type=int, default=42)
     ap.add_argument("--val-seed", type=int, default=4242)
+    ap.add_argument("--seeds", type=int, default=5, help="Number of random seeds to run (default: 5)")
     ap.add_argument("--num-resonance-layers", type=int, default=4, metavar="N")
     ap.add_argument(
         "--readout-feat-dim",

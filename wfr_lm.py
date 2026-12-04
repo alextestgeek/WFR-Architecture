@@ -105,15 +105,24 @@ class WFRLM(nn.Module):
         out = self.core(positions, content_delta=content_delta)
 
         resonance_out = out["standing_wave"]
-        batch = resonance_out.shape[0]
+        batch, seq_len = resonance_out.shape
 
         thr = self.core.threshold
         spikes = (torch.abs(resonance_out) > thr).float()
-        energy = spikes.mean()
+        # Causal per-example energy: cumulative mean up to position t for each batch item
+        energy = torch.zeros(batch, seq_len, device=resonance_out.device)
+        for t in range(seq_len):
+            energy[:, t] = spikes[:, :t+1].mean(dim=1)
 
-        rc = out["resonance_confidence"]
-        if self.core.rc is not None:
-            rc = self.core.rc
+        # Causal per-example RC: compute from phases up to position t for each batch item
+        phases = out["phases"]  # [batch, seq_len, num_phases]
+        rc = torch.zeros(batch, seq_len, device=resonance_out.device)
+        for t in range(seq_len):
+            phase_window = phases[:, :t+1, :]  # [batch, t+1, num_phases]
+            complex_phases = torch.exp(1j * phase_window)
+            mean_vector = complex_phases.mean(dim=1)  # [batch, num_phases]
+            coherence = torch.abs(mean_vector).mean(dim=1)  # [batch]
+            rc[:, t] = coherence
 
         wave_for_logits = resonance_out
         if self._readout_wave_dw is not None:
@@ -123,7 +132,7 @@ class WFRLM(nn.Module):
             x = self._readout_wave_dw(x)
             wave_for_logits = resonance_out + x.squeeze(1)
 
-        logits = self.readout(wave_for_logits, rc, energy, batch)
+        logits = self.readout(wave_for_logits, rc, energy)
 
         layer_resonance_means = torch.stack(
             [r.detach().abs().mean() for r in out["layer_resonances"]]
@@ -151,23 +160,18 @@ class WFRLM(nn.Module):
         wave: torch.Tensor,
         rc: torch.Tensor,
         energy: torch.Tensor,
-        batch: int,
     ) -> torch.Tensor:
-        """[B,T] standing wave → [B,T,readout_feat_dim] (база: wave, rc, energy; остальное — от wave) → logits."""
+        """[B,T] standing wave + [B,T] rc + [B,T] energy → [B,T,readout_feat_dim] → logits."""
         if wave.dim() != 2:
             raise ValueError("Expected standing_wave [batch, seq]")
-        _b, seq = wave.shape
-        wave_feat = wave.unsqueeze(-1)
-        if rc.dim() == 0:
-            rc_feat = rc.view(1, 1, 1).expand(batch, seq, 1)
-        else:
-            rc_feat = rc.view(batch, 1, 1).expand(-1, seq, 1)
-        if energy.dim() == 0:
-            energy_b = energy.view(1, 1, 1).expand(batch, seq, 1)
-        else:
-            energy_b = energy.view(batch, 1, 1).expand(-1, seq, 1)
+        batch, seq = wave.shape
+        
+        # All inputs are now [batch, seq]
+        wave_feat = wave.unsqueeze(-1)  # [B, T, 1]
+        rc_feat = rc.unsqueeze(-1)  # [B, T, 1]
+        energy_feat = energy.unsqueeze(-1)  # [B, T, 1]
 
-        parts = [wave_feat, rc_feat, energy_b]
+        parts = [wave_feat, rc_feat, energy_feat]
         if self._wave_extra is not None:
             parts.append(self._wave_extra(wave_feat))
         features = torch.cat(parts, dim=-1)

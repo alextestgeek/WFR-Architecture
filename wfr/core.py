@@ -48,16 +48,22 @@ class WavePhaseEncoder(nn.Module):
         positions: [batch, seq_len] — integers (positions)
         returns:   [batch, seq_len, num_phases] — phases in [0, 2π)
         """
-        i = positions.unsqueeze(-1).float()
-        f = self.base_freqs.unsqueeze(0).unsqueeze(0)
+        # Compute in float64 to avoid accumulation of rounding errors
+        i = positions.unsqueeze(-1).double()
+        f = self.base_freqs.unsqueeze(0).unsqueeze(0).double()
 
-        base_phase = 2 * math.pi * f * i
+        # Compute base phase and reduce modulo 2π before casting to avoid overflow
+        base_phase_raw = 2 * math.pi * f * i
+        base_phase = torch.fmod(base_phase_raw, 2 * math.pi).float()
 
+        # Fractal term: make it depend on both position and channel
         fractal_term = torch.zeros_like(base_phase)
         for l in range(self.num_fractal_levels):
             log_pos = torch.log2(i + 2)
-            fractal_term += self.alpha[l] * torch.sin(
-                2 * math.pi * self.beta[l] * log_pos + self.gamma[l]
+            # Add channel-dependent phase shift: different for each frequency
+            channel_shift = f * 0.1  # Small channel-dependent offset
+            fractal_term += self.alpha[l].float() * torch.sin(
+                2 * math.pi * self.beta[l].float() * log_pos.float() + self.gamma[l].float() + channel_shift.float()
             )
 
         phases = (base_phase + fractal_term) % (2 * math.pi)
@@ -315,12 +321,13 @@ class TheoreticalResonanceLayer(nn.Module):
             layer_idx=self.layer_idx
         )
 
-        # 4. Homeostatic regulation of spike threshold
-        if self.homeostatic_enabled and (self.homeostatic_always_on or not self.training):
+        # 4. Homeostatic regulation of spike threshold (only in training or when always_on)
+        if self.homeostatic_enabled and (self.homeostatic_always_on or self.training):
             with torch.no_grad():
                 r_real = spikes.mean().item()
                 delta = self.homeostatic_eta * (r_real - self.spike_rate_target)
-                self.spike_threshold.data.clamp_(min=0.05, max=2.0).add_(delta)
+                # Fix order: add first, then clamp
+                self.spike_threshold.data.add_(delta).clamp_(min=0.05, max=2.0)
 
         return resonance
 
