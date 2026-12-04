@@ -30,3 +30,16 @@ jobs:
     - name: Run tests
       run: |
         pytest tests/ -v --tb=short
+
+  photonic:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install photonic dependencies and run photonic tests
+      run: pip install -r photonic/requirements.txt && pytest photonic
