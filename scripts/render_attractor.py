@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """
-Generate hero visual: resonance phase-space attractor for WFR-Architecture.
+Generate the README hero figure from the repository code.
 
-Renders the system's resonance dynamics converging to a stable standing-wave
-pattern, shown as a phase-space portrait of resonance vs. phase coherence (RC).
+Left: phase portrait of encoder channels 0 and 1.
+Right: causal RC and mean absolute resonance versus position.
 
 This is a software simulation, not optical hardware.
+An untrained network can show mean absolute resonance near 0.
 """
 
 import sys
@@ -74,34 +75,37 @@ def main():
         resonance_values.append(res_t.item())
     resonance_values = np.array(resonance_values)
     
-    # Create phase-space plot: RC vs Resonance
+    # Phase portrait of two encoder channels, plus the measured scalars.
+    # Mean |resonance| can sit near zero for this untrained configuration;
+    # the portrait is the phases themselves, not a fitted attractor.
+    phase_np = phases[0].detach().cpu().numpy()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
-    
-    # Left: phase-space trajectory (attractor)
-    colors = np.linspace(0, 1, len(rc_values))
+
+    colors = np.linspace(0, 1, seq_len)
     scatter = ax1.scatter(
-        rc_values, resonance_values,
-        c=colors, cmap='viridis', s=10, alpha=0.6, edgecolors='none'
+        phase_np[:, 0], phase_np[:, 1],
+        c=colors, cmap='viridis', s=12, alpha=0.75, edgecolors='none'
     )
-    ax1.set_xlabel('Phase Coherence (RC)', fontsize=12)
-    ax1.set_ylabel('Mean Resonance Amplitude', fontsize=12)
-    ax1.set_title('Resonance Phase-Space Attractor', fontsize=14, fontweight='bold')
+    ax1.set_xlabel('Phase channel 0 (radians)', fontsize=12)
+    ax1.set_ylabel('Phase channel 1 (radians)', fontsize=12)
+    ax1.set_title('Encoder phase portrait', fontsize=14, fontweight='bold')
+    ax1.set_xlim(0, 2 * np.pi)
+    ax1.set_ylim(0, 2 * np.pi)
+    ax1.set_aspect('equal', adjustable='box')
     ax1.grid(True, alpha=0.3)
-    cbar = plt.colorbar(scatter, ax=ax1, label='Position (normalized)')
-    
-    # Mark start and end
-    ax1.plot(rc_values[0], resonance_values[0], 'go', markersize=8, label='Start')
-    ax1.plot(rc_values[-1], resonance_values[-1], 'rs', markersize=8, label='End')
+    plt.colorbar(scatter, ax=ax1, label='Position (normalized)')
+    ax1.plot(phase_np[0, 0], phase_np[0, 1], 'go', markersize=8, label='Start')
+    ax1.plot(phase_np[-1, 0], phase_np[-1, 1], 'rs', markersize=8, label='End')
     ax1.legend(loc='best')
-    
-    # Right: time series showing convergence
-    ax2.plot(rc_values, label='Phase Coherence (RC)', linewidth=1.5, alpha=0.8)
-    ax2.plot(resonance_values, label='Mean Resonance', linewidth=1.5, alpha=0.8)
+
+    ax2.plot(rc_values, label='Causal phase coherence (RC)', linewidth=1.5, alpha=0.8)
+    ax2.plot(resonance_values, label='Mean |resonance|', linewidth=1.5, alpha=0.8)
     ax2.set_xlabel('Position', fontsize=12)
     ax2.set_ylabel('Amplitude', fontsize=12)
-    ax2.set_title('Convergence to Standing Wave', fontsize=14, fontweight='bold')
+    ax2.set_title('Measured RC and mean |resonance|', fontsize=14, fontweight='bold')
     ax2.legend(loc='best')
     ax2.grid(True, alpha=0.3)
+    ax2.set_ylim(-0.05, 1.05)
     
     plt.tight_layout()
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
