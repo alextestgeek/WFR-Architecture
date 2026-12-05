@@ -72,7 +72,7 @@ Five planned tests find where an idea starts to work: analog phase memory with i
 
 ## 10. References
 
-All references with identifier, record check and caveat: **[docs/sources.md](docs/sources.md)** (91 entries used). Key ones:
+All references with identifier, record check and caveat: **[docs/sources.md](docs/sources.md)** (92 entries used). Key ones:
 
 - Phase diffusion and linewidth: Schawlow-Townes ([encyclopedia entry](docs/sources.md#rpphot)); chip Brillouin laser, 31 mHz instantaneous linewidth ([Liu et al. 2025](docs/sources.md#liu25)); injection-locked semiconductor laser ([Sun et al. 2025](docs/sources.md#sun25)); microresonator-locked comb line ([Lv et al. 2025](docs/sources.md#lv25)); cryogenic silicon cavity ([Lewis et al. 2026](docs/sources.md#lewis26)).
 - Mesh error model: [Hamerly et al. 2022](docs/sources.md#hamerly22).

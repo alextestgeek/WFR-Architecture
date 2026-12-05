@@ -561,7 +561,8 @@
    "exotic": false,
    "refs": [
     "love08",
-    "song25"
+    "song25",
+    "trypogeorgos25"
    ],
    "evidence": 4,
    "evidence_note": "room-temperature condensates exist; the free phase is a Goldstone mode",
@@ -569,7 +570,8 @@
     "Room-temperature condensates: threshold 0.53 W/cm2, linewidth ~0.5 meV [song25]"
    ],
    "weakens": [
-    "A 0.5 meV linewidth (~1.2e11 Hz) gives sigma(1 ns) ~ 28 rad (our arithmetic)"
+    "A 0.5 meV linewidth (~1.2e11 Hz) gives sigma(1 ns) ~ 28 rad (our arithmetic)",
+    "Driven-dissipative photonic-crystal condensate at ~4 K, lifetime several hundred ps (sub-ns): supports the prune [trypogeorgos25]"
    ],
    "note": "Winding-number bits are a different, discrete quantity and are not pruned by this ban.",
    "status_label": "pruned"
@@ -714,10 +716,14 @@
    "exotic": true,
    "refs": [
     "yao23",
-    "caves12"
+    "caves12",
+    "trypogeorgos25"
    ],
    "evidence": 4,
    "evidence_note": "tens to hundreds of round trips at 5-50 K (Yao 2023); not shown at ms",
+   "weakens": [
+    "Supersolid order (~2.6% periodic density modulation with phase coherence) does not provide a stored bit [trypogeorgos25]"
+   ],
    "threshold": {
     "sweep": "lifetime of the circulation",
     "needed": "microseconds to milliseconds",
@@ -1464,6 +1470,12 @@
    "id": "2302.07803",
    "label": "",
    "note": "Polariton lifetime 300-400 ps and 13.2 ns polling read from the full text."
+  },
+  "trypogeorgos25": {
+   "kind": "doi",
+   "id": "10.1038/s41586-025-08616-9",
+   "label": "",
+   "note": "Published online 5 Mar 2025, Nature 639, 337-341 (arXiv:2407.02373). ~4 K GaAs photonic-crystal bound-state-in-continuum polariton condensate; ~2.6% periodic density modulation with phase coherence; superflow inferred, not directly measured; condensate lifetime several hundred ps; no bit written, held, or read."
   },
   "rpphot": {
    "kind": "none",
