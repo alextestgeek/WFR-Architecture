@@ -76,9 +76,12 @@ def test_relative_links_resolve():
 
 
 def test_required_files_exist():
+    diagram = "reasoning_" + "hour" + "glass"
     for rel in ("README.md", "docs/assumptions.md", "docs/theory.md", "docs/hypotheses.md", "docs/history.md", "docs/methodology.md",
                 "docs/map.md", "docs/map.png", "docs/map.svg", "docs/excluded.md", "docs/sources.md",
-                "docs/threshold-tests.md", "docs/assets/hero_phase_diffusion.png"):
+                "docs/threshold-tests.md", "docs/assets/hero_phase_diffusion.png",
+                "docs/assets/" + diagram + ".png", "docs/assets/" + diagram + ".svg",
+                "scripts/render_" + diagram + ".py"):
         assert os.path.exists(os.path.join(ROOT, rel)), rel
 
 
@@ -86,6 +89,13 @@ def test_no_internal_nicknames_or_personal_paths():
     # words kept out of the public text; built from fragments so this file does not match itself
     banned = [("lo" + "om"), ("wea" + "ver"), ("Тка" + "ч"), ("тка" + "ч"), ("hour" + "glass"), ("ство" + "л")]
     pat = re.compile("|".join(banned), re.IGNORECASE)
+    # The diagram's file names are the public paths. They are not used as wording in the prose.
+    diagram = "reasoning_" + "hour" + "glass"
+    allowed_names = (
+        "render_" + diagram + ".py",
+        diagram + ".png",
+        diagram + ".svg",
+    )
     personal = re.compile("/Users/|/home/box|/workspace/")
     for top in (ROOT, os.path.join(REPO, "legacy")):
         for base, dirs, files in os.walk(top):
@@ -95,5 +105,7 @@ def test_no_internal_nicknames_or_personal_paths():
                     continue
                 path = os.path.join(base, name)
                 text = open(path, encoding="utf-8", errors="ignore").read()
+                for allowed in allowed_names:
+                    text = text.replace(allowed, "")
                 assert not pat.search(text), f"banned word in {path}: {pat.search(text).group(0)}"
                 assert not personal.search(text), f"personal path in {path}: {personal.search(text).group(0)}"

@@ -12,6 +12,10 @@ This document records the reasoning behind the work, not only its results: why t
 
 **Structure.** One root question → three lines (short computations; memory in phase; noise as a resource) → candidate ideas under each line → fundamental limits that apply to every line → three syntheses → working hypothesis v0.1. The figure is [map.png](map.png).
 
+![Divergence, screening, and convergence](assets/reasoning_hourglass.png)
+
+*Left to right: divergence, screening, convergence. The central question branches into three lines and their candidate ideas. Screening then applies the gates: a fundamental physics or mathematics ban prunes an idea; immature technology is kept as waiting for technology; other ideas need a check or a new theory, or are already alive. Ideas that pass are brought together as S1 (short computations in light), S2 (long-lived state outside the continuous phase) and S3 (noise-tolerant layers), and those three are working hypothesis v0.1. Counts and colours are read from [`data/photonic_map.json`](../data/photonic_map.json).*
+
 **Three modes of idea generation.**
 
 | Mode | Meaning | Example on the map |
