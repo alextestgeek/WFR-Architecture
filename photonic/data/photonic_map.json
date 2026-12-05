@@ -580,16 +580,30 @@
    "id": "cut_free",
    "short": "Continuous phase stores itself",
    "title": "Continuous phase stores itself",
-   "status": "pruned",
+   "status": "tech",
    "line": "memory",
    "feeds": null,
    "reason": "A quantity with no restoring force and no feedback diffuses (Wiener process): 10 kHz -> 7.9 rad and 1 MHz -> 79 rad over 1e6 tokens of 1 ns.",
    "exotic": false,
    "refs": [
-    "rpphot"
+    "rpphot",
+    "berry99",
+    "giovannetti04",
+    "goebel11",
+    "demkowicz12",
+    "sarpeshkar98",
+    "kakande11",
+    "matei17",
+    "savchenkov07",
+    "petrovich25"
    ],
-   "note": "The unprotected analog phase memory is pruned; the planned test 1 revisits it with ideal technology.",
-   "status_label": "pruned"
+   "note": "Threshold test 1 (2026-12-05): no physical ban for write-once/read-once storage. 4 bits after 1e6 tokens of 1 ns need dnu <= 1.44 Hz and photon lifetime >= 170 us (Q >= 2.1e11) at 1e4 photons per token, together with >= 1 GHz bandwidth and path phase stability; record parts exist separately (5 mHz off-chip laser, Q ~3e11 bulk CaF2, 0.091 dB/km fibre) but not in one device. A recurrent analog state that is read and re-written every token stays dominated by digitised refresh from 2-4 tokens on (shot noise adds up as N/(4n)).",
+   "status_label": "waiting for technology",
+   "threshold": {
+    "sweep": "linewidth 10 mHz-200 kHz, photon lifetime 0.1 us-1 s, photons per token, tokens",
+    "needed": "4 bits, 1e6 tokens: dnu <= 1.44 Hz; tau_p >= 170 us (n=1e4) or 95 us (n=1e6); >= 1 GHz bandwidth",
+    "current": "5 mHz off-chip laser; Q ~3e11 bulk CaF2 (~250 us, narrow-band); 0.091 dB/km fibre (~159 us, 300 km for 1 ms)"
+   }
   },
   {
    "id": "cut_rot",
@@ -989,7 +1003,8 @@
     "cut_free",
     "lim_diff",
     "L2"
-   ]
+   ],
+   "result": null
   },
   {
    "n": 2,
@@ -1644,6 +1659,60 @@
    "id": "2303.06349",
    "label": "",
    "note": ""
+  },
+  "berry99": {
+   "kind": "none",
+   "id": "https://doi.org/10.1103/PhysRevA.60.2458",
+   "label": "Berry, Wiseman, Zhang, Heterodyne and adaptive phase measurements on states of fixed mean photon number, Phys. Rev. A 60, 2458 (1999)",
+   "note": "Phase variance 1/(4n) canonical, 1/(2n) heterodyne; via AI-assisted search, abstract-level. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "giovannetti04": {
+   "kind": "none",
+   "id": "https://doi.org/10.1103/PhysRevLett.92.027902",
+   "label": "Giovannetti et al., Classical capacity of the lossy bosonic channel: the exact solution, Phys. Rev. Lett. 92, 027902 (2004)",
+   "note": "Holevo capacity g(n); used as an upper bound in tests. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "goebel11": {
+   "kind": "none",
+   "id": "https://doi.org/10.1109/TIT.2011.2162187",
+   "label": "Goebel, Essiambre, Kramer, Winzer, Hanik, Calculation of mutual information for partially coherent Gaussian channels..., IEEE Trans. Inf. Theory 57, 5720 (2011)",
+   "note": "Phase part of mutual information 1/2 log2(SNR) + O(1); via AI-assisted search. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "demkowicz12": {
+   "kind": "none",
+   "id": "https://doi.org/10.1038/ncomms2067",
+   "label": "Demkowicz-Dobrzanski, Kolodynski, Guta, The elusive Heisenberg limit in quantum-enhanced metrology, Nat. Commun. 3, 1063 (2012)",
+   "note": "Fixed loss returns phase estimation to SQL scaling. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "sarpeshkar98": {
+   "kind": "none",
+   "id": "https://doi.org/10.1162/089976698300017052",
+   "label": "Sarpeshkar, Analog versus digital: extrapolating from electronics to neurobiology, Neural Computation 10, 1601 (1998)",
+   "note": "Analog noise accumulates; hybrid restoration is optimal. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "kakande11": {
+   "kind": "none",
+   "id": "https://doi.org/10.1038/nphoton.2011.254",
+   "label": "Kakande et al., Multilevel quantization of optical phase in a novel coherent parametric mixer architecture, Nat. Photon. 5, 748 (2011)",
+   "note": "All-optical multilevel phase regeneration (up to six levels). Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "matei17": {
+   "kind": "none",
+   "id": "https://doi.org/10.1103/PhysRevLett.118.263202",
+   "label": "Matei et al., 1.5 um lasers with sub-10 mHz linewidth, Phys. Rev. Lett. 118, 263202 (2017)",
+   "note": "5 mHz linewidth, coherence 11-55 s, off-chip cryogenic cavity. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "savchenkov07": {
+   "kind": "none",
+   "id": "https://doi.org/10.1364/OE.15.006768",
+   "label": "Savchenkov, Matsko, Ilchenko, Maleki, Optical resonators with ten million finesse, Opt. Express 15, 6768 (2007)",
+   "note": "CaF2 Q approaching 3e11 (energy lifetime ~250 us); no higher crystalline Q found for 2023-2026. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+  },
+  "petrovich25": {
+   "kind": "none",
+   "id": "https://doi.org/10.1038/s41566-025-01747-5",
+   "label": "Petrovich et al., Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre, Nat. Photon. (2025)",
+   "note": "0.091 dB/km hollow core at 1550 nm (photon lifetime ~159 us, our arithmetic). Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
   }
  }
 }

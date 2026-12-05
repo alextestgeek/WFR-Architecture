@@ -2,13 +2,17 @@
 
 Can the phase of light carry information for AI? This repository is now a photonic-phase study of that question. The earlier PyTorch prototype, which encoded sequences in wave phase and resonance, is where the question came from.
 
+**Current working hypothesis (v0.1).** Long-lived state should live in discrete, stabilised phase states. Continuous phase is used only for short computations. [Threshold test 1](photonic/docs/threshold-tests.md) is the first quantitative result. Write-once analog phase memory is not physically banned: 4 bits over 1 ms need a linewidth of at most 1.44 Hz and a photon lifetime of at least about 170 µs, so that case is waiting for technology. A recurrently rewritten analog phase state fails even with ideal technology. Digitised refresh wins from 2–4 steps and uses about 1.1×10⁵ times fewer photons.
+
+![Digitised refresh versus a recurrent analog phase](photonic/docs/assets/threshold_test1_digital.png)
+
 A free optical phase can support fast, short-lived computation, but it does not stay stable long enough to act as memory, so long-lived state has to be held in something discrete.
 
 ![Phase error of a free-running optical carrier](photonic/docs/assets/hero_phase_diffusion.png)
 
 *Phase error of a free-running optical carrier vs storage time for four sourced linewidth classes. Phase stays usable for nanosecond-to-microsecond computing but drifts beyond 1 rad before millisecond storage unless the linewidth is ≤159 Hz. Assumes white frequency noise; see photonic/docs/theory.md.*
 
-## Research map / roadmap
+## How we got here: the research map
 
 ![Research map](photonic/docs/map.png)
 
