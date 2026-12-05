@@ -31,7 +31,7 @@ def test_counts_match_the_map(data, summary):
     assert summary["n_ideas"] == len(ideas) == 38
     expected = {s: sum(1 for n in ideas if n["status"] == s) for s in summary["by_status"]}
     assert summary["by_status"] == expected
-    assert summary["by_status"] == {"alive": 11, "tech": 4, "check": 12, "theory": 1, "pruned": 10}
+    assert summary["by_status"] == {"alive": 11, "tech": 5, "check": 12, "theory": 1, "pruned": 9}
     assert sum(summary["by_status"].values()) == 38
     assert [line["title"] for line in summary["lines"]] == ["Short computations", "Memory in phase", "Noise as a resource"]
     assert [len(line["ideas"]) for line in summary["lines"]] == [5, 26, 7]

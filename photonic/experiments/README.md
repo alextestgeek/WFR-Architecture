@@ -34,7 +34,7 @@ Scripts `t1`-`t5` test claims of the WFR software prototype as it was before the
 ## Not run: end-to-end designs E1-E3 and the five threshold tests
 
 - **E1** (32x32 photonic tile against LRU and Mamba baselines), **E2** (optical DFT in place of attention), **E3** (zeroth-order training through a noisy MZI oracle): **designs only.** No end-to-end script exists for any of them; they were never run. The audit simulations above test only the formulas that the designs rely on.
-- **Threshold tests 1-5** in [../docs/threshold-tests.md](../docs/threshold-tests.md): **planned, not run.**
+- **Threshold test 1** (analog phase memory): **run** on 2026-12-05 with `../scripts/threshold_test1_phase_memory.py`; results in [../docs/threshold-tests.md](../docs/threshold-tests.md). **Threshold tests 2-5: planned, not run.**
 
 ## Earlier local runs
 

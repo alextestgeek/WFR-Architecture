@@ -82,12 +82,16 @@ open(os.path.join(DOCS, "excluded.md"), "w", encoding="utf-8").write("\n".join(o
 # ---------- threshold-tests.md
 out = ["# Threshold tests", "", "A threshold test sweeps a technology parameter (laser power, linewidth, loss, squeezing, ...) to find where an idea starts to work. "
        "If an idea fails even with ideal technology it is a real prune; if it works beyond some value, that value becomes the concrete *needed vs now* number.", "",
-       "> **Status of all five tests below: planned, not run.** No result in this section is a measurement or a simulation output. "
-       "The simulations that *have* been executed are the audit simulations described in [../experiments/README.md](../experiments/README.md).", ""]
+       "> **Status: test 1 has been run (simulation, 2026-12-05); tests 2-5 are planned, not run.** No result in this section is a measurement. "
+       "The other simulations that have been executed are the audit simulations described in [../experiments/README.md](../experiments/README.md).", ""]
 for p in d["plan"]:
-    out += [f"## Test {p['n']}: {p['title']}", "", "**Status: planned, not run.**", "",
+    res = os.path.join(DATA, f"threshold_test{p['n']}_result.md")
+    status = [] if os.path.exists(res) else ["**Status: planned, not run.**", ""]
+    out += [f"## Test {p['n']}: {p['title']}", ""] + status + [
             f"- **Sweep:** {p['sweep']}", f"- **Question:** {p['question']}", f"- **Pass/fail rule:** {p['outcome']}",
             "- **Map nodes:** " + ", ".join(by[i]["short"] if i in by else i for i in p["nodes"]), ""]
+    if os.path.exists(res):
+        out += [open(res, encoding="utf-8").read().strip(), ""]
 open(os.path.join(DOCS, "threshold-tests.md"), "w", encoding="utf-8").write("\n".join(out))
 
 # ---------- sources.md

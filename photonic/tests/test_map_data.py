@@ -23,7 +23,7 @@ def test_node_counts_and_statuses(data):
     ideas = [n for n in nodes if n["line"] in ("compute", "memory", "noise")]
     assert len(ideas) == 38
     count = {s: sum(1 for n in ideas if n["status"] == s) for s in STATUSES}
-    assert count == {"alive": 11, "check": 12, "tech": 4, "theory": 1, "pruned": 10, "limit": 0}
+    assert count == {"alive": 11, "check": 12, "tech": 5, "theory": 1, "pruned": 9, "limit": 0}  # test 1 moved one node
     assert sum(1 for n in nodes if n["status"] == "limit") == 3
 
 
@@ -39,11 +39,11 @@ def test_three_syntheses(data):
     assert [s["id"] for s in data["syntheses"]] == ["S1", "S2", "S3"]
 
 
-def test_five_planned_tests_all_unrun(data):
+def test_five_tests_one_run(data):
     assert len(data["plan"]) == 5
     text = open(os.path.join(ROOT, "docs", "threshold-tests.md"), encoding="utf-8").read()
-    assert text.count("planned, not run") >= 5
-    assert "Status: run" not in text
+    assert text.count("Status: planned, not run.") == 4
+    assert text.count("**Status: run") == 1
 
 
 def test_source_links_resolve():
