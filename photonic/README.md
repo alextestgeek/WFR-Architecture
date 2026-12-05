@@ -90,6 +90,7 @@ pytest                                          # asserts numbers, recorded audi
 python scripts/build_docs.py                    # regenerates docs/map.md, excluded.md, threshold-tests.md, sources.md
 python scripts/render_photonic_map.py           # docs/map.png and map.svg
 python scripts/render_hero_phase_diffusion.py   # docs/assets/hero_phase_diffusion.png and .svg
+python scripts/render_reasoning_hourglass.py    # docs/assets/reasoning_hourglass.png and .svg
 ```
 
 ## Layout
@@ -102,7 +103,3 @@ python scripts/render_hero_phase_diffusion.py   # docs/assets/hero_phase_diffusi
 | `tests/` | pytest suite |
 | `experiments/` | audit simulations with recorded outputs; legacy repository audit scripts |
 | `../legacy/scale-runs-2026-11/` | November 2026 local scale and ablation run records (WFR software prototype) |
-
-## Suggested paragraph for the main README ("Current direction")
-
-> **Current direction.** The software prototype in this repository modelled information as wave phase. An audit on 2026-12-04 showed that its headline software claims do not hold as stated, which turned the question to physical optical phase: can the phase of light carry information for AI, and what limits it? A literature-based research map, technology assumptions, formulas, falsifiable hypotheses and five planned (not yet run) threshold tests are in [`photonic/`](photonic/README.md). The main quantitative finding so far: laser phase diffusion makes optical phase usable for computing over nanoseconds to microseconds, but not as a continuous memory over milliseconds (1 rad after 1 ms needs a linewidth of at most 159 Hz, under a white-noise model). The history of the project is in [`photonic/docs/history.md`](photonic/docs/history.md).
