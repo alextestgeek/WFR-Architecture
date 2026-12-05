@@ -1,24 +1,26 @@
 # WFR-Architecture
 
-Research prototype that explores resonance- and phase-based sequence models in PyTorch. It is a software simulation. Token embeddings and the readout still use linear layers (`nn.Linear`). Photonic computing is the current research question; the code here is still that simulation.
+Can the phase of light carry information for AI? This repository is now a photonic-phase study of that question. The earlier PyTorch prototype, which encoded sequences in wave phase and resonance, is where the question came from.
 
-## Status (December 2026)
-
-This repository is a closed software prototype: a record of the experiment, not an active model line.
-
-The runs did not show O(1) total memory. The figure of about 492 bytes is peak activation memory per position in one forward pass over integer positions, with no text. Total memory grows with length, so it is O(N). The model carries no recurrent state from token to token, and recall was not tested. The published “phase-locking” gain is a float32 artifact. In exact arithmetic, \(2\pi \cdot 2^m \cdot i\) is a multiple of \(2\pi\), so that carrier does not drift; after the locking step subtracts each group’s mean phase, pure noise sits near RC 0.45, and the reported 0.464 at 100M positions is that noise level. Language-model parity is inconclusive. On character WikiText-2 both this model and a tiny causal Transformer reached a cross-entropy near 3.1, close to a unigram baseline. That Transformer had `d_model=8` and about 12.6k parameters, the comparison used one seed, and the best epoch was chosen on the validation set.
-
-What still stands is the reproducible code, the causality and eval-mode fixes with tests, and the multi-scale phase encoder as an idea. Details and caveats: [LIMITATIONS.md](LIMITATIONS.md).
-
-## Current direction
-
-The current research question is whether the phase of light can carry information for AI. Write-up, research map and planned threshold tests: [photonic/](photonic/README.md). Method: [photonic/docs/methodology.md](photonic/docs/methodology.md). Map: [photonic/docs/map.png](photonic/docs/map.png). The working view so far is that optics suits fast, short-lived computation, while a continuous phase does not stay stable long enough to act as memory, so long-lived state should be held in something discrete. No optical hardware result is claimed.
+A free optical phase can support fast, short-lived computation, but it does not stay stable long enough to act as memory, so long-lived state has to be held in something discrete.
 
 ![Phase error of a free-running optical carrier](photonic/docs/assets/hero_phase_diffusion.png)
 
 *Phase error of a free-running optical carrier vs storage time for four sourced linewidth classes. Phase stays usable for nanosecond-to-microsecond computing but drifts beyond 1 rad before millisecond storage unless the linewidth is ≤159 Hz. Assumes white frequency noise; see photonic/docs/theory.md.*
 
+## Research map / roadmap
+
+![Research map](photonic/docs/map.png)
+
+Read the map from top to bottom. It starts at the central question, states the fundamental limits that apply to every line, then shows three lines of candidate ideas coloured by screening status, gathers what remains into three syntheses, and ends at working hypothesis v0.1. The next step is the planned threshold tests in [photonic/docs/threshold-tests.md](photonic/docs/threshold-tests.md). Write-up and method: [photonic/](photonic/README.md) and [photonic/docs/methodology.md](photonic/docs/methodology.md). No optical hardware result is claimed.
+
+## Status (December 2026)
+
+This repository's PyTorch prototype is closed: a record of the experiment, not an active model line. A December 2026 audit found that the headline claims do not hold as stated: total memory grows with length, the reported phase-locking gain is a float32 artifact, and the language-model comparison is inconclusive. What still stands is the reproducible code, the causality and eval-mode fixes with tests, and the multi-scale phase encoder as an idea. The full correction is in the history section below, in [LIMITATIONS.md](LIMITATIONS.md), and in [photonic/docs/history.md](photonic/docs/history.md).
+
 ## What the code does
+
+It is a software simulation. Token embeddings and the readout still use linear layers (`nn.Linear`).
 
 Positions go through a wave phase encoder: a sum of frequency channels plus a smaller fractal (log-position) term, wrapped to \([0, 2\pi)\). A stack of resonance layers turns those phases into a per-position amplitude. Spikes are computed densely at every position and enter the readout only as scalars. The readout is a linear layer or a small MLP. The forward pass does not keep a recurrent state.
 
@@ -35,6 +37,10 @@ The notes below are the record of earlier plans. They are not the current claim 
 ![Multi-scale encoder phases](docs/assets/hero_attractor.png)
 
 *Multi-scale encoder phases from the phase encoder in this repo. Left: the fractal term versus position for five channels. Right: the six fractal levels that sum into channel 0. Software simulation from `scripts/render_attractor.py` (seed=42, 512 positions, untrained `WavePhaseEncoder`, 16 channels, 6 fractal levels, phase lock off, CPU). Not an optical measurement. The power-of-two carriers are exact multiples of \(2\pi\) in real arithmetic, so the wrapped phase stays near angle 0; these curves are the small fractal term (about ±0.2 rad), not a learned attractor.*
+
+### What the December 2026 audit corrected
+
+The runs did not show O(1) total memory. The figure of about 492 bytes is peak activation memory per position in one forward pass over integer positions, with no text. Total memory grows with length, so it is O(N). The model carries no recurrent state from token to token, and recall was not tested. The published “phase-locking” gain is a float32 artifact. In exact arithmetic, \(2\pi \cdot 2^m \cdot i\) is a multiple of \(2\pi\), so that carrier does not drift; after the locking step subtracts each group’s mean phase, pure noise sits near RC 0.45, and the reported 0.464 at 100M positions is that noise level. Language-model parity is inconclusive. On character WikiText-2 both this model and a tiny causal Transformer reached a cross-entropy near 3.1, close to a unigram baseline. That Transformer had `d_model=8` and about 12.6k parameters, the comparison used one seed, and the best epoch was chosen on the validation set.
 
 ### Long forward passes (historical A100 table)
 
@@ -54,7 +60,7 @@ Source write-up: [`docs/09-memory-complexity-test-plan.md`](docs/09-memory-compl
 
 With no training, six synthetic position orders at length 4096 produced aggregated signatures that were not identical (Experiment 04). The pass bar was a pairwise cosine below 0.99999. Stronger separation (below 0.995) was not met. Write-up: [`experiments/04-basic-pattern-formation/README.md`](experiments/04-basic-pattern-formation/README.md).
 
-Experiment 09 compared this model with a minimal causal Transformer on character WikiText-2 under a stated protocol (`--fair-parity`, matched parameter count, shared validation split). The outcome is the inconclusive comparison in the status section, not a win over ordinary Transformers. Scripts and old GPU JSON files: [`experiments/09-lm-parity/README.md`](experiments/09-lm-parity/README.md).
+Experiment 09 compared this model with a minimal causal Transformer on character WikiText-2 under a stated protocol (`--fair-parity`, matched parameter count, shared validation split). The outcome is the inconclusive comparison in the audit correction above, not a win over ordinary Transformers. Scripts and old GPU JSON files: [`experiments/09-lm-parity/README.md`](experiments/09-lm-parity/README.md).
 
 Resonant Field Plasticity (RFP) and the “LLM breakthrough” stages A–F were research plans on top of these toy runs. They are not established results. Specs and roadmaps remain in the docs linked below.
 
