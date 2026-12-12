@@ -150,7 +150,7 @@ def test_bits_never_exceed_holevo_or_phase_only_bound():
     for n in np.logspace(0, 8, 33):
         analog = t1.info_bits(math.sqrt(t1.R_IDEAL / n))
         assert analog <= float(t1.holevo_bound_bits(n)) + 1e-6            # Giovannetti et al. 2004
-        assert analog <= 0.5 * math.log2(8 * math.pi * n / math.e) + 1e-6  # phase-only 1/2 log2 n + 1.60 (Goebel et al. 2011)
+        assert analog <= 0.5 * math.log2(8 * math.pi * n / math.e) + 1e-6  # Gaussian phase channel at variance 1/(4n): 1/2 log2 n + 1.604; Goebel et al. 2011, eq. (25), is the two-quadrature AWGN case, +1.1 bits
     for n in (10.0, 1e3, 1e5):
         for M in (4, 16, 256):
             b, _ = t1.digital_bits(M, 1, t1.R_IDEAL / n, exact_n0=n)

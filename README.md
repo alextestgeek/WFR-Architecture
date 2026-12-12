@@ -2,7 +2,7 @@
 
 Can the phase of light carry information for AI? This repository is now a photonic-phase study of that question. The earlier PyTorch prototype, which encoded sequences in wave phase and resonance, is where the question came from.
 
-**Current working hypothesis (v0.1).** Long-lived state should live in discrete, stabilised phase states. Continuous phase is used only for short computations. [Threshold test 1](photonic/docs/threshold-tests.md) is the first quantitative result. Write-once analog phase memory is not physically banned: 4 bits over 1 ms need a linewidth of at most 1.44 Hz and a photon lifetime of at least about 170 µs, so that case is waiting for technology. A recurrently rewritten analog phase state fails even with ideal technology. Digitised refresh wins from 2–4 steps and uses about 1.1×10⁵ times fewer photons.
+**Current working hypothesis (v0.1).** Long-lived state should live in discrete, stabilised phase states. Continuous phase is used only for short computations. [Threshold test 1](photonic/docs/threshold-tests.md) is the first quantitative result. Write-once analog phase memory is not physically banned: 4 bits over 1 ms need a linewidth of at most 1.44 Hz and a photon lifetime of at least about 170 µs, so that case is waiting for technology. A recurrently rewritten analog phase state fails even with ideal technology. For coherent states, digitised refresh wins from 2–4 steps and uses about 1.1×10⁵ times fewer photons. [Threshold test 2](photonic/docs/threshold-tests.md) asks whether that refresh can stay in the optical domain: with ideal technology, an all-optical 16-level phase regenerator holds 4 bits over 10⁶ steps with 308–475 photons per symbol, against 248 for an ideal read-and-snap. No physical ban was found; the gaps are technological (a 15th-order harmonic, an amplitude clamp at every step, a relative linewidth of about 10⁵ Hz or less, and pump energy 6–560 times too high).
 
 ![Digitised refresh versus a recurrent analog phase](photonic/docs/assets/threshold_test1_digital.png)
 
@@ -16,7 +16,7 @@ A free optical phase can support fast, short-lived computation, but it does not 
 
 ![Research map](photonic/docs/map.png)
 
-Read the map from top to bottom. It starts at the central question, states the fundamental limits that apply to every line, then shows three lines of candidate ideas coloured by screening status, gathers what remains into three syntheses, and ends at working hypothesis v0.1. The next step is the planned threshold tests in [photonic/docs/threshold-tests.md](photonic/docs/threshold-tests.md). Write-up and method: [photonic/](photonic/README.md) and [photonic/docs/methodology.md](photonic/docs/methodology.md). No optical hardware result is claimed.
+Read the map from top to bottom. It starts at the central question, states the fundamental limits that apply to every line, then shows three lines of candidate ideas coloured by screening status, gathers what remains into three syntheses, and ends at working hypothesis v0.1. Threshold tests 1 and 2 have been run as simulations; the next steps are the planned threshold tests in [photonic/docs/threshold-tests.md](photonic/docs/threshold-tests.md). Write-up and method: [photonic/](photonic/README.md) and [photonic/docs/methodology.md](photonic/docs/methodology.md). No optical hardware result is claimed.
 
 ## Status (December 2026)
 

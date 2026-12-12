@@ -371,6 +371,83 @@
    "year": 2025,
    "author": "Trypogeorgos",
    "journal": "Nature"
+  },
+  "10.1038/nphoton.2010.203": {
+   "ok": true,
+   "title": "All-optical phase and amplitude regenerator for next-generation telecommunications systems",
+   "year": 2010,
+   "author": "Slavík",
+   "journal": "Nature Photonics"
+  },
+  "10.1364/OFC.2011.OMT4": {
+   "ok": true,
+   "title": "QPSK Phase and Amplitude Regeneration at 56 Gbaud in a Novel Idler-Free Non-Degenerate Phase Sensitive Amplifier",
+   "year": 2011,
+   "author": "Kakande",
+   "journal": "Optical Fiber Communication Conference/National Fiber Optic Engineers Conference 2011"
+  },
+  "10.1364/OFC.2012.OW1I.3": {
+   "ok": true,
+   "title": "All-Optical Processing of Multi-level Phase Shift Keyed Signals",
+   "year": 2012,
+   "author": "Kakande",
+   "journal": "Optical Fiber Communication Conference"
+  },
+  "10.1364/OE.21.031201": {
+   "ok": true,
+   "title": "Optimal packing for cascaded regenerative transmission based on phase sensitive amplifiers",
+   "year": 2013,
+   "author": "Sorokina",
+   "journal": "Optics Express"
+  },
+  "10.1364/OL.38.005357": {
+   "ok": true,
+   "title": "Reducing bit-error rate with optical phase regeneration in multilevel modulation formats",
+   "year": 2013,
+   "author": "Hesketh",
+   "journal": "Optics Letters"
+  },
+  "10.1364/OE.21.018170": {
+   "ok": true,
+   "title": "Multi-span transmission using phase and amplitude regeneration in PPLN-based PSA",
+   "year": 2013,
+   "author": "Umeki",
+   "journal": "Optics Express"
+  },
+  "10.1109/LPT.2015.2489843": {
+   "ok": true,
+   "title": "Phase Regeneration of QPSK Signal in SOA Using Single-Stage, Wavelength Converting PSA",
+   "year": 2016,
+   "author": "Bottrill",
+   "journal": "IEEE Photonics Technology Letters"
+  },
+  "10.1038/nphoton.2014.249": {
+   "ok": true,
+   "title": "Network of time-multiplexed optical parametric oscillators as a coherent Ising machine",
+   "year": 2014,
+   "author": "Marandi",
+   "journal": "Nature Photonics"
+  },
+  "10.1126/science.aah5178": {
+   "ok": true,
+   "title": "A fully programmable 100-spin coherent Ising machine with all-to-all connections",
+   "year": 2016,
+   "author": "McMahon",
+   "journal": "Science"
+  },
+  "10.1126/science.aah4243": {
+   "ok": true,
+   "title": "A coherent Ising machine for 2000-node optimization problems",
+   "year": 2016,
+   "author": "Inagaki",
+   "journal": "Science"
+  },
+  "10.1364/OL.15.001351": {
+   "ok": true,
+   "title": "Phase noise in photonic communications systems using linear amplifiers",
+   "year": 1990,
+   "author": "Gordon",
+   "journal": "Optics Letters"
   }
  },
  "arxiv": {

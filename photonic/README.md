@@ -2,13 +2,13 @@
 
 **Research map and working hypothesis v0.1 (draft).** Technical report in progress; not peer reviewed.
 
-> **Status.** Everything here is working notes. Literature numbers come from the cited sources and are marked where unverified. Executed simulations are listed separately from planned tests; **none of the five threshold tests has been run**. No hardware was built or measured. See [Limitations](#9-limitations).
+> **Status.** Everything here is working notes. Literature numbers come from the cited sources and are marked where unverified. Executed simulations are listed separately from planned tests; **threshold tests 1 and 2 have been run as simulations; tests 3-6 are planned**. No hardware was built or measured. See [Limitations](#9-limitations).
 
 **How this relates to the rest of the repository.** This section continues the project; it does not restart it. The WFR software prototype modelled information as wave phase; an audit then showed that its software claims did not hold as stated, which raised the physical question treated here. The dated timeline (just over eight months of commit history) is in **[docs/history.md](docs/history.md)**.
 
 ## 1. Abstract
 
-We ask whether the optical phase of light can carry information for machine-learning models, and which physical laws limit it. A literature screen of 38 candidate ideas (11 alive, 12 need a check, 5 wait for technology, 1 needs a new theory, 9 pruned; one node moved after threshold test 1), set against 3 fundamental limits, leads to a working hypothesis: *light computes fast, long-lived state is kept in something discrete, and layers are designed to tolerate noise.* The central quantitative limit is phase diffusion of a laser, $\sigma(t)=\sqrt{2\pi\,\Delta\nu\,t}$: a free phase stays within 1 rad for 80 ns (free-running semiconductor laser, 2 MHz) to 34 µs (4.7 kHz microresonator-locked comb line), and holding it for 1 ms needs $\Delta\nu\le159$ Hz. Under a white-noise model this makes a continuous phase usable for computing (ns to µs) but not for storage (ms and longer). We list the technology assumptions and gaps, give the formulas with derivation sketches, state twelve falsifiable hypotheses, and plan five threshold tests; test 1 (analog phase memory) has been run: write-once storage waits for technology, a recurrent analog state stays pruned.
+We ask whether the optical phase of light can carry information for machine-learning models, and which physical laws limit it. A literature screen of 39 candidate ideas (11 alive, 12 need a check, 6 wait for technology, 1 needs a new theory, 9 pruned; one node moved after threshold test 1 and one was added after threshold test 2), set against 3 fundamental limits, leads to a working hypothesis: *light computes fast, long-lived state is kept in something discrete, and layers are designed to tolerate noise.* The central quantitative limit is phase diffusion of a laser, $\sigma(t)=\sqrt{2\pi\,\Delta\nu\,t}$: a free phase stays within 1 rad for 80 ns (free-running semiconductor laser, 2 MHz) to 34 µs (4.7 kHz microresonator-locked comb line), and holding it for 1 ms needs $\Delta\nu\le159$ Hz. Under a white-noise model this makes a continuous phase usable for computing (ns to µs) but not for storage (ms and longer). We list the technology assumptions and gaps, give the formulas with derivation sketches, state twelve falsifiable hypotheses, and list six threshold tests. Test 1 (analog phase memory) has been run: write-once storage waits for technology, a recurrent analog state stays pruned. Test 2 (all-optical regeneration) has been run: an $M$-level optical phase regenerator holds 4 bits over $10^6$ steps with 308-475 photons per symbol under ideal technology (248 for an ideal read-and-snap), so digital phase memory with optical refresh waits for technology (harmonic order, amplitude clamp, phase reference, pump energy).
 
 ![Phase diffusion versus storage time](docs/assets/hero_phase_diffusion.png)
 
@@ -22,7 +22,7 @@ Can the phase of light carry information that an AI model uses, and what physics
 
 Why the question was asked, how the map was built, the decision rules and a dated decision log are in **[docs/methodology.md](docs/methodology.md)**. In short:
 
-1. **Candidate ideas.** A wide, deliberately unconstrained set of ideas was collected from the literature and prior notes (38 ideas, 3 line headers and 3 limits: 44 nodes in [`data/photonic_map.json`](data/photonic_map.json)).
+1. **Candidate ideas.** A wide, deliberately unconstrained set of ideas was collected from the literature and prior notes (39 ideas, 3 line headers and 3 limits: 45 nodes in [`data/photonic_map.json`](data/photonic_map.json)).
 2. **Screening checks.** Each idea was checked against known limits and recent experiments and given a status: *alive*, *needs check*, *needs new theory*, *waiting for technology*, *pruned* or *limit*. An idea is pruned only for a fundamental physics or mathematics ban (one flagged exception: the digital WFR core, pruned for lack of novelty). An idea blocked only by technology is kept as *waiting for technology* with a named threshold.
 3. **Synthesis.** Surviving ideas are grouped into S1 (short light computations), S2 (long-lived state outside the continuous phase) and S3 (noise-tolerant layers), giving working hypothesis v0.1.
 4. **Numerical checks.** Every number is recomputed by [`scripts/check_photonic_numbers.py`](scripts/check_photonic_numbers.py) and asserted by `pytest`. Audit simulations are in [`experiments/`](experiments/README.md).
@@ -53,11 +53,11 @@ Twelve numbered hypotheses with falsifiers, evidence ratings (assigned for this 
 
 ![Research map](docs/map.png)
 
-The map holds 38 ideas in three lines (short computations, memory in phase, noise as a resource), three fundamental limits and three syntheses. Colours are screening status; the figure is rendered from `data/photonic_map.json` by `scripts/render_photonic_map.py`. Per-node reason, threshold test, supporting and weakening evidence and sources: **[docs/map.md](docs/map.md)**. Ideas excluded for violating a known law: [docs/excluded.md](docs/excluded.md).
+The map holds 39 ideas in three lines (short computations, memory in phase, noise as a resource), three fundamental limits and three syntheses. Colours are screening status; the figure is rendered from `data/photonic_map.json` by `scripts/render_photonic_map.py`. Per-node reason, threshold test, supporting and weakening evidence and sources: **[docs/map.md](docs/map.md)**. Ideas excluded for violating a known law: [docs/excluded.md](docs/excluded.md).
 
 ## 8. Threshold tests
 
-Five planned tests find where an idea starts to work: analog phase memory with ideal technology, squeezing for GKP, a Lugiato-Lefever soliton ring, phase attractors and $Z_n$ under noise, and an optical two-photon-dissipation bit. **All five are planned, not run.** Details: [docs/threshold-tests.md](docs/threshold-tests.md). Executed audit simulations (numerical checks of formulas, not of the tests) are described in [experiments/README.md](experiments/README.md).
+Six tests find where an idea starts to work: analog phase memory with ideal technology, digital phase memory with all-optical regeneration, squeezing for GKP, a Lugiato-Lefever soliton ring, phase attractors and $Z_n$ under noise, and an optical two-photon-dissipation bit. **Tests 1 and 2 have been run (simulations); tests 3-6 are planned, not run.** Details: [docs/threshold-tests.md](docs/threshold-tests.md). Executed audit simulations (numerical checks of formulas, not of the tests) are described in [experiments/README.md](experiments/README.md).
 
 ## 9. Limitations
 
@@ -91,6 +91,8 @@ python scripts/build_docs.py                    # regenerates docs/map.md, exclu
 python scripts/render_photonic_map.py           # docs/map.png and map.svg
 python scripts/render_hero_phase_diffusion.py   # docs/assets/hero_phase_diffusion.png and .svg
 python scripts/render_reasoning_hourglass.py    # docs/assets/reasoning_hourglass.png and .svg
+python scripts/threshold_test1_phase_memory.py  # threshold test 1 numbers and figures
+python scripts/threshold_test2_optical_regeneration.py  # threshold test 2 figures (--recompute reruns the sweeps)
 ```
 
 ## Layout

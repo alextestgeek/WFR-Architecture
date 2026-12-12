@@ -28,13 +28,13 @@ def data():
 
 def test_counts_match_the_map(data, summary):
     ideas = [n for n in data["nodes"] if n["line"] in ("compute", "memory", "noise")]
-    assert summary["n_ideas"] == len(ideas) == 38
+    assert summary["n_ideas"] == len(ideas) == 39
     expected = {s: sum(1 for n in ideas if n["status"] == s) for s in summary["by_status"]}
     assert summary["by_status"] == expected
-    assert summary["by_status"] == {"alive": 11, "tech": 5, "check": 12, "theory": 1, "pruned": 9}
-    assert sum(summary["by_status"].values()) == 38
+    assert summary["by_status"] == {"alive": 11, "tech": 6, "check": 12, "theory": 1, "pruned": 9}
+    assert sum(summary["by_status"].values()) == 39
     assert [line["title"] for line in summary["lines"]] == ["Short computations", "Memory in phase", "Noise as a resource"]
-    assert [len(line["ideas"]) for line in summary["lines"]] == [5, 26, 7]
+    assert [len(line["ideas"]) for line in summary["lines"]] == [5, 27, 7]
     assert len(summary["limits"]) == 3
     assert [s["id"] for s in summary["syntheses"]] == ["S1", "S2", "S3"]
     assert [s["n_inputs"] for s in summary["syntheses"]] == [len(s["inputs"]) for s in data["syntheses"]]
@@ -47,7 +47,7 @@ def test_script_writes_both_figures(diagram, summary):
     # Rendering must not invent a second set of counts.
     again = diagram.summarize(diagram.load_map())
     assert again["by_status"] == before
-    assert again["n_ideas"] == 38
+    assert again["n_ideas"] == 39
     for ext in (".png", ".svg"):
         path = os.path.join(ROOT, "docs", "assets", ASSET + ext)
         assert os.path.getsize(path) > 1000, path

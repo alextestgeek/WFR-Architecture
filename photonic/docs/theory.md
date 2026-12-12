@@ -98,7 +98,7 @@ E3 step size *(sim: `e3_mu_noise.py`)*: for a 32x32 mesh the relative output cha
 
 Normal form of a degenerate parametric oscillator above threshold, pump ratio $p>1$, slowly varying amplitude $z$: $\dot z=(p-1)z-\lvert z\rvert^2z$ with noise. Stable states $z=\pm\sqrt{p-1}$ (phase 0 or $\pi$). For the bistable quadrature $x$: $U(x)=-\tfrac{p-1}{2}x^2+\tfrac14x^4$, barrier $\Delta U=(p-1)^2/4$. With noise intensity $D$ (so $\mathrm dx=-U'\mathrm dt+\sqrt{2D}\,\mathrm dW$), the Kramers escape rate scales as $e^{-\Delta U/D}$. Requiring an escape probability $\le\varepsilon$ per token:
 $$\frac{(p-1)^2}{4D}\;\ge\;\ln\frac1\varepsilon,\qquad \ln 10^6 = 13.8.$$
-The orthogonal quadrature is damped, so the continuous phase component does not diffuse; this is why the bit is stable while a free phase is not. For $Z_n$ the wells are spaced $2\pi/n$ and the barrier shrinks as $n$ grows; no closed form is derived here (planned test 4).
+The orthogonal quadrature is damped, so the continuous phase component does not diffuse; this is why the bit is stable while a free phase is not. For $Z_n$ the wells are spaced $2\pi/n$ and the barrier shrinks as $n$ grows; no closed form is derived here (planned test 5).
 
 **Assumptions.** Classical Langevin treatment; Kramers prefactor and the time per token are omitted (so this is a screening criterion, not a rate prediction); Kramers' theory itself is quoted without a source in sources.md (**unverified citation**). Pump noise couples into all oscillators when a common pump is shared (node "attractors on a shared reference").
 
