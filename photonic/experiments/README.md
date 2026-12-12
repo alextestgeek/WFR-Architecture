@@ -31,10 +31,11 @@ Scripts `t1`-`t5` test claims of the WFR software prototype as it was before the
 | `t4_char_baselines.py` | How good are simple character n-gram baselines? | Unigram 3.17 nats, bigram 2.45, trigram 2.04 on WikiText-2 validation |
 | `t5_positional_info.py` | How much position information does the encoder carry? | The 16 channels are identical in exact arithmetic |
 
-## Not run: end-to-end designs E1-E3 and the five threshold tests
+## Not run: end-to-end designs E1-E3 and threshold tests 3-6
 
 - **E1** (32x32 photonic tile against LRU and Mamba baselines), **E2** (optical DFT in place of attention), **E3** (zeroth-order training through a noisy MZI oracle): **designs only.** No end-to-end script exists for any of them; they were never run. The audit simulations above test only the formulas that the designs rely on.
-- **Threshold test 1** (analog phase memory): **run** on 2026-12-05 with `../scripts/threshold_test1_phase_memory.py`; results in [../docs/threshold-tests.md](../docs/threshold-tests.md). **Threshold tests 2-5: planned, not run.**
+- **Threshold test 1** (analog phase memory): **run** on 2026-12-05 with `../scripts/threshold_test1_phase_memory.py`; results in [../docs/threshold-tests.md](../docs/threshold-tests.md).
+- **Threshold test 2** (digital phase memory with all-optical regeneration): **run** on 2026-12-11 with `../scripts/threshold_test2_optical_regeneration.py`; results in [../docs/threshold-tests.md](../docs/threshold-tests.md). **Threshold tests 3-6: planned, not run.**
 
 ## Earlier local runs
 

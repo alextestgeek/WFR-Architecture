@@ -281,7 +281,7 @@
     "gkpthr"
    ],
    "threshold": {
-    "sweep": "light squeezing (dB) and mesh loss (test 2)",
+    "sweep": "light squeezing (dB) and mesh loss (test 3)",
     "needed": "~8-12 dB for fault tolerance",
     "current": "~2.5 dB effective (free space, 2024); 3x3 lattice on SiN (2025)"
    },
@@ -595,14 +595,49 @@
     "kakande11",
     "matei17",
     "savchenkov07",
-    "petrovich25"
+    "petrovich25",
+    "gordon90",
+    "caves82"
    ],
-   "note": "Threshold test 1 (2026-12-05): no physical ban for write-once/read-once storage. 4 bits after 1e6 tokens of 1 ns need dnu <= 1.44 Hz and photon lifetime >= 170 us (Q >= 2.1e11) at 1e4 photons per token, together with >= 1 GHz bandwidth and path phase stability; record parts exist separately (5 mHz off-chip laser, Q ~3e11 bulk CaF2, 0.091 dB/km fibre) but not in one device. A recurrent analog state that is read and re-written every token stays dominated by digitised refresh from 2-4 tokens on (shot noise adds up as N/(4n)).",
+   "note": "Threshold test 1 (2026-12-05): no physical ban for write-once/read-once storage. 4 bits after 1e6 tokens of 1 ns need dnu <= 1.44 Hz and photon lifetime >= 170 us (Q >= 2.1e11) at 1e4 photons per token, together with >= 1 GHz bandwidth and path phase stability; record parts exist separately (off-chip lasers with 11-55 s coherence, Q ~3e11 bulk CaF2, 0.091 dB/km fibre) but not in one device. A recurrent analog state that is read and re-written every token stays pruned for coherent states: digitised refresh wins from 2-4 tokens on (shot noise adds up as N/(4n)). Threshold test 2 shows the refresh can in principle be done all-optically (node \"Digital phase memory with all-optical regeneration\").",
    "status_label": "waiting for technology",
    "threshold": {
     "sweep": "linewidth 10 mHz-200 kHz, photon lifetime 0.1 us-1 s, photons per token, tokens",
     "needed": "4 bits, 1e6 tokens: dnu <= 1.44 Hz; tau_p >= 170 us (n=1e4) or 95 us (n=1e6); >= 1 GHz bandwidth",
-    "current": "5 mHz off-chip laser; Q ~3e11 bulk CaF2 (~250 us, narrow-band); 0.091 dB/km fibre (~159 us, 300 km for 1 ms)"
+    "current": "off-chip lasers: 5 mHz flicker-derived beat linewidth, 11-55 s coherence; Q ~3e11 bulk CaF2 (~250 us, ~645 Hz wide); 0.091 dB/km fibre (~159 us, 300 km for 1 ms)"
+   }
+  },
+  {
+   "id": "regen",
+   "short": "All-optical phase regeneration",
+   "title": "Digital phase memory with all-optical regeneration",
+   "status": "tech",
+   "line": "memory",
+   "feeds": "S2",
+   "reason": "A phase-sensitive amplifier that adds the conjugated (M-1)-th harmonic snaps the phase to M levels in the optical domain, so digitised refresh needs no read-out. Shown for data signals up to M = 4; threshold test 2 finds no physical ban up to M = 16 over 1e6 steps with ideal technology.",
+   "exotic": false,
+   "refs": [
+    "kakande11",
+    "slavik10",
+    "kakande11ofc",
+    "kakande12ofc",
+    "sorokina13",
+    "hesketh13",
+    "umeki13",
+    "bottrill16",
+    "marandi14",
+    "mcmahon16",
+    "inagaki16",
+    "caves82",
+    "murmann_adc",
+    "dsp400g"
+   ],
+   "note": "Threshold test 2 (2026-12-11, simulation): with ideal technology an all-optical M-level regenerator holds 4 bits (M = 16) over 1e6 steps of 1 ns with 308 photons per symbol (pre-limited harmonic) or 475 (raw harmonic), versus 248 for the ideal read-and-snap of test 1 (0.04-0.06 fJ of signal light). Four gaps: (1) a conjugated 15th-order harmonic, versus data regeneration up to M = 4 and a 6-level test staircase; (2) an amplitude clamp at every step for M > 2 (fixed gain is unstable, dA'/dA = 2(M-1)/M); (3) signal-pump relative linewidth below ~1e5 Hz and pump jitter below ~0.2 rad per step; (4) pump energy 0.94-8.9 pJ per symbol today versus 16-160 fJ for an ADC-only electronic read (6-560x). The semiclassical model omits the quantum noise of the regenerator.",
+   "status_label": "waiting for technology",
+   "threshold": {
+    "sweep": "levels M = 2-16, cascaded steps 1e3-1e6, photons per symbol, harmonic weight m, relative linewidth, pump phase jitter (test 2)",
+    "needed": "4 bits, 1e6 steps of 1 ns: 308-475 photons per symbol; 15th-order conjugated harmonic; amplitude clamp each step; relative linewidth <= ~1e5 Hz; pump jitter <= ~0.2 rad; pump energy < 16-160 fJ per symbol",
+    "current": "data regeneration up to M = 4 (56 Gbaud), 6-level test staircase; pump energy 0.94-8.9 pJ per symbol (optical launch, M <= 4); M = 2 repeaters over 5400 km"
    }
   },
   {
@@ -682,7 +717,7 @@
    "evidence": 4,
    "evidence_note": "microwave: bit held 0.36 s to >10 s at ~10 mK; optics not shown",
    "threshold": {
-    "sweep": "optical two-photon loss kappa_2 and ratio kappa_2/kappa_1 (test 5)",
+    "sweep": "optical two-photon loss kappa_2 and ratio kappa_2/kappa_1 (test 6)",
     "needed": "kappa_2/2pi ~ 1 MHz at kappa_2/kappa_1 ~ 1e2",
     "current": "not shown in optics; a passive Q = 1e8 gives only 82 ns (our arithmetic)"
    },
@@ -780,7 +815,7 @@
     "leghtas15"
    ],
    "threshold": {
-    "sweep": "optical two-photon loss kappa_2 (test 5)",
+    "sweep": "optical two-photon loss kappa_2 (test 6)",
     "needed": "kappa_2/2pi ~ 1 MHz at kappa_2/kappa_1 ~ 1e2",
     "current": "not shown in optics; microwave kappa_2/2pi ~ 2 MHz [marquet24]"
    },
@@ -971,7 +1006,8 @@
     "cryo",
     "exo_dpd",
     "exo_slow",
-    "exo_wind"
+    "exo_wind",
+    "regen"
    ]
   },
   {
@@ -1008,6 +1044,18 @@
   },
   {
    "n": 2,
+   "title": "Digital phase memory with all-optical regeneration",
+   "sweep": "levels M = 2, 4, 8, 16; cascaded steps N = 1e3-1e6; photons per symbol; harmonic weight m; relative linewidth and pump phase jitter",
+   "question": "Can an all-optical M-level phase regenerator (phase-sensitive amplifier with a conjugated harmonic) hold log2 M bits through N refresh steps, at what photon and energy cost? Reference: test 1 read-and-snap needs 248 photons for 4 bits after 1e6 steps.",
+   "outcome": "If it holds with ideal technology: \"waiting for technology\" with named gaps. If it fails even then: pruned.",
+   "nodes": [
+    "regen",
+    "cut_free",
+    "L2"
+   ]
+  },
+  {
+   "n": 3,
    "title": "Squeezing sweep for GKP",
    "sweep": "squeezing (dB) and mesh loss",
    "question": "At which squeezing and loss does the code start to protect?",
@@ -1017,7 +1065,7 @@
    ]
   },
   {
-   "n": 3,
+   "n": 4,
    "title": "Lugiato-Lefever soliton ring, 100-1000 slots, laser noise",
    "sweep": "number of slots; laser phase noise (10 kHz and 1 MHz) plus Langevin noise",
    "question": "Bit errors, drift of the pinned soliton, interference at 100 ps writes.",
@@ -1028,7 +1076,7 @@
    ]
   },
   {
-   "n": 4,
+   "n": 5,
    "title": "Phase attractors and Z_n under noise",
    "sweep": "pump noise, number of wells n, energy per token",
    "question": "How many wells survive at realistic noise?",
@@ -1040,7 +1088,7 @@
    ]
   },
   {
-   "n": 5,
+   "n": 6,
    "title": "Optical bit from two-photon dissipation",
    "sweep": "optical kappa_2 and kappa_2/kappa_1",
    "question": "Where does the bit-flip time start to grow?",
@@ -1430,7 +1478,7 @@
    "kind": "doi",
    "id": "10.1038/s41467-021-22706-y",
    "label": "",
-   "note": "Heat load: 300 W RF amplifier (per notes)."
+   "note": "Nat. Commun. 12, 2381 (2021). The dynamical-decoupling coils are driven by an RF amplifier with 300 W output power (arXiv:2012.14605); coil heating is discussed separately. 300 W is amplifier output power, not a measured heat load."
   },
   "zhong15": {
    "kind": "doi",
@@ -1502,7 +1550,7 @@
    "kind": "doi",
    "id": "10.1103/PhysRevD.26.1817",
    "label": "",
-   "note": ""
+   "note": "Phase-insensitive linear amplifier adds at least half a quantum referred to the input; a phase-sensitive amplifier is bounded only by a product over the two quadratures, so one quadrature can be noiseless. Crossref record checked 2026-12-12."
   },
   "caves12": {
    "kind": "doi",
@@ -1664,7 +1712,7 @@
    "kind": "none",
    "id": "https://doi.org/10.1103/PhysRevA.60.2458",
    "label": "Berry, Wiseman, Zhang, Heterodyne and adaptive phase measurements on states of fixed mean photon number, Phys. Rev. A 60, 2458 (1999)",
-   "note": "Phase variance 1/(4n) canonical, 1/(2n) heterodyne; via AI-assisted search, abstract-level. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "note": "Phase variance 1/(4n) is the leading canonical term for a coherent state; adaptive homodyne gives 1/(4n) + 1/(8 n^1.5); heterodyne 1/(2n). These are introduction eqs. (1.1)-(1.2), citing Wiseman and Killip, not the abstract. Re-checked in an independent review 2026-12-11."
   },
   "giovannetti04": {
    "kind": "none",
@@ -1676,43 +1724,121 @@
    "kind": "none",
    "id": "https://doi.org/10.1109/TIT.2011.2162187",
    "label": "Goebel, Essiambre, Kramer, Winzer, Hanik, Calculation of mutual information for partially coherent Gaussian channels..., IEEE Trans. Inf. Theory 57, 5720 (2011)",
-   "note": "Phase part of mutual information 1/2 log2(SNR) + O(1); via AI-assisted search. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "note": "Phase part of the mutual information of a phase-modulated AWGN channel: 1/2 log2(Ps/(2 sigma_n^2)) + 1.1 bits (eq. 25), i.e. the heterodyne (two-quadrature) case. The Gaussian phase channel at variance 1/(4n) is 1/2 log2 n + 1.604. Re-checked in an independent review 2026-12-11."
   },
   "demkowicz12": {
    "kind": "none",
    "id": "https://doi.org/10.1038/ncomms2067",
    "label": "Demkowicz-Dobrzanski, Kolodynski, Guta, The elusive Heisenberg limit in quantum-enhanced metrology, Nat. Commun. 3, 1063 (2012)",
-   "note": "Fixed loss returns phase estimation to SQL scaling. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "note": "With uncorrelated decoherence (including loss in the probed mode) quantum enhancement is limited to a constant factor over standard scaling. Does not apply to the ideal lossless read-and-rewrite comparison of threshold test 1."
   },
   "sarpeshkar98": {
    "kind": "none",
    "id": "https://doi.org/10.1162/089976698300017052",
    "label": "Sarpeshkar, Analog versus digital: extrapolating from electronics to neurobiology, Neural Computation 10, 1601 (1998)",
-   "note": "Analog noise accumulates; hybrid restoration is optimal. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "note": "Argues that a hybrid of analog and digital, at an optimal SNR per wire, is the efficient architecture. The sqrt(N) accumulation used in threshold test 1 is our model, not a quotation; full text not opened."
   },
   "kakande11": {
    "kind": "none",
    "id": "https://doi.org/10.1038/nphoton.2011.254",
-   "label": "Kakande et al., Multilevel quantization of optical phase in a novel coherent parametric mixer architecture, Nat. Photon. 5, 748 (2011)",
-   "note": "All-optical multilevel phase regeneration (up to six levels). Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "label": "Kakande, Slavík, Parmigiani, Bogris, Syvridis, Grüner-Nielsen, Phelan, Petropoulos, Richardson, Multilevel quantization of optical phase in a novel coherent parametric mixer architecture, Nat. Photon. 5, 748-752 (2011)",
+   "note": "All-optical multilevel phase quantization, operation up to six levels on low-bandwidth test signals; data regeneration shown up to M = 4 (see kakande11ofc). Crossref record checked 2026-12-12; numbers not re-read in full text."
   },
   "matei17": {
    "kind": "none",
    "id": "https://doi.org/10.1103/PhysRevLett.118.263202",
    "label": "Matei et al., 1.5 um lasers with sub-10 mHz linewidth, Phys. Rev. Lett. 118, 263202 (2017)",
-   "note": "5 mHz linewidth, coherence 11-55 s, off-chip cryogenic cavity. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "note": "5 mHz is an individual-laser FWHM inferred from a beat note dominated by flicker frequency noise, with usable coherence times 11-55 s (off-chip cryogenic silicon cavity). It is not the white Lorentzian linewidth of sigma^2 = 2 pi dnu T; the 11-55 s coherence does cover a 1 ms requirement."
   },
   "savchenkov07": {
    "kind": "none",
    "id": "https://doi.org/10.1364/OE.15.006768",
    "label": "Savchenkov, Matsko, Ilchenko, Maleki, Optical resonators with ten million finesse, Opt. Express 15, 6768 (2007)",
-   "note": "CaF2 Q approaching 3e11 (energy lifetime ~250 us); no higher crystalline Q found for 2023-2026. Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "note": "CaF2 linear Q approaching 3e11 at 1.55 um, defined as Q = omega tau / 2 on the amplitude ring-down, so the energy lifetime is about 250 us (resonance FWHM about 645 Hz); a restatement of the measurement (US patent 8,057,283) gives (3 +/- 1) x 1e11. \"No higher crystalline Q in 2023-2026\" was not checked."
   },
   "petrovich25": {
    "kind": "none",
    "id": "https://doi.org/10.1038/s41566-025-01747-5",
-   "label": "Petrovich et al., Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre, Nat. Photon. (2025)",
-   "note": "0.091 dB/km hollow core at 1550 nm (photon lifetime ~159 us, our arithmetic). Checked 2026-12-05 via an AI search tool; numbers not re-read in full text."
+   "label": "Petrovich, Numkam Fokoua, Chen, Sakr, Adamu, Hassan, Wu, Fatobene Ando, Papadimopoulos, Sandoghchi, Jasion, Poletti, Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre, Nat. Photon. 19, 1203-1208 (2025)",
+   "note": "0.091 dB/km hollow core at 1550 nm (photon lifetime ~159 us with n_g ~ 1, our arithmetic; slightly short of the 170 us needed at n0 = 1e4, sufficient for 95 us at n0 = 1e6). Volume and pages from Crossref (checked 2026-12-11); Nature PDF not fetched."
+  },
+  "slavik10": {
+   "kind": "doi",
+   "id": "10.1038/nphoton.2010.203",
+   "label": "",
+   "note": "Nat. Photon. 4, 690-695 (2010). M = 2 phase-sensitive regenerator; 40 Gbit/s DPSK; 2 W total launch at 40 Gbit/s (50 pJ/bit, our division). Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "kakande11ofc": {
+   "kind": "doi",
+   "id": "10.1364/OFC.2011.OMT4",
+   "label": "",
+   "note": "OFC 2011, paper OMT4. QPSK regeneration at 10 and 56 Gbaud; Table 1 phase and amplitude variances used in threshold test 2 as reported by an AI-assisted search (PDF not opened); 250 mW per pump. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "kakande12ofc": {
+   "kind": "doi",
+   "id": "10.1364/OFC.2012.OW1I.3",
+   "label": "",
+   "note": "OFC 2012, paper OW1I.3 (invited). Prints the two-wave quantizer map; 8-PSK only in simulation; harmonic conversion efficiency falls with order. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "sorokina13": {
+   "kind": "doi",
+   "id": "10.1364/OE.21.031201",
+   "label": "",
+   "note": "Opt. Express 21, 31201 (2013). Flat steps at m = 1/(M-1); numerical cascades of 1-20 multilevel regenerators. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "hesketh13": {
+   "kind": "doi",
+   "id": "10.1364/OL.38.005357",
+   "label": "",
+   "note": "Opt. Lett. 38, 5357 (2013). Simulated 8-PSK phase regeneration. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "umeki13": {
+   "kind": "doi",
+   "id": "10.1364/OE.21.018170",
+   "label": "",
+   "note": "Opt. Express 21, 18170 (2013). PPLN phase-sensitive repeaters, 28 Gbit/s BPSK (M = 2) over 5400 km in a recirculating loop. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "bottrill16": {
+   "kind": "doi",
+   "id": "10.1109/LPT.2015.2489843",
+   "label": "",
+   "note": "IEEE Photon. Technol. Lett. 28, 205-208 (2016). QPSK phase regeneration in SOAs; optical pump power about 9.4 mW at 10 Gbaud (0.94 pJ/symbol, our division); electrical power not given. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "marandi14": {
+   "kind": "doi",
+   "id": "10.1038/nphoton.2014.249",
+   "label": "",
+   "note": "Nat. Photon. 8, 937-942 (2014). Binary (0/pi) phases of time-multiplexed degenerate OPOs held in one ring. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "mcmahon16": {
+   "kind": "doi",
+   "id": "10.1126/science.aah5178",
+   "label": "",
+   "note": "Science 354, 614-617 (2016). 100-spin coherent Ising machine (binary OPO phases). Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "inagaki16": {
+   "kind": "doi",
+   "id": "10.1126/science.aah4243",
+   "label": "",
+   "note": "Science 354, 603-606 (2016). 2000 degenerate OPOs in a fibre ring (binary phases). Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "gordon90": {
+   "kind": "doi",
+   "id": "10.1364/OL.15.001351",
+   "label": "",
+   "note": "Opt. Lett. 15, 1351-1353 (1990). Amplifier spontaneous emission limits phase detection in linearly amplified links; prior art for amplifier phase noise. Crossref record checked 2026-12-12; numbers not re-read in full text."
+  },
+  "murmann_adc": {
+   "kind": "none",
+   "id": "https://github.com/bmurmann/ADC-survey",
+   "label": "Murmann, ADC Performance Survey 1997-2026",
+   "note": "Walden figure of merit; 1-10 fJ per conversion step used as the reference range in threshold test 2 (from course notes citing the survey); no single champion value read out."
+  },
+  "dsp400g": {
+   "kind": "none",
+   "id": "https://ieeexplore.ieee.org/document/9083075",
+   "label": "ASIC design exploration for DSP and FEC of 400-Gbit/s coherent data-center interconnect receivers (IEEE Xplore 9083075)",
+   "note": "Blocks dissipate 5 W in 22 nm CMOS; 12.5 pJ/bit is our division by 400 Gbit/s. Author list not recorded."
   }
  }
 }

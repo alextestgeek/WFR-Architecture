@@ -3,21 +3,27 @@
 
 Model (all variances in rad^2, one token = TAU = 1 ns, storage time T = N * TAU):
   laser phase diffusion of the reference   var_L = 2 pi dnu T                    (theory.md section 2)
-  readout of a coherent state, n photons   var_R = r / n,  r = 1/4 ideal (canonical/adaptive limit),
-                                                         r = 1/2 heterodyne
+  readout of a coherent state, n photons   var_R = r / n,  r = 1/4: leading canonical term for a coherent state and
+                                                         the linearised homodyne variance, valid for n >> 1
+                                                         (adaptive homodyne: 1/(4n) + 1/(8 n^1.5), Berry, Wiseman,
+                                                         Zhang 1999, eq. 1.2); r = 1/2 heterodyne
   A  passive storage, photon lifetime tau_p: n(T) = n0 * exp(-T / tau_p), read once at the end
        var_A = 2 pi dnu T + r * exp(T / tau_p) / n0
-  B  loss compensated by an ideal phase-insensitive amplifier (adds the Caves minimum noise),
-     continuous limit: var_B = 2 pi dnu T + T / (2 n0 tau_p) + r / n0
+  B  loss compensated continuously by an ideal phase-insensitive amplifier (Caves 1982), distributed limit:
+       var_B = 2 pi dnu T + T / (2 n0 tau_p) + r / n0
+     (a single lumped amplifier after storage is about twice as noisy as measuring the attenuated state;
+      phase-sensitive gain is outside this bound)
   C  recurrent analog state that is read and re-written (or processed) every token:
        var_C = N * (2 pi dnu TAU + r / n0 + s_op^2)
   D  digitized state with refresh every token: M levels, per-token error probability
        p = P(|e| > pi / M), e ~ N(0, var_step), var_step = 2 pi dnu TAU + r / n0 + s_op^2;
      the level performs a random walk on Z_M, solved exactly with the discrete Fourier transform.
 Information per token for a uniform input phase and wrapped-normal error of RMS s:
-  I(s) = log2(2 pi) - h(wrapped normal(s))  [bits];  levels = 2**I.
+  I(s) = log2(2 pi) - h(wrapped normal(s))  [bits].  I is mutual information in bits. It is not a count of levels
+  that can be read without error.
 Monte Carlo simulates the same channels at the quadrature level (complex field + Gaussian vacuum
-noise with variance r per quadrature, unit: vacuum = 1/4) and compares with these formulas.
+noise with variance r per quadrature, unit: vacuum = 1/4) and compares with these formulas. This is a consistency
+check of the analytic formulas against a simulation of the same model, not an independent physical test.
 
 Run:  python scripts/threshold_test1_phase_memory.py          (prints numbers, writes figures)
       python scripts/threshold_test1_phase_memory.py --no-fig
@@ -283,7 +289,8 @@ def thresholds():
 
 def needed(N=1e6, tau=TAU, n0=1e4, r=R_IDEAL, s_op=0.0, bits=4.0, lw_factor=1.0):
     """Needed-vs-now quantities for one set of assumptions (target: `bits` after N tokens).
-    lw_factor > 1 models excess (non-white, e.g. 1/f) phase noise as an effective linewidth lw_factor times the white one."""
+    lw_factor > 1 rescales the white linewidth only. Flicker and random-walk frequency noise accumulate as T^2
+    (or T^2 log T), not as T, and are not modelled by this factor."""
     sb = sigma_for_bits(bits)
     T = N * tau
     out = {"dnu_max_Hz": sb ** 2 / (2 * math.pi * T) / lw_factor}
@@ -311,7 +318,7 @@ def sensitivity():
                 ("tokens x10 (1e7)", {"N": 1e7}), ("tokens /10 (1e5)", {"N": 1e5}),
                 ("photons x10 (1e5)", {"n0": 1e5}), ("photons /10 (1e3)", {"n0": 1e3}),
                 ("readout heterodyne (r x2)", {"r": R_HET}), ("detection efficiency 10% (r x10)", {"r": 10 * R_IDEAL}),
-                ("excess 1/f phase noise (eff. linewidth x10)", {"lw_factor": 10.0}),
+                ("white linewidth x10 (1/f noise not modelled)", {"lw_factor": 10.0}),
                 ("operation noise 1e-3 rad per token", {"s_op": 1e-3}), ("operation noise 1e-2 rad per token", {"s_op": 1e-2}),
                 ("target 1 bit instead of 4", {"bits": 1.0})]
     rows = []
